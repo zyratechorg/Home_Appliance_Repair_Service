@@ -1,0 +1,354 @@
+/* ==========================================================================
+   FIXMASTER HOME APPLIANCE REPAIR - RESPONSIVE & MOBILE DRAWER STYLES
+   ========================================================================== */
+
+/* Hamburger Button - Perfectly aligned circular shape matching header-icon-btn */
+.hamburger-toggle {
+  display: none;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: var(--transition-fast);
+  z-index: 1060;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+.hamburger-toggle:hover {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(93, 140, 99, 0.3);
+}
+
+body.dark-theme .hamburger-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+}
+
+body.dark-theme .hamburger-toggle:hover {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: var(--accent-primary);
+}
+
+/* Mobile Slide-in Drawer Container */
+.mobile-drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(36, 53, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 1055;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-normal);
+}
+
+.mobile-drawer-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-drawer-content {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 85%;
+  max-width: 400px;
+  height: 100vh;
+  background: var(--bg-primary);
+  z-index: 1056;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+}
+
+body.dark-theme .mobile-drawer-content {
+  background: #121814;
+  color: #FFFFFF;
+}
+
+.mobile-drawer-overlay.active .mobile-drawer-content {
+  right: 0;
+}
+
+.mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+body.dark-theme .mobile-drawer-header {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.drawer-close-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+body.dark-theme .drawer-close-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.drawer-close-btn:hover {
+  background: var(--status-danger);
+  color: #FFFFFF;
+}
+
+.mobile-drawer-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+}
+
+.mobile-drawer-link {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  display: block;
+}
+
+body.dark-theme .mobile-drawer-link {
+  color: #E2E8F0;
+}
+
+.mobile-drawer-link:hover,
+.mobile-drawer-link.active {
+  color: var(--accent-primary);
+}
+
+.mobile-drawer-footer {
+  margin-top: 40px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Breakpoint Overrides */
+
+/* Mobile & Tablet Screens (<1024px) */
+@media (max-width: 1023.98px) {
+  /* Enforce Hamburger Menu only & hide Desktop Nav + CTA */
+  .desktop-nav-links,
+  .desktop-header-cta {
+    display: none !important;
+  }
+  
+  .hamburger-toggle {
+    display: inline-flex !important;
+  }
+  
+  .navbar-fixmaster .container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    text-align: left !important;
+  }
+  
+  .navbar-brand-custom {
+    text-align: left !important;
+  }
+
+  body {
+    text-align: center;
+  }
+  
+  .hero-text-container,
+  .section-title-wrapper,
+  .card-glass,
+  .card-white,
+  .card-dark,
+  .timeline-step-card,
+  .feature-strip-item {
+    text-align: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  
+  .footer-column {
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .eyebrow-badge {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .btn-primary-custom,
+  .btn-secondary-custom,
+  .btn-dark-custom {
+    width: 100%;
+    max-width: 320px;
+    margin: 6px auto;
+  }
+  
+  .hero-cta-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .feature-strip-container {
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  
+  .feature-strip-row {
+    row-gap: 20px;
+  }
+  
+  .footer-fixmaster {
+    text-align: center;
+  }
+  
+  .footer-social-box {
+    justify-content: center;
+  }
+}
+
+/* Tablet Screens (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .section-padding {
+    padding: 80px 0;
+  }
+}
+
+/* Mobile Screens (320px - 767px) */
+@media (max-width: 767.98px) {
+  .section-padding {
+    padding: 60px 0;
+  }
+  
+  .text-display-1 {
+    font-size: 2.2rem;
+  }
+  
+  .text-display-2 {
+    font-size: 1.85rem;
+  }
+  
+  .card-glass, 
+  .card-white, 
+  .card-dark {
+    padding: 24px 18px;
+  }
+  
+  /* Ensure images fit without overflow */
+  .hero-3d-composition {
+    transform: scale(0.9);
+    margin-top: 20px;
+  }
+}
+
+/* Small Mobiles (320px - 575px) - Header Icon Sizing Safeguard */
+@media (max-width: 575.98px) {
+  .header-icon-btn,
+  .hamburger-toggle {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 0.9rem !important;
+  }
+  
+  .navbar-fixmaster .container > .d-flex {
+    gap: 4px !important;
+  }
+
+  .navbar-brand-custom {
+    font-size: 1.15rem;
+    gap: 8px;
+  }
+  
+  .brand-icon-box {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+  
+  .btn-primary-custom,
+  .btn-secondary-custom,
+  .btn-dark-custom {
+    padding: 12px 20px;
+    font-size: 0.88rem;
+  }
+}
+
+/* Desktop Screens (1024px+) */
+@media (min-width: 1024px) {
+  .desktop-nav-links {
+    display: flex !important;
+  }
+  
+  .desktop-header-cta {
+    display: inline-flex !important;
+  }
+  
+  .hamburger-toggle {
+    display: none !important;
+  }
+}
+
+/* Medium Desktop / Laptops (1024px - 1399.98px) */
+@media (min-width: 1024px) and (max-width: 1399.98px) {
+  .nav-links-wrapper {
+    gap: 16px;
+  }
+  .nav-link-custom {
+    font-size: 0.88rem;
+  }
+  .desktop-header-cta {
+    padding: 10px 18px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199.98px) {
+  .desktop-header-cta.btn-secondary-custom {
+    display: none !important;
+  }
+}

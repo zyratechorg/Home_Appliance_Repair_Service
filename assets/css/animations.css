@@ -1,0 +1,178 @@
+/* ==========================================================================
+   FIXMASTER HOME APPLIANCE REPAIR - APPLIANCE MOTION & KEYFRAME ANIMATIONS
+   ========================================================================== */
+
+/* 1. Appliance Drum Rotation (Washing Machine) */
+@keyframes rotateDrum {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(180deg) scale(1.03); }
+  100% { transform: rotate(360deg); }
+}
+
+.anim-drum-rotate {
+  animation: rotateDrum 12s linear infinite;
+  transform-origin: center center;
+}
+
+.anim-drum-fast {
+  animation: rotateDrum 4s linear infinite;
+  transform-origin: center center;
+}
+
+/* 2. Cooling Airflow & Snow Mist (Air Conditioner) */
+@keyframes acAirflow {
+  0% { opacity: 0.2; transform: translateY(-10px) scaleY(0.8); }
+  50% { opacity: 0.8; transform: translateY(15px) scaleY(1.1); }
+  100% { opacity: 0.2; transform: translateY(30px) scaleY(0.9); }
+}
+
+.anim-ac-airflow {
+  animation: acAirflow 3s ease-in-out infinite;
+}
+
+@keyframes snowParticle {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(100px) rotate(360deg); opacity: 0; }
+}
+
+.anim-snow-particle {
+  animation: snowParticle 4s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+/* 3. Refrigerator Cooling Glow & Door Pulse */
+@keyframes coolingGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(165, 201, 141, 0.3), inset 0 0 15px rgba(255, 255, 255, 0.5); }
+  50% { box-shadow: 0 0 45px rgba(93, 140, 99, 0.6), inset 0 0 30px rgba(165, 201, 141, 0.8); }
+}
+
+.anim-fridge-glow {
+  animation: coolingGlow 3.5s infinite ease-in-out;
+}
+
+/* 4. Microwave Heat Wave */
+@keyframes heatWave {
+  0% { transform: scale(1) translateY(0); opacity: 0.4; }
+  50% { transform: scale(1.15) translateY(-8px); opacity: 0.9; }
+  100% { transform: scale(1) translateY(0); opacity: 0.4; }
+}
+
+.anim-heat-wave {
+  animation: heatWave 2.5s infinite ease-in-out;
+}
+
+/* 5. Water Drop & Ripple (RO / Purifier / Geyser) */
+@keyframes dropRipple {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.anim-water-ripple {
+  position: relative;
+}
+
+.anim-water-ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  margin-top: -30px;
+  margin-left: -30px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-secondary);
+  animation: dropRipple 2s infinite ease-out;
+  pointer-events: none;
+}
+
+/* 6. TV Digital Scanline */
+@keyframes tvScan {
+  0% { top: 0%; opacity: 0.8; }
+  100% { top: 100%; opacity: 0.2; }
+}
+
+.anim-tv-scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.anim-tv-scan::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--accent-highlight), transparent);
+  animation: tvScan 2s linear infinite;
+}
+
+/* 7. Floating Tools & 3D Objects */
+@keyframes floatTool {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(6deg); }
+}
+
+.anim-float-slow {
+  animation: floatTool 6s infinite ease-in-out;
+}
+
+.anim-float-medium {
+  animation: floatTool 4s infinite ease-in-out;
+}
+
+.anim-float-fast {
+  animation: floatTool 2.8s infinite ease-in-out;
+}
+
+/* 8. Pulse & Beacon Glow */
+@keyframes beaconPulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 16px rgba(76, 175, 80, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
+.anim-pulse-beacon {
+  animation: beaconPulse 2s infinite;
+  border-radius: 50%;
+}
+
+/* 9. Background Gradient Mesh Shift */
+@keyframes gradientMesh {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.bg-animated-mesh {
+  background: linear-gradient(-45deg, #F7F3EC, #EFE8DD, #E8F0E9, #F2F5EE);
+  background-size: 400% 400%;
+  animation: gradientMesh 15s ease infinite;
+}
+
+/* 10. Shimmer Glass Reflection */
+@keyframes glassShine {
+  0% { transform: translateX(-100%) rotate(25deg); }
+  100% { transform: translateX(200%) rotate(25deg); }
+}
+
+.shiny-card-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.shiny-card-effect::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: rotate(25deg);
+  pointer-events: none;
+}
+
+.shiny-card-effect:hover::after {
+  animation: glassShine 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+}

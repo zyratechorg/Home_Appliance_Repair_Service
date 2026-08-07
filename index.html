@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>FixMaster | Next-Gen Luxury Home Appliance Repair Service</title>
+  <meta name="description"
+    content="FixMaster offers enterprise-grade, luxury home appliance repair with live technician tracking, certified engineers, and 90-day parts warranty.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <!-- CSS Dependencies -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body class="bg-animated-mesh">
+
+  <!-- Mobile Drawer Overlay & Menu -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay">
+    <div class="mobile-drawer-content">
+      <div>
+        <div class="mobile-drawer-header">
+          <a href="index.html" class="navbar-brand-custom">
+            <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
+            <span>FixMaster</span>
+          </a>
+          <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close menu"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="mobile-drawer-nav">
+          <li><a href="index.html" class="mobile-drawer-link active">Home</a></li>
+          <li><a href="home-2.html" class="mobile-drawer-link">Home2</a></li>
+          <li><a href="about.html" class="mobile-drawer-link">About</a></li>
+          <li><a href="services.html" class="mobile-drawer-link">Services</a></li>
+          <li><a href="pricing.html" class="mobile-drawer-link">Pricing</a></li>
+          <li><a href="technician-tracking.html" class="mobile-drawer-link">GPS</a></li>
+          <li><a href="dashboard.html" class="mobile-drawer-link">Dashboard</a></li>
+          <li><a href="contact.html" class="mobile-drawer-link">Contact</a></li>
+        </ul>
+      </div>
+      <div class="mobile-drawer-footer">
+        <div class="d-flex justify-content-center gap-2 mb-3">
+          <button class="header-icon-btn" id="rtlToggleBtnMobile" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
+            <i class="fas fa-right-left"></i>
+          </button>
+          <button class="header-icon-btn" id="themeToggleBtnMobile" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <a href="login.html" class="header-icon-btn" title="Customer Login" aria-label="Customer Login">
+            <i class="fas fa-user"></i>
+          </a>
+        </div>
+        <a href="services.html" class="btn-primary-custom w-100">Book Repair <i class="fas fa-arrow-right"></i></a>
+        <a href="login.html" class="btn-secondary-custom w-100">Customer Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glassmorphic Header / Navbar -->
+  <nav class="navbar-fixmaster">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a href="index.html" class="navbar-brand-custom">
+        <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
+        <span>FixMaster</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="nav-links-wrapper desktop-nav-links">
+        <li><a href="index.html" class="nav-link-custom active">Home</a></li>
+        <li><a href="home-2.html" class="nav-link-custom">Home2</a></li>
+        <li><a href="about.html" class="nav-link-custom">About</a></li>
+        <li><a href="services.html" class="nav-link-custom">Services</a></li>
+        <li><a href="pricing.html" class="nav-link-custom">Pricing</a></li>
+        <li><a href="technician-tracking.html" class="nav-link-custom">GPS</a></li>
+        <li><a href="dashboard.html" class="nav-link-custom">Dashboard</a></li>
+        <li><a href="contact.html" class="nav-link-custom">Contact</a></li>
+      </ul>
+
+      <!-- Desktop CTA & Action Icons & Hamburger Trigger -->
+      <div class="d-flex align-items-center gap-2">
+        <!-- RTL Toggle Icon -->
+        <button class="header-icon-btn" id="rtlToggleBtn" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
+          <i class="fas fa-right-left"></i>
+        </button>
+
+        <!-- Theme Change Toggle Icon -->
+        <button class="header-icon-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+          <i class="fas fa-moon"></i>
+        </button>
+
+        <!-- Customer Login Icon -->
+        <a href="login.html" class="header-icon-btn" title="Customer Login" aria-label="Customer Login">
+          <i class="fas fa-user"></i>
+        </a>
+
+        <!-- Track Tech Icon -->
+        <a href="technician-tracking.html" class="header-icon-btn" title="Track Tech" aria-label="Track Tech">
+          <i class="fas fa-location-crosshairs text-success"></i>
+        </a>
+
+        <!-- Book Repair Icon -->
+        <a href="services.html" class="header-icon-btn header-icon-accent" title="Book Repair" aria-label="Book Repair">
+          <i class="fas fa-calendar-check"></i>
+        </a>
+
+        <button class="hamburger-toggle" id="hamburgerToggle" aria-label="Toggle navigation">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="section-padding pt-5 mt-5 position-relative overflow-hidden">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <!-- Hero Text -->
+        <div class="col-lg-6 hero-text-container" data-aos="fade-right">
+          <div class="eyebrow-badge">
+            <i class="fas fa-shield-halved"></i> Enterprise Appliance Ecosystem
+          </div>
+          <h1 class="text-display-1 gsap-hero-title mb-4">
+            Repair Smarter.<br><span class="text-success" style="font-style: italic;">Live Better.</span>
+          </h1>
+          <p class="gsap-hero-sub mb-4 lead">
+            Precision engineering meets high-touch home service. FixMaster delivers certified, same-day restoration for
+            premium washing machines, refrigerators, HVAC systems, and luxury kitchen tech.
+          </p>
+
+          <div class="hero-cta-group gsap-hero-cta d-flex flex-wrap gap-3 mb-4">
+            <a href="services.html" class="btn-primary-custom">
+              Book Certified Repair <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="technician-tracking.html" class="btn-secondary-custom">
+              <i class="fas fa-satellite text-success"></i> Track Active Technician
+            </a>
+          </div>
+
+          <div class="d-flex align-items-center gap-4 pt-3">
+            <div class="d-flex align-items-center gap-2">
+              <div class="avatar-group d-flex">
+                <img src="imge/Appliance Repair Technicians.jpg" class="rounded-circle border border-2 border-white"
+                  width="36" height="36" style="object-fit: cover;" alt="Tech">
+                <img src="imge/Appliance Repair Techniciansl.jpg"
+                  class="rounded-circle border border-2 border-white ms-n2" width="36" height="36"
+                  style="object-fit: cover;" alt="Tech">
+              </div>
+              <span class="fw-bold fs-6">4.9 / 5.0</span>
+            </div>
+            <div class="border-start ps-3">
+              <p class="small mb-0 text-muted">Over <strong>50,000+</strong> Smart Home Appliances Restored</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero 3D Composition Visual -->
+        <div class="col-lg-6 position-relative hero-3d-scene" data-aos="fade-left">
+          <div class="position-relative mx-auto text-center" style="max-width: 500px;">
+            <!-- Background Glow Arch -->
+            <div class="position-absolute top-50 start-50 translate-middle w-100 h-100 rounded-circle"
+              style="background: radial-gradient(circle, rgba(165, 201, 141, 0.4) 0%, rgba(93, 140, 99, 0) 70%); filter: blur(50px); z-index: 1;">
+            </div>
+
+            <!-- Main Hero Featured Appliance Image -->
+            <div class="card-glass p-3 position-relative z-2 shiny-card-effect tilt-card">
+              <img src="imge/smart_hero_repair.png" class="img-fluid rounded-4 shadow-sm w-100"
+                alt="Smart Appliance Repair Scene" style="max-height: 380px; object-fit: cover;">
+
+              <!-- Floating Overlay Badge 1: Live Status -->
+              <div
+                class="position-absolute top-0 start-0 m-3 bg-white text-dark rounded-pill px-3 py-2 shadow-lg border d-inline-flex align-items-center gap-2 gsap-float-item anim-float-slow z-3">
+                <span class="anim-pulse-beacon p-2 bg-success rounded-circle"></span>
+                <span class="small fw-bold text-dark">Live GPS Van En-Route</span>
+              </div>
+
+              <!-- Floating Overlay Badge 2: Diagnostic Chip -->
+              <div
+                class="position-absolute bottom-0 end-0 m-3 bg-dark text-white rounded-4 p-3 shadow-lg gsap-float-item anim-float-medium border border-secondary z-3"
+                style="max-width: 210px; background: #121814 !important;">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <i class="fas fa-microchip text-success fs-5"></i>
+                  <span class="small fw-bold text-white" style="color: #FFFFFF !important;">Smart Diagnostics</span>
+                </div>
+                <p class="mb-0" style="font-size: 0.75rem; color: #E2E8F0 !important;">AI Component Auto-Scan Active</p>
+              </div>
+
+              <!-- Floating Tool Icon 3D -->
+              <div
+                class="position-absolute top-50 end-0 translate-middle-y me-3 bg-success text-white rounded-circle p-3 shadow-lg anim-float-fast z-3">
+                <i class="fas fa-screwdriver-wrench fs-4"></i>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Strip -->
+  <section class="py-4">
+    <div class="container">
+      <div class="feature-strip-container" data-aos="zoom-in">
+        <div class="row align-items-center feature-strip-row text-center text-md-start">
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="feature-strip-item">
+              <div class="feature-icon-badge"><i class="fas fa-certificate"></i></div>
+              <span>Certified Engineers</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="feature-strip-item">
+              <div class="feature-icon-badge"><i class="fas fa-bolt"></i></div>
+              <span>Same-Day Repair</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="feature-strip-item">
+              <div class="feature-icon-badge"><i class="fas fa-location-dot"></i></div>
+              <span>Live GPS Tracking</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="feature-strip-item">
+              <div class="feature-icon-badge"><i class="fas fa-shield-halved"></i></div>
+              <span>Genuine OEM Parts</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="feature-strip-item">
+              <div class="feature-icon-badge"><i class="fas fa-award"></i></div>
+              <span>90-Day Warranty</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div class="feature-strip-item">
+              <div class="feature-icon-badge"><i class="fas fa-headset"></i></div>
+              <span>24×7 Concierge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Appliance Services Matrix -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
+        <div class="eyebrow-badge"><i class="fas fa-tools"></i> Appliance Specialties</div>
+        <h2 class="text-display-2 mb-3">Precision Care for Every Smart Appliance</h2>
+        <p>Engineered diagnostic protocols and specialized component restoration for all leading luxury brands.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- 1. Washing Machine -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card-glass service-card tilt-card">
+            <div class="service-card-header">
+              <div class="service-icon-box anim-drum-rotate"><i class="fas fa-soap"></i></div>
+              <span class="service-badge-pill">Express</span>
+            </div>
+            <div>
+              <h3 class="service-title">Washing Machine Repair</h3>
+              <p>Drum rotation balancing, motor inverter replacement, seal leak sealing, and digital board repair.</p>
+            </div>
+            <a href="service-details.html" class="service-arrow-link">Explore Service <i
+                class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- 2. Refrigerator -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card-glass service-card tilt-card anim-fridge-glow">
+            <div class="service-card-header">
+              <div class="service-icon-box"><i class="fas fa-temperature-arrow-down"></i></div>
+              <span class="service-badge-pill">24/7 Cooling</span>
+            </div>
+            <div>
+              <h3 class="service-title">Refrigerator Repair</h3>
+              <p>Dual-evaporator compressor recharge, defrost sensor tuning, and eco-refrigerant leak repairs.</p>
+            </div>
+            <a href="service-details.html" class="service-arrow-link">Explore Service <i
+                class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- 3. Air Conditioner -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="card-glass service-card tilt-card">
+            <div class="service-card-header">
+              <div class="service-icon-box anim-ac-airflow"><i class="fas fa-wind"></i></div>
+              <span class="service-badge-pill">HVAC Master</span>
+            </div>
+            <div>
+              <h3 class="service-title">Air Conditioner Repair</h3>
+              <p>Inverter split PCB troubleshooting, chemical jet coil washing, and high-pressure gas topping.</p>
+            </div>
+            <a href="service-details.html" class="service-arrow-link">Explore Service <i
+                class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- 4. Microwave -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card-glass service-card tilt-card">
+            <div class="service-card-header">
+              <div class="service-icon-box anim-heat-wave"><i class="fas fa-microchip"></i></div>
+              <span class="service-badge-pill">High Voltage</span>
+            </div>
+            <div>
+              <h3 class="service-title">Microwave & Oven</h3>
+              <p>Magnetron emission testing, high-voltage diode replacement, and capacitive touch panel repair.</p>
+            </div>
+            <a href="service-details.html" class="service-arrow-link">Explore Service <i
+                class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- 5. Dishwasher -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card-glass service-card tilt-card">
+            <div class="service-card-header">
+              <div class="service-icon-box"><i class="fas fa-sink"></i></div>
+              <span class="service-badge-pill">Hygiene Care</span>
+            </div>
+            <div>
+              <h3 class="service-title">Dishwasher Repair</h3>
+              <p>Hydro-pump impeller fixes, heating element descaling, and electronic water inlet valve updates.</p>
+            </div>
+            <a href="service-details.html" class="service-arrow-link">Explore Service <i
+                class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- 6. Water Purifier & RO -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="card-glass service-card tilt-card anim-water-ripple">
+            <div class="service-card-header">
+              <div class="service-icon-box"><i class="fas fa-glass-water"></i></div>
+              <span class="service-badge-pill">Pure Hydration</span>
+            </div>
+            <div>
+              <h3 class="service-title">Water Purifier & RO</h3>
+              <p>Reverse osmosis membrane sanitation, UV lamp replacement, and TDS level balance tuning.</p>
+            </div>
+            <a href="service-details.html" class="service-arrow-link">Explore Service <i
+                class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Video Diagnostic Case Studies Reel Section -->
+  <section class="section-padding py-5 border-top border-bottom border-light">
+    <div class="container">
+      <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
+        <div class="eyebrow-badge"><i class="fas fa-video text-danger"></i> Live Engineer Video Feed</div>
+        <h2 class="text-display-2 mb-3">Watch Our Engineers in Action</h2>
+        <p>Real-time video diagnostics, high-tech component micro-soldering, and OEM part replacements.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Video Card 1 -->
+        <div class="col-12 col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="video-card-container tilt-card">
+            <span class="video-overlay-badge"><i class="fas fa-circle-play text-danger me-1"></i> Live Inspection</span>
+            <video autoplay loop muted playsinline poster="imge/Appliance Repair Technicians.jpg">
+              <source src="video/New folder/14120079_1920_1080_25fps.mp4" type="video/mp4">
+            </video>
+            <div class="p-3 bg-dark text-white">
+              <h5 class="fs-6 fw-bold mb-1 text-white">Master Engineer Diagnostic Scan</h5>
+              <p class="small text-white-50 mb-0">Multi-point sensor test & live circuit board analysis.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Card 2 -->
+        <div class="col-12 col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="video-card-container tilt-card">
+            <span class="video-overlay-badge"><i class="fas fa-circle-play text-danger me-1"></i> Drum Balancing</span>
+            <video autoplay loop muted playsinline poster="imge/Washing Machine R.jpg">
+              <source src="video/New folder/4296258-hd_1920_1080_30fps.mp4" type="video/mp4">
+            </video>
+            <div class="p-3 bg-dark text-white">
+              <h5 class="fs-6 fw-bold mb-1 text-white">High-Speed Inverter Motor Tuning</h5>
+              <p class="small text-white-50 mb-0">Vibration dampening and bearing replacement.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Card 3 -->
+        <div class="col-12 col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="video-card-container tilt-card">
+            <span class="video-overlay-badge"><i class="fas fa-circle-play text-danger me-1"></i> HVAC Gas Jet</span>
+            <video autoplay loop muted playsinline poster="imge/Air Conditioner Repair.jpg">
+              <source src="video/New folder/5892542-uhd_3840_2160_30fps.mp4" type="video/mp4">
+            </video>
+            <div class="p-3 bg-dark text-white">
+              <h5 class="fs-6 fw-bold mb-1 text-white">Dual-Compressor Gas Refilling</h5>
+              <p class="small text-white-50 mb-0">High-pressure leak sealing & chemical coil wash.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Restored Appliance Image Gallery Showcase -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
+        <div class="eyebrow-badge"><i class="fas fa-camera"></i> Certified Restorations</div>
+        <h2 class="text-display-2 mb-3">Recent Luxury Appliance Case Studies</h2>
+        <p>Explore our high-resolution gallery of restored smart appliances and certified workshops.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Gallery 1 -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="media-gallery-card tilt-card">
+            <img src="imge/Air Conditioner Repair.jpg" alt="Air Conditioner Repair">
+            <div class="media-gallery-content">
+              <h5>Inverter Split AC Overhaul</h5>
+              <p>90-Day Parts Warranty • Restored in 45 Mins</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery 2 -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="media-gallery-card tilt-card">
+            <img src="imge/Refrigerator Repair.jpg" alt="Refrigerator Repair">
+            <div class="media-gallery-content">
+              <h5>French-Door Refrigerator Tuning</h5>
+              <p>Dual Evaporator Sensor Recalibrated</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery 3 -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="media-gallery-card tilt-card">
+            <img src="imge/Microwave & Kitchen Appliances.jpg" alt="Kitchen Tech Repair">
+            <div class="media-gallery-content">
+              <h5>Luxury Kitchen Tech Repair</h5>
+              <p>Magnetron Replacement & Touch PCB Fix</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery 4 -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="media-gallery-card tilt-card">
+            <img src="imge/Water Purifier & RO Service.jpg" alt="RO Water Purifier">
+            <div class="media-gallery-content">
+              <h5>Commercial RO Filtration Unit</h5>
+              <p>RO Membrane & UV Lamp Replaced</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery 5 -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="media-gallery-card tilt-card">
+            <img src="imge/Tools & Equipment.jpg" alt="Certified OEM Tools">
+            <div class="media-gallery-content">
+              <h5>OEM Diagnostic Equipment</h5>
+              <p>Precision Digital Testing Tools</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery 6 -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="media-gallery-card tilt-card">
+            <img src="imge/office.jpg" alt="FixMaster HQ Operations">
+            <div class="media-gallery-content">
+              <h5>24/7 Command & Dispatch HQ</h5>
+              <p>Live Technician Tracking Node</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Timeline -->
+
+  <section class="section-padding section-dark-bg">
+    <div class="container position-relative z-2">
+      <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
+        <div class="eyebrow-badge eyebrow-badge-dark"><i class="fas fa-route"></i> Seamless Journey</div>
+        <h2 class="text-display-2 mb-3">How FixMaster Works</h2>
+        <p class="text-white-50">From your first click to a perfectly working home appliance in 7 transparent steps.</p>
+      </div>
+
+      <div class="row g-4 timeline-curved-wrapper">
+        <!-- Step 1 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="timeline-step-card active">
+            <div class="step-number-badge">01</div>
+            <h4 class="fs-5 mb-2">Book Service</h4>
+            <p class="small text-muted mb-0">Select your broken appliance and choose a convenient instant slot.</p>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="timeline-step-card">
+            <div class="step-number-badge">02</div>
+            <h4 class="fs-5 mb-2">Master Assigned</h4>
+            <p class="small text-muted mb-0">A certified specialist with OEM tools is dispatched to your address.</p>
+          </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="timeline-step-card">
+            <div class="step-number-badge">03</div>
+            <h4 class="fs-5 mb-2">Live Van Tracking</h4>
+            <p class="small text-muted mb-0">Track technician ETA live on map with OTP security verification.</p>
+          </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="timeline-step-card">
+            <div class="step-number-badge">04</div>
+            <h4 class="fs-5 mb-2">Smart Diagnosis</h4>
+            <p class="small text-muted mb-0">Multi-point digital inspection with upfront transparent pricing quote.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Carousel -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
+        <div class="eyebrow-badge"><i class="fas fa-quote-left"></i> Homeowner Trust</div>
+        <h2 class="text-display-2 mb-3">Loved by Discerning Homeowners</h2>
+      </div>
+
+      <div class="swiper testimonial-swiper pb-5">
+        <div class="swiper-wrapper">
+          <!-- Slide 1 -->
+          <div class="swiper-slide">
+            <div class="card-white p-4 h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <img src="imge/Appliance Repair Technicians.jpg" class="rounded-circle" width="50" height="50"
+                  style="object-fit: cover;" alt="Client">
+                <div>
+                  <h5 class="mb-0 fs-6 fw-bold">Eleanor Vance</h5>
+                  <span class="small text-muted">Smart Home Owner</span>
+                </div>
+              </div>
+              <div class="text-warning mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                  class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p class="fst-italic text-muted">"FixMaster saved our custom French-door refrigerator. The engineer
+                arrived in 25 minutes, used genuine parts, and gave us a full diagnostic report!"</p>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="swiper-slide">
+            <div class="card-white p-4 h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <img src="imge/Appliance Repair Techniciansl.jpg" class="rounded-circle" width="50" height="50"
+                  style="object-fit: cover;" alt="Client">
+                <div>
+                  <h5 class="mb-0 fs-6 fw-bold">Marcus Sterling</h5>
+                  <span class="small text-muted">Architect</span>
+                </div>
+              </div>
+              <div class="text-warning mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                  class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <p class="fst-italic text-muted">"The live technician tracking on the website is incredible. Knowing
+                exactly when the service van would arrive made scheduling effortless."</p>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination swiper-pagination-testimonials"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Footer -->
+  <footer class="footer-fixmaster">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        <div class="col-12 col-lg-4 footer-column">
+          <a href="index.html" class="footer-logo">
+            <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
+            <span>FixMaster</span>
+          </a>
+          <p class="small text-white-50 mb-4">
+            Next-generation home appliance repair services designed for modern luxury residences and smart home ecosystems.
+          </p>
+          <div class="footer-social-box">
+            <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2 footer-column">
+          <h5 class="footer-links-title">Navigation</h5>
+          <ul class="footer-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="home-2.html">Home2</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2 footer-column">
+          <h5 class="footer-links-title">Portals</h5>
+          <ul class="footer-menu">
+            <li><a href="technician-tracking.html">Live GPS Tracking</a></li>
+            <li><a href="dashboard.html">Customer Dashboard</a></li>
+            <li><a href="login.html">Member Login</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 footer-column">
+          <h5 class="footer-links-title">Emergency Hotline</h5>
+          <div class="p-3 bg-white-10 rounded-4 border border-secondary mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <i class="fas fa-phone-volume text-success fs-3"></i>
+              <div>
+                <span class="small text-white-50 d-block">24/7 Priority Repair Concierge</span>
+                <a href="tel:18005553496" class="fs-5 fw-bold text-white">+1 (800) 555-FIXMASTER</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center">
+        <p class="mb-0">&copy; 2026 FixMaster Home Appliance Repair. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.0/dist/vanilla-tilt.min.js"></script>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/gsap.js"></script>
+</body>
+
+</html>

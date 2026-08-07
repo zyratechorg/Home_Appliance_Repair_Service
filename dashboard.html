@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer SaaS Portal | FixMaster Dashboard</title>
+  <meta name="description" content="Manage home appliance repair bookings, warranty claims, service invoice history, and AMC subscriptions.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="bg-animated-mesh">
+
+  <!-- Mobile & Tablet Hamburger Drawer Overlay -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay">
+    <div class="mobile-drawer-content">
+      <div>
+        <div class="mobile-drawer-header">
+          <a href="index.html" class="navbar-brand-custom">
+            <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
+            <span>FixMaster</span>
+          </a>
+          <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close menu"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- User Profile Card in Mobile Hamburger Drawer -->
+        <div class="text-center p-3 bg-light rounded-4 mb-4 border">
+          <img src="imge/Appliance Repair Technicians.jpg" class="rounded-circle mb-2 border border-2 border-success" width="60" height="60" style="object-fit: cover;" alt="User">
+          <h5 class="mb-0 fw-bold fs-6">Eleanor Vance</h5>
+          <span class="badge bg-success-subtle text-success px-2 py-1 rounded-pill mt-1 small">Gold AMC Member</span>
+        </div>
+
+        <!-- Dashboard Slider Menu Inside Hamburger -->
+        <div class="d-flex flex-column gap-2 mb-4">
+          <button class="dash-nav-btn active" data-tab="tabOverview">
+            <i class="fas fa-chart-pie me-2"></i> Overview
+          </button>
+          <button class="dash-nav-btn" data-tab="tabBookings">
+            <i class="fas fa-calendar-check me-2"></i> Active Bookings
+          </button>
+          <button class="dash-nav-btn" data-tab="tabHistory">
+            <i class="fas fa-file-invoice me-2"></i> Invoices & History
+          </button>
+          <button class="dash-nav-btn" data-tab="tabAMC">
+            <i class="fas fa-shield-halved me-2"></i> AMC Membership
+          </button>
+          <button class="dash-nav-btn" data-tab="tabProfile">
+            <i class="fas fa-gear me-2"></i> Settings
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer-footer">
+        <div class="d-flex justify-content-center gap-2 mb-3">
+          <button class="header-icon-btn" id="rtlToggleBtnMobile" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
+            <i class="fas fa-globe"></i>
+          </button>
+          <button class="header-icon-btn" id="themeToggleBtnMobile" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+
+        <!-- Logout to Home Link -->
+        <a href="index.html" class="dash-nav-btn dash-logout-btn justify-content-center">
+          <i class="fas fa-right-from-bracket"></i> Logout to Home
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile & Tablet Sticky Top Navigation Bar (with Hamburger Button) -->
+  <header class="dash-mobile-header">
+    <a href="index.html" class="navbar-brand-custom">
+      <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
+      <span>FixMaster</span>
+    </a>
+
+    <div class="d-flex align-items-center gap-2">
+      <button class="header-icon-btn" id="rtlToggleBtn" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
+        <i class="fas fa-globe"></i>
+      </button>
+      <button class="header-icon-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+        <i class="fas fa-moon"></i>
+      </button>
+      <!-- Hamburger Toggle Button -->
+      <button class="hamburger-toggle" id="hamburgerToggle" aria-label="Toggle Navigation Slider">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Desktop Fixed Left Sidebar Slider -->
+  <aside class="dash-sidebar">
+    <div>
+      <div class="mb-4 pb-3 border-bottom">
+        <a href="index.html" class="navbar-brand-custom">
+          <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
+          <span>FixMaster</span>
+        </a>
+      </div>
+
+      <!-- Profile Header -->
+      <div class="text-center p-3 bg-light rounded-4 mb-4 border">
+        <img src="imge/Appliance Repair Technicians.jpg" class="rounded-circle mb-2 border border-2 border-success" width="64" height="64" style="object-fit: cover;" alt="User">
+        <h5 class="mb-0 fw-bold fs-6">Eleanor Vance</h5>
+        <span class="badge bg-success-subtle text-success px-2 py-1 rounded-pill mt-1 small">Gold AMC Member</span>
+      </div>
+
+      <!-- Dashboard Fixed Slider Navigation -->
+      <nav class="d-flex flex-column gap-2">
+        <button class="dash-nav-btn active" data-tab="tabOverview">
+          <i class="fas fa-chart-pie me-2"></i> Overview
+        </button>
+        <button class="dash-nav-btn" data-tab="tabBookings">
+          <i class="fas fa-calendar-check me-2"></i> Active Bookings
+        </button>
+        <button class="dash-nav-btn" data-tab="tabHistory">
+          <i class="fas fa-file-invoice me-2"></i> Invoices & History
+        </button>
+        <button class="dash-nav-btn" data-tab="tabAMC">
+          <i class="fas fa-shield-halved me-2"></i> AMC Membership
+        </button>
+        <button class="dash-nav-btn" data-tab="tabProfile">
+          <i class="fas fa-gear me-2"></i> Settings
+        </button>
+      </nav>
+    </div>
+
+    <!-- Fixed Logout Button to Home -->
+    <div class="pt-3 border-top mt-4">
+      <a href="index.html" class="dash-nav-btn dash-logout-btn">
+        <i class="fas fa-right-from-bracket"></i> Logout to Home
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Dashboard Content Area (Full screen width offset by fixed sidebar) -->
+  <main class="dash-main-content">
+    <div class="container-fluid">
+
+      <!-- Header Top Row -->
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+        <div>
+          <h2 class="fs-3 fw-bold mb-1">Welcome back, Eleanor</h2>
+          <p class="small text-muted mb-0">Here is the real-time status of your household smart appliances & active service subscriptions.</p>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <a href="technician-tracking.html" class="btn-secondary-custom py-2 px-3 small">
+            <i class="fas fa-satellite text-success me-1"></i> Track Live GPS Van
+          </a>
+          <a href="services.html" class="btn-primary-custom py-2 px-3 small">
+            <i class="fas fa-plus me-1"></i> Book New Repair
+          </a>
+        </div>
+      </div>
+      
+      <!-- TAB 1: OVERVIEW -->
+      <div class="dash-tab-pane active" id="tabOverview">
+        <div class="row g-3 mb-4">
+          <div class="col-md-4">
+            <div class="card-white p-4 text-center">
+              <span class="small text-muted text-uppercase fw-bold">Active Booking</span>
+              <h3 class="fs-4 fw-bold text-success my-2">1 In Transit</h3>
+              <a href="technician-tracking.html" class="small text-success fw-bold">Track Technician <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card-white p-4 text-center">
+              <span class="small text-muted text-uppercase fw-bold">Appliance Health Score</span>
+              <h3 class="fs-4 fw-bold text-dark my-2">94 / 100</h3>
+              <span class="small text-muted">5 Registered Devices</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card-white p-4 text-center">
+              <span class="small text-muted text-uppercase fw-bold">AMC Status</span>
+              <h3 class="fs-4 fw-bold text-primary my-2">Gold Care</h3>
+              <span class="small text-muted">Expires Dec 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Health Metric Chart -->
+        <div class="card-white p-4 mb-4">
+          <h4 class="fs-5 mb-3"><i class="fas fa-wave-square text-success me-2"></i> Household Energy Efficiency Metric</h4>
+          <canvas id="applianceHealthChart"></canvas>
+        </div>
+      </div>
+
+      <!-- TAB 2: ACTIVE BOOKINGS -->
+      <div class="dash-tab-pane" id="tabBookings">
+        <div class="card-white p-4">
+          <h4 class="fs-5 mb-3">Current Service Requests</h4>
+          <div class="p-3 bg-light rounded-3 mb-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div>
+              <h6 class="mb-1 fw-bold">Order #FX-98421 • Washing Machine Repair</h6>
+              <span class="small text-muted"><i class="fas fa-clock text-success me-1"></i> Technician Arriving in 14 mins</span>
+            </div>
+            <a href="technician-tracking.html" class="btn-primary-custom py-2 px-3 small">Track GPS Van</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: INVOICES & HISTORY -->
+      <div class="dash-tab-pane" id="tabHistory">
+        <div class="card-white p-4">
+          <h4 class="fs-5 mb-3">Service Invoice History</h4>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Appliance</th>
+                  <th>Technician</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Invoice</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>12 Jun 2026</td>
+                  <td>Samsung Refrigerator</td>
+                  <td>David M.</td>
+                  <td>$149.00</td>
+                  <td><span class="badge bg-success-subtle text-success">Paid</span></td>
+                  <td><button class="btn btn-sm btn-outline-secondary" onclick="alert('Downloading Sample Invoice PDF...');"><i class="fas fa-download"></i></button></td>
+                </tr>
+                <tr>
+                  <td>04 Mar 2026</td>
+                  <td>Bosch AC Split Unit</td>
+                  <td>John D.</td>
+                  <td>$89.00</td>
+                  <td><span class="badge bg-success-subtle text-success">Paid</span></td>
+                  <td><button class="btn btn-sm btn-outline-secondary" onclick="alert('Downloading Sample Invoice PDF...');"><i class="fas fa-download"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: AMC MEMBERSHIP -->
+      <div class="dash-tab-pane" id="tabAMC">
+        <div class="card-dark p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fs-5 text-white mb-0"><i class="fas fa-shield-cat text-success me-2"></i> Gold AMC Membership Active</h4>
+            <span class="badge bg-success">Active</span>
+          </div>
+          <p class="small text-white-50 mb-4">Your membership includes zero-cost breakdown visits, free spare parts, and priority 60-minute emergency dispatch.</p>
+          <button class="btn-primary-custom" onclick="alert('AMC Priority Dispatch Triggered!');">Book Priority AMC Service</button>
+        </div>
+      </div>
+
+      <!-- TAB 5: SETTINGS -->
+      <div class="dash-tab-pane" id="tabProfile">
+        <div class="card-white p-4">
+          <h4 class="fs-5 mb-3">Account Settings & Residence Address</h4>
+          <form onsubmit="event.preventDefault(); alert('Profile preferences saved!');">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label-custom">Full Name</label>
+                <input type="text" class="form-control-custom" value="Eleanor Vance">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label-custom">Email Address</label>
+                <input type="email" class="form-control-custom" value="eleanor.vance@example.com">
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-primary-custom">Save Changes</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

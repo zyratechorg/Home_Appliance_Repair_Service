@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Technician GPS Tracking | FixMaster</title>
+  <meta name="description" content="Track your assigned FixMaster service technician live on the map with real-time ETA updates and OTP verification.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="bg-animated-mesh">
+
+  <!-- Mobile Drawer -->
+  <!-- Mobile Drawer Overlay & Menu -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay">
+    <div class="mobile-drawer-content">
+      <div>
+        <div class="mobile-drawer-header">
+          <a href="index.html" class="navbar-brand-custom">
+            <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
+            <span>FixMaster</span>
+          </a>
+          <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close menu"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="mobile-drawer-nav">
+          <li><a href="index.html" class="mobile-drawer-link">Home</a></li>
+          <li><a href="home-2.html" class="mobile-drawer-link">Home2</a></li>
+          <li><a href="about.html" class="mobile-drawer-link">About</a></li>
+          <li><a href="services.html" class="mobile-drawer-link">Services</a></li>
+          <li><a href="pricing.html" class="mobile-drawer-link">Pricing</a></li>
+          <li><a href="technician-tracking.html" class="mobile-drawer-link active">GPS</a></li>
+          <li><a href="dashboard.html" class="mobile-drawer-link">Dashboard</a></li>
+          <li><a href="contact.html" class="mobile-drawer-link">Contact</a></li>
+        </ul>
+      </div>
+      <div class="mobile-drawer-footer">
+        <div class="d-flex justify-content-center gap-2 mb-3">
+          <button class="header-icon-btn" id="rtlToggleBtnMobile" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
+            <i class="fas fa-globe"></i>
+          </button>
+          <button class="header-icon-btn" id="themeToggleBtnMobile" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+            <i class="fas fa-moon"></i>
+          </button>
+          <a href="login.html" class="header-icon-btn" title="Customer Login" aria-label="Customer Login">
+            <i class="fas fa-user"></i>
+          </a>
+        </div>
+        <a href="services.html" class="btn-primary-custom w-100">Book Repair <i class="fas fa-arrow-right"></i></a>
+        <a href="login.html" class="btn-secondary-custom w-100">Customer Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <!-- Glassmorphic Header / Navbar -->
+  <nav class="navbar-fixmaster">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a href="index.html" class="navbar-brand-custom">
+        <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
+        <span>FixMaster</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <ul class="nav-links-wrapper desktop-nav-links">
+        <li><a href="index.html" class="nav-link-custom">Home</a></li>
+        <li><a href="home-2.html" class="nav-link-custom">Home2</a></li>
+        <li><a href="about.html" class="nav-link-custom">About</a></li>
+        <li><a href="services.html" class="nav-link-custom">Services</a></li>
+        <li><a href="pricing.html" class="nav-link-custom">Pricing</a></li>
+        <li><a href="technician-tracking.html" class="nav-link-custom active">GPS</a></li>
+        <li><a href="dashboard.html" class="nav-link-custom">Dashboard</a></li>
+        <li><a href="contact.html" class="nav-link-custom">Contact</a></li>
+      </ul>
+
+      <!-- Desktop CTA & Action Icons & Hamburger Trigger -->
+      <div class="d-flex align-items-center gap-2">
+        <!-- RTL Toggle Icon -->
+        <button class="header-icon-btn" id="rtlToggleBtn" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
+          <i class="fas fa-globe"></i>
+        </button>
+
+        <!-- Theme Change Toggle Icon -->
+        <button class="header-icon-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+          <i class="fas fa-moon"></i>
+        </button>
+
+        <!-- Customer Login Icon -->
+        <a href="login.html" class="header-icon-btn" title="Customer Login" aria-label="Customer Login">
+          <i class="fas fa-user"></i>
+        </a>
+
+        <!-- Track Tech Icon -->
+        <a href="technician-tracking.html" class="header-icon-btn active" title="Track Tech" aria-label="Track Tech">
+          <i class="fas fa-location-crosshairs text-success"></i>
+        </a>
+
+        <!-- Book Repair Icon -->
+        <a href="services.html" class="header-icon-btn header-icon-accent" title="Book Repair" aria-label="Book Repair">
+          <i class="fas fa-calendar-check"></i>
+        </a>
+
+        <button class="hamburger-toggle" id="hamburgerToggle" aria-label="Toggle navigation">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Live Tracking Interface -->
+  <section class="section-padding pt-5 mt-5">
+    <div class="container">
+      <div class="row gy-4">
+        <!-- Map Canvas / Visualization Column -->
+        <div class="col-lg-8" data-aos="fade-right">
+          <div class="card-dark p-3 position-relative overflow-hidden shadow-lg border border-secondary" style="min-height: 480px; background: #1a261f;">
+            
+            <!-- Map Header Overlay -->
+            <div class="position-absolute top-0 start-0 w-100 p-3 z-3 d-flex justify-content-between align-items-center bg-dark-card backdrop-blur">
+              <div class="d-flex align-items-center gap-2">
+                <span class="anim-pulse-beacon p-2 bg-success"></span>
+                <span class="fw-bold text-white small">Order #FX-98421 • Washing Machine Repair</span>
+              </div>
+              <span class="badge bg-success px-3 py-2">En Route</span>
+            </div>
+
+            <!-- Stylized Simulated Grid Map Surface -->
+            <div class="w-100 h-100 position-relative rounded-4" style="background: radial-gradient(#2d4436 1px, transparent 1px); background-size: 24px 24px; min-height: 420px; border: 1px solid rgba(255,255,255,0.05);">
+              
+              <!-- Destination Pin -->
+              <div class="position-absolute top-50 end-0 translate-middle text-center" style="right: 15%;">
+                <div class="bg-danger text-white rounded-circle p-2 shadow-lg anim-pulse-beacon d-inline-block">
+                  <i class="fas fa-house fs-4"></i>
+                </div>
+                <span class="d-block small text-white fw-bold mt-1 bg-dark px-2 py-1 rounded">Your Residence</span>
+              </div>
+
+              <!-- Animated Moving Service Van Avatar -->
+              <div class="position-absolute text-center" id="simulatedVanMarker" style="top: 45%; left: 20%; transition: all 0.1s linear;">
+                <div class="bg-success text-white p-3 rounded-circle shadow-lg d-inline-block">
+                  <i class="fas fa-van-shuttle fs-3"></i>
+                </div>
+                <span class="d-block small text-white fw-bold mt-1 bg-dark px-2 py-1 rounded border border-success">Van FX-894</span>
+              </div>
+
+              <!-- Route Path Vector Simulation -->
+              <svg class="position-absolute top-0 start-0 w-100 h-100" style="pointer-events: none;">
+                <path d="M 120 220 Q 300 150 500 220 T 700 220" stroke="#5D8C63" stroke-width="4" stroke-dasharray="8,8" fill="none"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technician Bio & ETA Sidebar Column -->
+        <div class="col-lg-4" data-aos="fade-left">
+          <!-- ETA Timer Card -->
+          <div class="card-white p-4 mb-4 text-center border-success">
+            <span class="small text-muted text-uppercase fw-bold">Estimated Arrival Time</span>
+            <div class="display-4 fw-bold text-success my-2" id="trackingEtaTimer">14:32</div>
+            <p class="small text-muted mb-0"><i class="fas fa-location-arrow text-success me-1"></i> 1.8 miles away • Traffic Smooth</p>
+          </div>
+
+          <!-- Live Dashcam Video Feed Card -->
+          <div class="video-card-container mb-4">
+            <span class="video-overlay-badge"><i class="fas fa-video text-danger me-1"></i> Live Van Dashcam</span>
+            <video autoplay loop muted playsinline poster="imge/Appliance Repair Technicians.jpg">
+              <source src="video/New folder/16641476-uhd_3840_2160_30fps.mp4" type="video/mp4">
+            </video>
+            <div class="p-3 bg-dark text-white">
+              <span class="badge bg-danger me-2">LIVE STREAM</span>
+              <span class="small text-white-50">Van #894 On-Road Feed</span>
+            </div>
+          </div>
+
+          <!-- Master Engineer Bio Card -->
+          <div class="card-white p-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <img src="imge/Appliance Repair Technicians.jpg" class="rounded-circle border border-2 border-success" width="64" height="64" style="object-fit: cover;" alt="Engineer">
+              <div>
+                <h5 class="mb-0 fw-bold">David Miller</h5>
+                <span class="small text-muted">Senior OEM Specialist</span>
+                <div class="text-warning small mt-1"><i class="fas fa-star"></i> 4.95 (340+ Repairs)</div>
+              </div>
+            </div>
+
+            <div class="p-3 bg-light rounded-3 mb-3 small">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="text-muted">Vehicle:</span>
+                <span class="fw-bold">FixMaster Eco Van</span>
+
+              </div>
+              <div class="d-flex justify-content-between mb-1">
+                <span class="text-muted">License Plate:</span>
+                <span class="fw-bold">FX-894-VAN</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span class="text-muted">Equipped Parts:</span>
+                <span class="fw-bold text-success"><i class="fas fa-circle-check"></i> Genuine Samsung Parts</span>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <a href="tel:18005553496" class="btn-primary-custom flex-grow-1 py-2 fs-6">
+                <i class="fas fa-phone"></i> Call Tech
+              </a>
+              <button class="btn-secondary-custom px-3" onclick="alert('Support Chat: Engineer David is driving safely and will respond upon arrival.');">
+                <i class="fas fa-comment"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Status Log Timeline -->
+  <section class="section-padding pt-0">
+    <div class="container">
+      <div class="card-white p-4">
+        <h4 class="fs-5 mb-4"><i class="fas fa-list-check text-success me-2"></i> Live Service Progress Log</h4>
+        <div class="row g-3 text-center">
+          <div class="col-6 col-md-3 tracking-step-item completed">
+            <div class="p-3 bg-light rounded-3 border-start border-4 border-success">
+              <i class="fas fa-check-circle text-success fs-5 mb-1"></i>
+              <h6 class="mb-0 small fw-bold">1. Order Placed</h6>
+              <span class="small text-muted">10:15 AM</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 tracking-step-item completed">
+            <div class="p-3 bg-light rounded-3 border-start border-4 border-success">
+              <i class="fas fa-check-circle text-success fs-5 mb-1"></i>
+              <h6 class="mb-0 small fw-bold">2. Engineer Dispatched</h6>
+              <span class="small text-muted">10:20 AM</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 tracking-step-item active">
+            <div class="p-3 bg-light rounded-3 border-start border-4 border-primary">
+              <i class="fas fa-van-shuttle text-primary fs-5 mb-1"></i>
+              <h6 class="mb-0 small fw-bold">3. In Transit</h6>
+              <span class="small text-muted">10:28 AM (Active)</span>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 tracking-step-item">
+            <div class="p-3 bg-light rounded-3 opacity-50">
+              <i class="fas fa-clock text-muted fs-5 mb-1"></i>
+              <h6 class="mb-0 small fw-bold">4. Diagnosis & Fix</h6>
+              <span class="small text-muted">Pending</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Luxury Footer -->
+  <footer class="footer-fixmaster">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        <div class="col-12 col-lg-4 footer-column">
+          <a href="index.html" class="footer-logo">
+            <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
+            <span>FixMaster</span>
+          </a>
+          <p class="small text-white-50 mb-4">
+            Next-generation home appliance repair services designed for modern luxury residences and smart home ecosystems.
+          </p>
+          <div class="footer-social-box">
+            <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2 footer-column">
+          <h5 class="footer-links-title">Navigation</h5>
+          <ul class="footer-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="home-2.html">Home2</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-3 col-lg-2 footer-column">
+          <h5 class="footer-links-title">Portals</h5>
+          <ul class="footer-menu">
+            <li><a href="technician-tracking.html">Live GPS Tracking</a></li>
+            <li><a href="dashboard.html">Customer Dashboard</a></li>
+            <li><a href="login.html">Member Login</a></li>
+            <li><a href="register.html">Create Account</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 footer-column">
+          <h5 class="footer-links-title">Emergency Hotline</h5>
+          <div class="p-3 bg-white-10 rounded-4 border border-secondary mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <i class="fas fa-phone-volume text-success fs-3"></i>
+              <div>
+                <span class="small text-white-50 d-block">24/7 Priority Repair Concierge</span>
+                <a href="tel:18005553496" class="fs-5 fw-bold text-white">+1 (800) 555-FIXMASTER</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom text-center">
+        <p class="mb-0">&copy; 2026 FixMaster Home Appliance Repair. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/tracking.js"></script>
+</body>
+</html>
