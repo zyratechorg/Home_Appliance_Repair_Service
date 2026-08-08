@@ -265,11 +265,16 @@ body.dark-theme .navbar-fixmaster.scrolled {
 
 .header-icon-btn:hover,
 .header-icon-btn.active {
-  background: var(--accent-primary);
-  color: #FFFFFF;
-  border-color: var(--accent-primary);
+  background: var(--accent-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--accent-primary) !important;
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(93, 140, 99, 0.3);
+  box-shadow: 0 6px 16px rgba(93, 140, 99, 0.35) !important;
+}
+
+.header-icon-btn:hover i,
+.header-icon-btn.active i {
+  color: #FFFFFF !important;
 }
 
 .header-icon-accent {
@@ -279,9 +284,19 @@ body.dark-theme .navbar-fixmaster.scrolled {
 }
 
 .header-icon-accent:hover {
-  background: var(--bg-dark) !important;
+  background: #4C7752 !important;
   color: #FFFFFF !important;
   transform: translateY(-2px);
+}
+
+/* Dashboard Sidebar Navigation Icon Alignment (Item 24) */
+.dash-nav-btn i {
+  font-size: 1.1rem !important;
+  width: 22px !important;
+  text-align: center !important;
+  margin-right: 10px !important;
+  flex-shrink: 0 !important;
+  display: inline-block !important;
 }
 
 /* Modern Buttons */
@@ -597,10 +612,36 @@ body.dark-theme .tilt-card,
 body.dark-theme .service-card,
 body.dark-theme .testimonial-card,
 body.dark-theme .timeline-step-card,
-body.dark-theme .feature-strip-container {
-  background-color: #000000 !important;
-  border-color: #222222 !important;
+.timeline-step-card {
+  background-color: #16221A !important;
+  background: #16221A !important;
+  border: 1px solid rgba(93, 140, 99, 0.4) !important;
   color: #FFFFFF !important;
+  opacity: 1 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+.timeline-step-card *,
+body.dark-theme .timeline-step-card * {
+  opacity: 1 !important;
+}
+
+.timeline-step-card h4,
+body.dark-theme .timeline-step-card h4 {
+  color: #FFFFFF !important;
+}
+
+.timeline-step-card p,
+body.dark-theme .timeline-step-card p {
+  color: #E2E8F0 !important;
+}
+
+.timeline-step-card .step-number-badge,
+body.dark-theme .timeline-step-card .step-number-badge {
+  background: #2e7d32 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.4) !important;
 }
 
 body.dark-theme .card-white h1, body.dark-theme .card-white h2, body.dark-theme .card-white h3, body.dark-theme .card-white h4, body.dark-theme .card-white h5, body.dark-theme .card-white h6,
@@ -744,13 +785,24 @@ body.dark-theme .card-white .text-muted, body.dark-theme .card-glass .text-muted
 }
 
 .service-badge-pill {
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: var(--radius-full);
-  background: var(--bg-secondary);
-  color: var(--text-dark);
+  background: rgba(93, 140, 99, 0.14);
+  color: #1E3A27 !important;
+  border: 1px solid rgba(93, 140, 99, 0.3);
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-block;
+}
+
+body.dark-theme .service-badge-pill,
+body.dark-theme .card-glass .service-badge-pill,
+body.dark-theme .card-white .service-badge-pill {
+  background: rgba(93, 140, 99, 0.3) !important;
+  color: #A3E635 !important;
+  border: 1px solid rgba(163, 230, 53, 0.45) !important;
 }
 
 .service-title {
@@ -998,28 +1050,76 @@ body.dark-theme .dropdown-menu {
   box-shadow: 0 10px 30px rgba(255, 255, 255, 0.03) !important;
 }
 
-/* White Text in Dark View */
+/* Dark Mode Typography & Contrast Controls */
 body.dark-theme h1,
 body.dark-theme h2,
 body.dark-theme h3,
 body.dark-theme h4,
 body.dark-theme h5,
 body.dark-theme h6,
-body.dark-theme p,
-body.dark-theme span,
-body.dark-theme li,
-body.dark-theme label,
-body.dark-theme div,
-body.dark-theme .text-dark,
 body.dark-theme .nav-link-custom,
 body.dark-theme .mobile-drawer-link,
 body.dark-theme .navbar-brand-custom span {
   color: #FFFFFF !important;
 }
 
-body.dark-theme .text-muted,
-body.dark-theme .lead {
-  color: #CCCCCC !important;
+body.dark-theme p:not(.text-dark):not(.bg-white *):not(.bg-light *),
+body.dark-theme li:not(.text-dark):not(.bg-white *):not(.bg-light *),
+body.dark-theme label:not(.text-dark):not(.bg-white *):not(.bg-light *) {
+  color: #E2E8F0;
+}
+
+body.dark-theme .text-muted:not(.bg-white *):not(.bg-light *),
+body.dark-theme .lead:not(.text-dark):not(.bg-white *):not(.bg-light *) {
+  color: #CBD5E1;
+}
+
+/* Explicit Contrast Rules for Light Elements & Floating Badges/Pills in Dark Mode */
+body.dark-theme .bg-white,
+body.dark-theme .bg-light,
+body.dark-theme .bg-white-card,
+body.dark-theme .text-dark,
+body.dark-theme .bg-white *,
+body.dark-theme .bg-light *,
+body.dark-theme .bg-white-card *,
+body.dark-theme .text-dark * {
+  color: #1E293B !important;
+}
+
+/* Fix floating light badge text & icons */
+body.dark-theme .bg-white span,
+body.dark-theme .bg-white div,
+body.dark-theme .bg-light span,
+body.dark-theme .bg-light div,
+body.dark-theme .floating-experience-badge *,
+body.dark-theme .gsap-float-item.bg-white * {
+  color: #1E293B !important;
+}
+
+/* Buttons in Dark View */
+body.dark-theme .btn-secondary-custom {
+  background: #FFFFFF !important;
+  color: #1E293B !important;
+  border-color: #FFFFFF !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+body.dark-theme .btn-secondary-custom * {
+  color: #1E293B !important;
+}
+
+body.dark-theme .btn-secondary-custom i.text-success {
+  color: #2e7d32 !important;
+}
+
+body.dark-theme .btn-secondary-custom:hover {
+  background: var(--accent-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--accent-primary) !important;
+}
+
+body.dark-theme .btn-secondary-custom:hover * {
+  color: #FFFFFF !important;
 }
 
 /* Links & Accents in Dark View */
@@ -1174,4 +1274,257 @@ body.dark-theme[dir="rtl"] .dash-sidebar,
 [dir="rtl"] .dash-nav-btn {
   text-align: right !important;
 }
+
+/* ==========================================================================
+   ENHANCED DARK MODE CONTRAST, HOVER STATES & COMPONENT FIXES
+   ========================================================================== */
+
+/* Dark Mode Tag & Badge Text Contrast Fixes */
+body.dark-theme .tag,
+body.dark-theme .badge:not(.bg-success):not(.bg-danger):not(.bg-primary):not(.bg-white),
+body.dark-theme .eyebrow-badge,
+body.dark-theme .specialist-card .tag,
+body.dark-theme .service-badge-pill {
+  color: #A3E635 !important;
+  background: rgba(93, 140, 99, 0.25) !important;
+  border: 1px solid rgba(163, 230, 53, 0.45) !important;
+}
+
+/* Vehicle & Tech Info Box Dark Mode Safeguards */
+body.dark-theme .tech-info-box {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+body.dark-theme .tech-info-label {
+  color: #CBD5E1 !important;
+}
+
+body.dark-theme .tech-info-val {
+  color: #FFFFFF !important;
+}
+
+/* Live Service Progress Log Dark Theme Safeguards */
+body.dark-theme .tracking-step-card {
+  background: #18241C !important;
+  border-top: 1px solid rgba(93, 140, 99, 0.3) !important;
+  border-bottom: 1px solid rgba(93, 140, 99, 0.3) !important;
+  border-right: 1px solid rgba(93, 140, 99, 0.3) !important;
+}
+
+body.dark-theme .tracking-step-card.pending {
+  background: #121814 !important;
+  border-top-color: rgba(255, 255, 255, 0.1) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+  border-right-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+body.dark-theme .tracking-step-title {
+  color: #FFFFFF !important;
+}
+
+body.dark-theme .tracking-step-time:not(.text-success) {
+  color: #CBD5E1 !important;
+}
+
+/* Dark Mode Footer Links Hover State */
+body.dark-theme .footer-menu a:hover,
+body.dark-theme .footer-links a:hover,
+body.dark-theme .footer-column a:hover {
+  color: var(--accent-primary) !important;
+  text-decoration: underline !important;
+}
+
+/* Contact Page Dark Mode Text Contrast (Item 36) */
+body.dark-theme .p-3.bg-white {
+  background: #18241C !important;
+  border-color: rgba(93, 140, 99, 0.35) !important;
+  color: #FFFFFF !important;
+}
+
+body.dark-theme .p-3.bg-white h6,
+body.dark-theme .p-3.bg-white a,
+body.dark-theme .p-3.bg-white .text-muted {
+  color: #FFFFFF !important;
+}
+
+/* Modern Auth Pages Styling (Matching Reference Images) */
+.auth-page-body {
+  background: linear-gradient(135deg, #070D18 0%, #0C1728 50%, #060B14 100%) !important;
+  color: #FFFFFF !important;
+}
+
+body.dark-theme.auth-page-body {
+  background: linear-gradient(135deg, #050A12 0%, #091220 50%, #04080F 100%) !important;
+}
+
+.auth-card-modern {
+  max-width: 450px;
+  width: 100%;
+  background: rgba(14, 25, 42, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.auth-form-label {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.06em !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  color: #94A3B8 !important;
+  margin-bottom: 6px !important;
+  display: block !important;
+}
+
+.auth-input {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #FFFFFF !important;
+  border-radius: 10px !important;
+  padding: 12px 16px !important;
+  font-size: 0.9rem !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-input:focus {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: #10B981 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+.auth-input::placeholder {
+  color: #64748B !important;
+  opacity: 1 !important;
+}
+
+.auth-checkbox {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.auth-checkbox:checked {
+  background-color: #10B981 !important;
+  border-color: #10B981 !important;
+}
+
+.auth-divider {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  line-height: 0.1em;
+}
+
+.auth-divider-text {
+  background: #0E192A !important;
+  color: #64748B !important;
+}
+
+.auth-social-btn {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 10px !important;
+  padding: 10px 16px !important;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.auth-social-btn:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  transform: translateY(-2px);
+}
+
+/* Video Feed & Media Hover Scale Clipping Fix */
+.video-feed-card,
+.video-card-container,
+.media-gallery-card,
+.specialist-card-img-wrapper {
+  overflow: hidden !important;
+  position: relative !important;
+  border-radius: var(--radius-lg) !important;
+  isolation: isolate !important;
+  -webkit-mask-image: -webkit-radial-gradient(white, black) !important;
+  mask-image: radial-gradient(white, black) !important;
+  transform: translateZ(0) !important;
+  transition: transform 0.4s ease, box-shadow 0.4s ease !important;
+}
+
+.video-card-container video,
+.media-gallery-card img,
+.video-feed-card img {
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease-out !important;
+  will-change: transform;
+}
+
+.video-card-container:hover video,
+.media-gallery-card:hover img,
+.video-feed-card:hover img {
+  transform: scale(1.04) !important;
+}
+
+.video-card-container:hover,
+.media-gallery-card:hover,
+.video-feed-card:hover {
+  transform: translateY(-4px) translateZ(0) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Nav Bar Button Hover Contrast Safeguard */
+.header-icon-btn:hover {
+  background: var(--accent-primary) !important;
+  color: #FFFFFF !important;
+  border-color: var(--accent-primary) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(93, 140, 99, 0.3);
+}
+
+/* Interactive Map Section Container (Contact Page) */
+.contact-map-wrapper {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--glass-shadow);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+body.dark-theme .contact-map-wrapper {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.contact-map-iframe {
+  width: 100%;
+  height: 450px;
+  border: 0;
+}
+
+/* Redesigned Login & Register Split UI Styles */
+.auth-split-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-hover);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+body.dark-theme .auth-split-card {
+  background: #141C16;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.auth-hero-side {
+  background: linear-gradient(135deg, var(--bg-dark), #17281D);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px;
+}
+
+/* Alignment utilities for forms & cards */
+.contact-form-container .btn-primary-custom {
+  width: 100%;
+}
+
 

@@ -176,7 +176,7 @@
               <div
                 class="position-absolute top-0 start-0 m-3 bg-white text-dark rounded-pill px-3 py-2 shadow-lg border d-inline-flex align-items-center gap-2 gsap-float-item anim-float-slow z-3">
                 <span class="anim-pulse-beacon p-2 bg-success rounded-circle"></span>
-                <span class="small fw-bold text-dark">Live GPS Van En-Route</span>
+                <span class="small fw-bold text-dark" style="color: #1E293B !important;">Live GPS Van En-Route</span>
               </div>
 
               <!-- Floating Overlay Badge 2: Diagnostic Chip -->
@@ -370,12 +370,16 @@
       <div class="row g-4">
         <!-- Video Card 1 -->
         <div class="col-12 col-md-4" data-aos="fade-up" data-aos-delay="100">
-          <div class="video-card-container tilt-card">
-            <span class="video-overlay-badge"><i class="fas fa-circle-play text-danger me-1"></i> Live Inspection</span>
+          <div class="video-card-container">
             <video autoplay loop muted playsinline poster="imge/Appliance Repair Technicians.jpg">
               <source src="video/New folder/14120079_1920_1080_25fps.mp4" type="video/mp4">
             </video>
             <div class="p-3 bg-dark text-white">
+              <div class="mb-2">
+                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1.5 rounded-pill small fw-bold">
+                  <i class="fas fa-circle-play text-danger me-1"></i> Live Inspection
+                </span>
+              </div>
               <h5 class="fs-6 fw-bold mb-1 text-white">Master Engineer Diagnostic Scan</h5>
               <p class="small text-white-50 mb-0">Multi-point sensor test & live circuit board analysis.</p>
             </div>
@@ -384,12 +388,16 @@
 
         <!-- Video Card 2 -->
         <div class="col-12 col-md-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="video-card-container tilt-card">
-            <span class="video-overlay-badge"><i class="fas fa-circle-play text-danger me-1"></i> Drum Balancing</span>
+          <div class="video-card-container">
             <video autoplay loop muted playsinline poster="imge/Washing Machine R.jpg">
               <source src="video/New folder/4296258-hd_1920_1080_30fps.mp4" type="video/mp4">
             </video>
             <div class="p-3 bg-dark text-white">
+              <div class="mb-2">
+                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1.5 rounded-pill small fw-bold">
+                  <i class="fas fa-circle-play text-danger me-1"></i> Drum Balancing
+                </span>
+              </div>
               <h5 class="fs-6 fw-bold mb-1 text-white">High-Speed Inverter Motor Tuning</h5>
               <p class="small text-white-50 mb-0">Vibration dampening and bearing replacement.</p>
             </div>
@@ -398,12 +406,16 @@
 
         <!-- Video Card 3 -->
         <div class="col-12 col-md-4" data-aos="fade-up" data-aos-delay="300">
-          <div class="video-card-container tilt-card">
-            <span class="video-overlay-badge"><i class="fas fa-circle-play text-danger me-1"></i> HVAC Gas Jet</span>
+          <div class="video-card-container">
             <video autoplay loop muted playsinline poster="imge/Air Conditioner Repair.jpg">
               <source src="video/New folder/5892542-uhd_3840_2160_30fps.mp4" type="video/mp4">
             </video>
             <div class="p-3 bg-dark text-white">
+              <div class="mb-2">
+                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1.5 rounded-pill small fw-bold">
+                  <i class="fas fa-circle-play text-danger me-1"></i> HVAC Gas Jet
+                </span>
+              </div>
               <h5 class="fs-6 fw-bold mb-1 text-white">Dual-Compressor Gas Refilling</h5>
               <p class="small text-white-50 mb-0">High-pressure leak sealing & chemical coil wash.</p>
             </div>
@@ -492,95 +504,104 @@
     </div>
   </section>
 
-  <!-- How It Works Timeline -->
-
+  <!-- How It Works Timeline / Seamless Section -->
   <section class="section-padding section-dark-bg">
     <div class="container position-relative z-2">
       <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
-        <div class="eyebrow-badge eyebrow-badge-dark"><i class="fas fa-route"></i> Seamless Journey</div>
-        <h2 class="text-display-2 mb-3">How FixMaster Works</h2>
-        <p class="text-white-50">From your first click to a perfectly working home appliance in 7 transparent steps.</p>
+        <div class="eyebrow-badge eyebrow-badge-dark"><i class="fas fa-route"></i> Seamless Service Journey</div>
+        <h2 class="text-display-2 mb-3">Instant Dispatch to Perfect Restoration</h2>
+        <p class="text-white-50">Experience a fully transparent, 4-step smart repair ecosystem powered by real-time GPS tracking and certified OEM engineers.</p>
       </div>
 
       <div class="row g-4 timeline-curved-wrapper">
         <!-- Step 1 -->
-        <div class="col-12 col-md-6 col-lg-3">
-          <div class="timeline-step-card active">
-            <div class="step-number-badge">01</div>
-            <h4 class="fs-5 mb-2">Book Service</h4>
-            <p class="small text-muted mb-0">Select your broken appliance and choose a convenient instant slot.</p>
+        <div class="col-12 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="timeline-step-card active h-100 p-4 rounded-4 border border-secondary shadow-lg">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="step-number-badge bg-success text-white fw-bold px-3 py-1 rounded-pill">01</div>
+              <i class="fas fa-calendar-check text-success fs-4"></i>
+            </div>
+            <h4 class="fs-5 mb-2 text-white">Instant Booking</h4>
+            <p class="small text-white-50 mb-0">Select your appliance issue & receive a confirmed 60-minute service slot instantly.</p>
           </div>
         </div>
+
         <!-- Step 2 -->
-        <div class="col-12 col-md-6 col-lg-3">
-          <div class="timeline-step-card">
-            <div class="step-number-badge">02</div>
-            <h4 class="fs-5 mb-2">Master Assigned</h4>
-            <p class="small text-muted mb-0">A certified specialist with OEM tools is dispatched to your address.</p>
+        <div class="col-12 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="timeline-step-card active h-100 p-4 rounded-4 border border-secondary shadow-lg">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="step-number-badge bg-success text-white fw-bold px-3 py-1 rounded-pill">02</div>
+              <i class="fas fa-microchip text-success fs-4"></i>
+            </div>
+            <h4 class="fs-5 mb-2 text-white">Master Assigned</h4>
+            <p class="small text-white-50 mb-0">An OEM-certified senior engineer is dispatched with genuine replacement parts.</p>
           </div>
         </div>
+
         <!-- Step 3 -->
-        <div class="col-12 col-md-6 col-lg-3">
-          <div class="timeline-step-card">
-            <div class="step-number-badge">03</div>
-            <h4 class="fs-5 mb-2">Live Van Tracking</h4>
-            <p class="small text-muted mb-0">Track technician ETA live on map with OTP security verification.</p>
+        <div class="col-12 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="timeline-step-card active h-100 p-4 rounded-4 border border-secondary shadow-lg">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="step-number-badge bg-success text-white fw-bold px-3 py-1 rounded-pill">03</div>
+              <i class="fas fa-location-crosshairs text-success fs-4"></i>
+            </div>
+            <h4 class="fs-5 mb-2 text-white">Live GPS Van Tracking</h4>
+            <p class="small text-white-50 mb-0">Monitor service van ETA in real-time with OTP security verification upon arrival.</p>
           </div>
         </div>
+
         <!-- Step 4 -->
-        <div class="col-12 col-md-6 col-lg-3">
-          <div class="timeline-step-card">
-            <div class="step-number-badge">04</div>
-            <h4 class="fs-5 mb-2">Smart Diagnosis</h4>
-            <p class="small text-muted mb-0">Multi-point digital inspection with upfront transparent pricing quote.</p>
+        <div class="col-12 col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+          <div class="timeline-step-card active h-100 p-4 rounded-4 border border-secondary shadow-lg">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="step-number-badge bg-success text-white fw-bold px-3 py-1 rounded-pill">04</div>
+              <i class="fas fa-shield-check text-success fs-4"></i>
+            </div>
+            <h4 class="fs-5 mb-2 text-white">Guaranteed Fix</h4>
+            <p class="small text-white-50 mb-0">Upfront digital quote, precision restoration, and a 90-day parts warranty.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Testimonials Carousel -->
+  <!-- Testimonials Carousel / Homeowner Trust Section -->
   <section class="section-padding">
     <div class="container">
       <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
         <div class="eyebrow-badge"><i class="fas fa-quote-left"></i> Homeowner Trust</div>
         <h2 class="text-display-2 mb-3">Loved by Discerning Homeowners</h2>
+        <p>Read real verified reviews from smart homeowners who rely on FixMaster for white-glove appliance service.</p>
       </div>
 
       <div class="swiper testimonial-swiper pb-5">
         <div class="swiper-wrapper">
           <!-- Slide 1 -->
           <div class="swiper-slide">
-            <div class="card-white p-4 h-100">
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <img src="imge/Appliance Repair Technicians.jpg" class="rounded-circle" width="50" height="50"
+            <div class="card-white trust-card p-4 h-100 d-flex flex-column justify-content-between text-center">
+              <div>
+                <img src="imge/Appliance Repair Technicians.jpg" class="rounded-circle border border-2 border-success mx-auto mb-3 d-block" width="64" height="64"
                   style="object-fit: cover;" alt="Client">
-                <div>
-                  <h5 class="mb-0 fs-6 fw-bold">Eleanor Vance</h5>
-                  <span class="small text-muted">Smart Home Owner</span>
-                </div>
+                <h5 class="mb-0 fs-6 fw-bold text-center">Eleanor Vance</h5>
+                <span class="small text-muted text-center d-block mb-2">Smart Home Owner</span>
+                <div class="text-warning mb-3 text-center"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="fst-italic text-muted mb-0 text-center">"FixMaster saved our custom French-door refrigerator. The engineer arrived in 25 minutes, used genuine parts, and gave us a full diagnostic report!"</p>
               </div>
-              <div class="text-warning mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                  class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-              <p class="fst-italic text-muted">"FixMaster saved our custom French-door refrigerator. The engineer
-                arrived in 25 minutes, used genuine parts, and gave us a full diagnostic report!"</p>
             </div>
           </div>
           <!-- Slide 2 -->
           <div class="swiper-slide">
-            <div class="card-white p-4 h-100">
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <img src="imge/Appliance Repair Techniciansl.jpg" class="rounded-circle" width="50" height="50"
+            <div class="card-white trust-card p-4 h-100 d-flex flex-column justify-content-between text-center">
+              <div>
+                <img src="imge/Appliance Repair Techniciansl.jpg" class="rounded-circle border border-2 border-success mx-auto mb-3 d-block" width="64" height="64"
                   style="object-fit: cover;" alt="Client">
-                <div>
-                  <h5 class="mb-0 fs-6 fw-bold">Marcus Sterling</h5>
-                  <span class="small text-muted">Architect</span>
-                </div>
+                <h5 class="mb-0 fs-6 fw-bold text-center">Marcus Sterling</h5>
+                <span class="small text-muted text-center d-block mb-2">Architect & Resident</span>
+                <div class="text-warning mb-3 text-center"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="fst-italic text-muted mb-0 text-center">"The live technician tracking on the website is incredible. Knowing exactly when the service van would arrive made scheduling effortless."</p>
               </div>
-              <div class="text-warning mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                  class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-              <p class="fst-italic text-muted">"The live technician tracking on the website is incredible. Knowing
-                exactly when the service van would arrive made scheduling effortless."</p>
             </div>
           </div>
         </div>
