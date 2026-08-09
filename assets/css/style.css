@@ -97,6 +97,16 @@ img {
   display: block;
 }
 
+/* Maintain crisp circular avatars without height distortion */
+img.rounded-circle, 
+.avatar-img, 
+.testimonial-avatar {
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  flex-shrink: 0 !important;
+}
+
 /* Container Spacing */
 .section-padding {
   padding: 100px 0;
@@ -181,13 +191,24 @@ body.dark-theme .navbar-fixmaster.scrolled {
 }
 
 .navbar-brand-custom {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--text-dark);
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-family: var(--font-heading) !important;
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+  color: var(--text-dark) !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+.navbar-fixmaster .container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 12px !important;
 }
 
 .brand-icon-box {
@@ -1012,16 +1033,24 @@ body.dark-theme .card-white .service-badge-pill {
    PURE BLACK DARK THEME OVERRIDES
    ========================================================================== */
 
+html.dark-theme,
 body.dark-theme {
-  background-color: #000000 !important;
-  background: #000000 !important;
+  background-color: #050B07 !important;
+  background: #050B07 !important;
   color: #FFFFFF !important;
   --text-dark: #FFFFFF;
-  --bg-primary: #000000;
-  --glass-bg: rgba(0, 0, 0, 0.95);
-  --card-bg: #000000;
+  --bg-primary: #050B07;
+  --glass-bg: rgba(5, 11, 7, 0.95);
+  --card-bg: #0C140E;
 }
 
+html.dark-theme,
+html.dark-theme .bg-animated-mesh,
+html.dark-theme section,
+html.dark-theme main,
+html.dark-theme header,
+html.dark-theme footer,
+html.dark-theme .section-dark-bg,
 body.dark-theme,
 body.dark-theme .bg-animated-mesh,
 body.dark-theme section,
@@ -1029,11 +1058,21 @@ body.dark-theme main,
 body.dark-theme header,
 body.dark-theme footer,
 body.dark-theme .section-dark-bg {
-  background-color: #000000 !important;
-  background: #000000 !important;
+  background-color: #050B07 !important;
+  background: #050B07 !important;
 }
 
 /* Card Backgrounds in Dark View */
+html.dark-theme .card-white,
+html.dark-theme .card-glass,
+html.dark-theme .card-dark,
+html.dark-theme .tilt-card,
+html.dark-theme .feature-strip-container,
+html.dark-theme .mobile-drawer-content,
+html.dark-theme .timeline-step-card,
+html.dark-theme .stat-card,
+html.dark-theme .modal-content,
+html.dark-theme .dropdown-menu,
 body.dark-theme .card-white,
 body.dark-theme .card-glass,
 body.dark-theme .card-dark,
@@ -1044,68 +1083,113 @@ body.dark-theme .timeline-step-card,
 body.dark-theme .stat-card,
 body.dark-theme .modal-content,
 body.dark-theme .dropdown-menu {
-  background-color: #000000 !important;
-  background: #000000 !important;
-  border: 1px solid #222222 !important;
-  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.03) !important;
+  background-color: #0E1711 !important;
+  background: #0E1711 !important;
+  border: 1px solid rgba(16, 185, 129, 0.2) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  color: #FFFFFF !important;
 }
 
-/* Dark Mode Typography & Contrast Controls */
-body.dark-theme h1,
-body.dark-theme h2,
-body.dark-theme h3,
-body.dark-theme h4,
-body.dark-theme h5,
-body.dark-theme h6,
+/* Dark Mode Container Backgrounds (.bg-light & .bg-white) & High Contrast Text */
+html.dark-theme .bg-light,
+html.dark-theme .bg-light-subtle,
+body.dark-theme .bg-light,
+body.dark-theme .bg-light-subtle {
+  background-color: #16241B !important;
+  background: #16241B !important;
+  border: 1px solid rgba(16, 185, 129, 0.25) !important;
+  color: #FFFFFF !important;
+}
+
+html.dark-theme .bg-white,
+body.dark-theme .bg-white {
+  background-color: #111C14 !important;
+  background: #111C14 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #FFFFFF !important;
+}
+
+/* Ensure ALL headings, text, and labels in Dark Mode are crisp white or bright slate */
+html.dark-theme h1, html.dark-theme h2, html.dark-theme h3,
+html.dark-theme h4, html.dark-theme h5, html.dark-theme h6,
+body.dark-theme h1, body.dark-theme h2, body.dark-theme h3,
+body.dark-theme h4, body.dark-theme h5, body.dark-theme h6,
 body.dark-theme .nav-link-custom,
 body.dark-theme .mobile-drawer-link,
 body.dark-theme .navbar-brand-custom span {
   color: #FFFFFF !important;
 }
 
-body.dark-theme p:not(.text-dark):not(.bg-white *):not(.bg-light *),
-body.dark-theme li:not(.text-dark):not(.bg-white *):not(.bg-light *),
-body.dark-theme label:not(.text-dark):not(.bg-white *):not(.bg-light *) {
+html.dark-theme p, html.dark-theme li, html.dark-theme label, html.dark-theme span,
+body.dark-theme p, body.dark-theme li, body.dark-theme label, body.dark-theme span {
   color: #E2E8F0;
 }
 
-body.dark-theme .text-muted:not(.bg-white *):not(.bg-light *),
-body.dark-theme .lead:not(.text-dark):not(.bg-white *):not(.bg-light *) {
-  color: #CBD5E1;
+html.dark-theme .text-muted,
+body.dark-theme .text-muted,
+html.dark-theme .lead,
+body.dark-theme .lead {
+  color: #94A3B8 !important;
 }
 
-/* Explicit Contrast Rules for Light Elements & Floating Badges/Pills in Dark Mode */
-body.dark-theme .bg-white,
-body.dark-theme .bg-light,
-body.dark-theme .bg-white-card,
-body.dark-theme .text-dark,
-body.dark-theme .bg-white *,
-body.dark-theme .bg-light *,
-body.dark-theme .bg-white-card *,
-body.dark-theme .text-dark * {
-  color: #1E293B !important;
+html.dark-theme i.text-success,
+body.dark-theme i.text-success {
+  color: #10B981 !important;
 }
 
-/* Fix floating light badge text & icons */
-body.dark-theme .bg-white span,
-body.dark-theme .bg-white div,
-body.dark-theme .bg-light span,
-body.dark-theme .bg-light div,
-body.dark-theme .floating-experience-badge *,
-body.dark-theme .gsap-float-item.bg-white * {
-  color: #1E293B !important;
+/* Badges & Pills in Dark Mode */
+html.dark-theme .badge.bg-white,
+html.dark-theme .badge.bg-light,
+body.dark-theme .badge.bg-white,
+body.dark-theme .badge.bg-light {
+  background-color: #1E293B !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+html.dark-theme .badge.bg-success-subtle,
+body.dark-theme .badge.bg-success-subtle {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+  color: #34D399 !important;
+}
+
+/* Table Text & Hover Rows in Dark Mode */
+html.dark-theme table, html.dark-theme th, html.dark-theme td,
+body.dark-theme table, body.dark-theme th, body.dark-theme td {
+  color: #FFFFFF !important;
+  background-color: transparent !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark-theme .table-hover tbody tr:hover,
+body.dark-theme .table-hover tbody tr:hover {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+  color: #FFFFFF !important;
+}
+
+/* Form Controls in Dark Mode */
+html.dark-theme .form-control, html.dark-theme .form-select, html.dark-theme .form-control-custom,
+body.dark-theme .form-control, body.dark-theme .form-select, body.dark-theme .form-control-custom {
+  background-color: #16241B !important;
+  color: #FFFFFF !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+html.dark-theme .form-control::placeholder,
+body.dark-theme .form-control::placeholder {
+  color: #94A3B8 !important;
 }
 
 /* Buttons in Dark View */
 body.dark-theme .btn-secondary-custom {
   background: #FFFFFF !important;
-  color: #1E293B !important;
+  color: #0F172A !important;
   border-color: #FFFFFF !important;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
 }
 
 body.dark-theme .btn-secondary-custom * {
-  color: #1E293B !important;
+  color: #0F172A !important;
 }
 
 body.dark-theme .btn-secondary-custom i.text-success {
@@ -1526,5 +1610,229 @@ body.dark-theme .auth-split-card {
 .contact-form-container .btn-primary-custom {
   width: 100%;
 }
+
+/* ==========================================================================
+   CARD CENTERING & ULTRA-NICE PROFILE PICTURE AVATAR STYLES
+   ========================================================================== */
+.testimonial-swiper {
+  padding-bottom: 3.5rem !important;
+  width: 100%;
+}
+
+.testimonial-swiper .swiper-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.testimonial-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.trust-card {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid rgba(16, 185, 129, 0.16);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.05);
+  padding: 2.5rem 2rem 2rem 2rem;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.trust-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #10b981, #059669);
+  opacity: 0.85;
+}
+
+.trust-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 50px rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+body.dark-theme .trust-card {
+  background: #152219;
+  border-color: rgba(16, 185, 129, 0.25);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* Avatar & Profile Pic Enhancements */
+.avatar-wrapper {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto 1.25rem auto;
+}
+
+.avatar-img-nice {
+  width: 80px !important;
+  height: 80px !important;
+  min-width: 80px !important;
+  min-height: 80px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border: 3.5px solid #10b981 !important;
+  padding: 3px;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(16, 185, 129, 0.28), 0 2px 8px rgba(0,0,0,0.06);
+  transition: all 0.35s ease;
+  display: block;
+  margin: 0 auto;
+}
+
+.avatar-wrapper:hover .avatar-img-nice,
+.trust-card:hover .avatar-img-nice {
+  transform: scale(1.08) rotate(3deg);
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.45);
+  border-color: #059669 !important;
+}
+
+.avatar-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background: #10b981;
+  color: #ffffff;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================================================
+   PERFECT GLOBAL CARD BUTTON & LIST ALIGNMENT IN ALL VIEWS
+   ========================================================================== */
+.card-white,
+.card-dark,
+.card-glass,
+.pricing-card,
+.trust-card,
+.service-card,
+.specialist-card,
+.timeline-step-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+  overflow: visible !important; /* Ensure top badges (Most Popular / Best Value) are NEVER clipped */
+  position: relative !important;
+  padding-bottom: 1.75rem !important;
+}
+
+/* Ensure top badges on featured cards sit proudly on top border */
+.card-dark .badge.position-absolute,
+.card-white .badge.position-absolute,
+.pricing-card .badge.position-absolute {
+  z-index: 10 !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4) !important;
+}
+
+.card-white > div:first-child,
+.card-dark > div:first-child,
+.card-glass > div:first-child,
+.pricing-card > div:first-child,
+.trust-card > div:first-child,
+.service-card > div:first-child {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin-bottom: 1.25rem !important;
+}
+
+/* Keep buttons cleanly contained INSIDE card padding with zero overflow */
+.card-white .btn-primary-custom,
+.card-white .btn-secondary-custom,
+.card-white .btn-dark-custom,
+.card-dark .btn-primary-custom,
+.card-dark .btn-secondary-custom,
+.card-dark .btn-dark-custom,
+.pricing-card-footer,
+.service-card-footer,
+.amc-card-cta {
+  margin-top: auto !important;
+  margin-bottom: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  bottom: 0 !important;
+  top: auto !important;
+  transform: none !important;
+  align-self: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.card-white .btn-primary-custom:hover,
+.card-white .btn-secondary-custom:hover,
+.card-dark .btn-primary-custom:hover,
+.card-dark .btn-secondary-custom:hover {
+  transform: translateY(-2px) !important;
+}
+
+/* Straight vertical alignment for checkmark list items across all sections */
+ul.list-unstyled li,
+.feature-list li,
+.pricing-card ul li,
+.trust-card ul li,
+.amc-feature-list li {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+ul.list-unstyled li i.fa-check,
+ul.list-unstyled li i.fa-check-circle,
+.feature-list li i,
+.pricing-card ul li i,
+.amc-feature-list li i {
+  flex-shrink: 0 !important;
+  margin-top: 0.25rem !important;
+  margin-right: 0.75rem !important;
+}
+
+/* Floating Hero Live Status Badge Contrast in Light & Dark Mode */
+.hero-live-status-text {
+  color: #1E293B !important;
+}
+
+html.dark-theme .hero-live-status-pill,
+body.dark-theme .hero-live-status-pill {
+  background-color: #122417 !important;
+  background: #122417 !important;
+  border-color: rgba(16, 185, 129, 0.4) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark-theme .hero-live-status-text,
+body.dark-theme .hero-live-status-text {
+  color: #FFFFFF !important;
+}
+
+
+
 
 

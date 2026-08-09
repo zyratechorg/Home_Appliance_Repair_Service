@@ -13,6 +13,21 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/animations.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <script>
+    (function() {
+      var savedTheme = localStorage.getItem('fixmaster_theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', function() {
+          document.body.classList.add('dark-theme');
+        });
+      }
+      if (localStorage.getItem('fixmaster_rtl') === 'true') {
+        document.documentElement.setAttribute('dir', 'rtl');
+      }
+    })();
+  </script>
 </head>
 <body class="auth-page-body min-vh-100 d-flex flex-column align-items-center justify-content-center position-relative py-5 px-3">
 

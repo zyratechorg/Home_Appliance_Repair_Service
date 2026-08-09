@@ -18,6 +18,21 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/animations.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <script>
+    (function() {
+      var savedTheme = localStorage.getItem('fixmaster_theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', function() {
+          document.body.classList.add('dark-theme');
+        });
+      }
+      if (localStorage.getItem('fixmaster_rtl') === 'true') {
+        document.documentElement.setAttribute('dir', 'rtl');
+      }
+    })();
+  </script>
 </head>
 
 <body class="bg-animated-mesh">
@@ -145,11 +160,11 @@
           <div class="d-flex align-items-center gap-4 pt-3">
             <div class="d-flex align-items-center gap-2">
               <div class="avatar-group d-flex">
-                <img src="imge/Appliance Repair Technicians.jpg" class="rounded-circle border border-2 border-white"
-                  width="36" height="36" style="object-fit: cover;" alt="Tech">
-                <img src="imge/Appliance Repair Techniciansl.jpg"
+                <img src="imge/avatar-eleanor.png" class="rounded-circle border border-2 border-white"
+                  width="36" height="36" style="object-fit: cover; aspect-ratio: 1/1;" alt="User">
+                <img src="imge/avatar-marcus.png"
                   class="rounded-circle border border-2 border-white ms-n2" width="36" height="36"
-                  style="object-fit: cover;" alt="Tech">
+                  style="object-fit: cover; aspect-ratio: 1/1;" alt="User">
               </div>
               <span class="fw-bold fs-6">4.9 / 5.0</span>
             </div>
@@ -174,9 +189,9 @@
 
               <!-- Floating Overlay Badge 1: Live Status -->
               <div
-                class="position-absolute top-0 start-0 m-3 bg-white text-dark rounded-pill px-3 py-2 shadow-lg border d-inline-flex align-items-center gap-2 gsap-float-item anim-float-slow z-3">
+                class="position-absolute top-0 start-0 m-3 bg-white text-dark rounded-pill px-3 py-2 shadow-lg border d-inline-flex align-items-center gap-2 gsap-float-item anim-float-slow z-3 hero-live-status-pill">
                 <span class="anim-pulse-beacon p-2 bg-success rounded-circle"></span>
-                <span class="small fw-bold text-dark" style="color: #1E293B !important;">Live GPS Van En-Route</span>
+                <span class="small fw-bold hero-live-status-text">Live GPS Van En-Route</span>
               </div>
 
               <!-- Floating Overlay Badge 2: Diagnostic Chip -->
@@ -575,14 +590,16 @@
       </div>
 
       <div class="swiper testimonial-swiper pb-5">
-        <div class="swiper-wrapper">
+        <div class="swiper-wrapper justify-content-center">
           <!-- Slide 1 -->
-          <div class="swiper-slide">
-            <div class="card-white trust-card p-4 h-100 d-flex flex-column justify-content-between text-center">
+          <div class="swiper-slide d-flex justify-content-center">
+            <div class="card-white trust-card p-4 text-center">
               <div>
-                <img src="imge/Appliance Repair Technicians.jpg" class="rounded-circle border border-2 border-success mx-auto mb-3 d-block" width="64" height="64"
-                  style="object-fit: cover;" alt="Client">
-                <h5 class="mb-0 fs-6 fw-bold text-center">Eleanor Vance</h5>
+                <div class="avatar-wrapper">
+                  <img src="imge/avatar-eleanor.png" class="avatar-img-nice" alt="Eleanor Vance">
+                  <span class="avatar-badge" title="Verified Customer"><i class="fas fa-check"></i></span>
+                </div>
+                <h5 class="mb-1 fs-6 fw-bold text-center">Eleanor Vance</h5>
                 <span class="small text-muted text-center d-block mb-2">Smart Home Owner</span>
                 <div class="text-warning mb-3 text-center"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
                     class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
@@ -591,16 +608,34 @@
             </div>
           </div>
           <!-- Slide 2 -->
-          <div class="swiper-slide">
-            <div class="card-white trust-card p-4 h-100 d-flex flex-column justify-content-between text-center">
+          <div class="swiper-slide d-flex justify-content-center">
+            <div class="card-white trust-card p-4 text-center">
               <div>
-                <img src="imge/Appliance Repair Techniciansl.jpg" class="rounded-circle border border-2 border-success mx-auto mb-3 d-block" width="64" height="64"
-                  style="object-fit: cover;" alt="Client">
-                <h5 class="mb-0 fs-6 fw-bold text-center">Marcus Sterling</h5>
+                <div class="avatar-wrapper">
+                  <img src="imge/avatar-marcus.png" class="avatar-img-nice" alt="Marcus Sterling">
+                  <span class="avatar-badge" title="Verified Customer"><i class="fas fa-check"></i></span>
+                </div>
+                <h5 class="mb-1 fs-6 fw-bold text-center">Marcus Sterling</h5>
                 <span class="small text-muted text-center d-block mb-2">Architect & Resident</span>
                 <div class="text-warning mb-3 text-center"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
                     class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
                 <p class="fst-italic text-muted mb-0 text-center">"The live technician tracking on the website is incredible. Knowing exactly when the service van would arrive made scheduling effortless."</p>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="swiper-slide d-flex justify-content-center">
+            <div class="card-white trust-card p-4 text-center">
+              <div>
+                <div class="avatar-wrapper">
+                  <img src="imge/avatar-sophia.png" class="avatar-img-nice" alt="Sophia Chen">
+                  <span class="avatar-badge" title="Verified Customer"><i class="fas fa-check"></i></span>
+                </div>
+                <h5 class="mb-1 fs-6 fw-bold text-center">Sophia Chen</h5>
+                <span class="small text-muted text-center d-block mb-2">Penthouse Resident</span>
+                <div class="text-warning mb-3 text-center"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="fst-italic text-muted mb-0 text-center">"Flawless white-glove repair service! Their technician calibrated our smart washing machine in under an hour. Highly recommended."</p>
               </div>
             </div>
           </div>

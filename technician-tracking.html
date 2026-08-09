@@ -14,6 +14,21 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/animations.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <script>
+    (function() {
+      var savedTheme = localStorage.getItem('fixmaster_theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        document.addEventListener('DOMContentLoaded', function() {
+          document.body.classList.add('dark-theme');
+        });
+      }
+      if (localStorage.getItem('fixmaster_rtl') === 'true') {
+        document.documentElement.setAttribute('dir', 'rtl');
+      }
+    })();
+  </script>
 </head>
 <body class="bg-animated-mesh">
 
@@ -180,7 +195,7 @@
           <!-- Master Engineer Bio Card -->
           <div class="card-white p-4 gps-status-card">
             <div class="d-flex align-items-center gap-3 mb-3">
-              <img src="imge/Appliance Repair Technicians.jpg" class="rounded-circle border border-2 border-success flex-shrink-0" width="64" height="64" style="object-fit: cover; width: 64px; height: 64px; flex-shrink: 0;" alt="Engineer">
+              <img src="imge/avatar-david.png" class="avatar-img-nice flex-shrink-0 me-2" style="width: 72px !important; height: 72px !important; min-width: 72px !important; min-height: 72px !important;" alt="Engineer">
               <div>
                 <h5 class="mb-0 fw-bold">David Miller</h5>
                 <span class="small text-muted">Senior OEM Specialist</span>
@@ -188,17 +203,17 @@
               </div>
             </div>
 
-            <div class="p-3 rounded-3 mb-3 small tech-info-box" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(0, 0, 0, 0.1);">
+            <div class="p-3 rounded-3 mb-3 small tech-info-box border">
               <div class="d-flex justify-content-between mb-2">
-                <span class="tech-info-label" style="color: #64748B;">Vehicle:</span>
-                <span class="fw-bold tech-info-val" style="color: #1E293B;">FixMaster Eco Van</span>
+                <span class="text-muted">Vehicle:</span>
+                <span class="fw-bold">FixMaster Eco Van</span>
               </div>
               <div class="d-flex justify-content-between mb-2">
-                <span class="tech-info-label" style="color: #64748B;">License Plate:</span>
-                <span class="fw-bold tech-info-val" style="color: #1E293B;">FX-894-VAN</span>
+                <span class="text-muted">License Plate:</span>
+                <span class="fw-bold">FX-894-VAN</span>
               </div>
               <div class="d-flex justify-content-between">
-                <span class="tech-info-label" style="color: #64748B;">Equipped Parts:</span>
+                <span class="text-muted">Equipped Parts:</span>
                 <span class="fw-bold text-success"><i class="fas fa-circle-check"></i> Genuine Samsung Parts</span>
               </div>
             </div>
@@ -225,33 +240,33 @@
         <div class="row g-3 text-center align-items-stretch">
           <!-- Step 1 -->
           <div class="col-6 col-md-3 tracking-step-item completed">
-            <div class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card" style="background: rgba(93, 140, 99, 0.15); min-height: 110px;">
+            <div class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card" style="min-height: 110px;">
               <i class="fas fa-circle-check text-success fs-4 mb-2"></i>
-              <h6 class="mb-1 small fw-bold tracking-step-title" style="color: #0F172A;">1. Order Placed</h6>
-              <span class="small tracking-step-time" style="color: #64748B;">10:15 AM</span>
+              <h6 class="mb-1 small fw-bold tracking-step-title">1. Order Placed</h6>
+              <span class="small text-muted tracking-step-time">10:15 AM</span>
             </div>
           </div>
           <!-- Step 2 -->
           <div class="col-6 col-md-3 tracking-step-item completed">
-            <div class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card" style="background: rgba(93, 140, 99, 0.15); min-height: 110px;">
+            <div class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card" style="min-height: 110px;">
               <i class="fas fa-circle-check text-success fs-4 mb-2"></i>
-              <h6 class="mb-1 small fw-bold tracking-step-title" style="color: #0F172A;">2. Engineer Dispatched</h6>
-              <span class="small tracking-step-time" style="color: #64748B;">10:20 AM</span>
+              <h6 class="mb-1 small fw-bold tracking-step-title">2. Engineer Dispatched</h6>
+              <span class="small text-muted tracking-step-time">10:20 AM</span>
             </div>
           </div>
           <!-- Step 3: Active -->
           <div class="col-6 col-md-3 tracking-step-item active">
-            <div class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card active" style="background: rgba(93, 140, 99, 0.25); min-height: 110px;">
+            <div class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card active" style="min-height: 110px;">
               <i class="fas fa-van-shuttle text-success fs-4 mb-2"></i>
-              <h6 class="mb-1 small fw-bold tracking-step-title" style="color: #0F172A;">3. In Transit</h6>
+              <h6 class="mb-1 small fw-bold tracking-step-title">3. In Transit</h6>
               <span class="small fw-bold text-success tracking-step-time">10:28 AM (Active)</span>
             </div>
           </div>
           <!-- Step 4: Pending -->
           <div class="col-6 col-md-3 tracking-step-item">
-            <div class="p-3 rounded-4 border-start border-4 border-secondary h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card pending" style="background: rgba(0, 0, 0, 0.04); min-height: 110px;">
+            <div class="p-3 rounded-4 border-start border-4 border-secondary h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card pending" style="min-height: 110px;">
               <i class="fas fa-clock text-muted fs-4 mb-2"></i>
-              <h6 class="mb-1 small fw-bold tracking-step-title" style="color: #0F172A;">4. Diagnosis & Fix</h6>
+              <h6 class="mb-1 small fw-bold tracking-step-title">4. Diagnosis & Fix</h6>
               <span class="small text-muted tracking-step-time">Pending</span>
             </div>
           </div>

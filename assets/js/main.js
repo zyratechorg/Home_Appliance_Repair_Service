@@ -74,8 +74,9 @@ document.addEventListener('DOMContentLoaded', () => {
       slidesPerView: 1,
       spaceBetween: 30,
       loop: true,
+      centerInsufficientSlides: true,
       autoplay: {
-        delay: 4000,
+        delay: 4500,
         disableOnInteraction: false,
       },
       pagination: {
@@ -84,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       breakpoints: {
         768: { slidesPerView: 2 },
-        1024: { slidesPerView: 3 }
+        1200: { slidesPerView: 3 }
       }
     });
   }
@@ -166,7 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 8. RTL & Dark/Light Theme Toggle Handlers
   const rtlBtns = document.querySelectorAll('#rtlToggleBtn, #rtlToggleBtnMobile, [id^="rtlToggleBtn"]');
-  const themeBtns = document.querySelectorAll('#themeToggleBtn, #themeToggleBtnMobile, [id^="themeToggleBtn"]');
+  const getThemeBtns = () => document.querySelectorAll('#themeToggleBtn, #themeToggleBtnMobile, #themeToggleBtnSidebar, #themeToggleBtnDesktop, [id*="themeToggle"], .theme-toggle-btn');
 
   const applyRTL = (isRTL) => {
     if (isRTL) {
@@ -182,19 +183,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const applyTheme = (isDark) => {
     if (isDark) {
+      document.documentElement.classList.add('dark-theme');
       document.body.classList.add('dark-theme');
       localStorage.setItem('fixmaster_theme', 'dark');
-      themeBtns.forEach(btn => {
+      getThemeBtns().forEach(btn => {
         btn.innerHTML = '<i class="fas fa-sun"></i>';
         btn.title = 'Switch to Light Mode';
+        btn.setAttribute('aria-label', 'Switch to Light Mode');
         btn.classList.add('active');
       });
     } else {
+      document.documentElement.classList.remove('dark-theme');
       document.body.classList.remove('dark-theme');
       localStorage.setItem('fixmaster_theme', 'light');
-      themeBtns.forEach(btn => {
+      getThemeBtns().forEach(btn => {
         btn.innerHTML = '<i class="fas fa-moon"></i>';
         btn.title = 'Switch to Dark Mode';
+        btn.setAttribute('aria-label', 'Switch to Dark Mode');
         btn.classList.remove('active');
       });
     }
@@ -205,8 +210,11 @@ document.addEventListener('DOMContentLoaded', () => {
     applyRTL(true);
   }
 
-  if (localStorage.getItem('fixmaster_theme') === 'dark') {
+  const savedTheme = localStorage.getItem('fixmaster_theme');
+  if (savedTheme === 'dark' || document.documentElement.classList.contains('dark-theme')) {
     applyTheme(true);
+  } else {
+    applyTheme(false);
   }
 
   // RTL Toggle Event Listeners
@@ -218,11 +226,13 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Theme Toggle Event Listeners
-  themeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const isDark = document.body.classList.contains('dark-theme');
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('#themeToggleBtn, #themeToggleBtnMobile, #themeToggleBtnSidebar, #themeToggleBtnDesktop, [id*="themeToggle"], .theme-toggle-btn');
+    if (btn) {
+      e.preventDefault();
+      const isDark = document.body.classList.contains('dark-theme') || document.documentElement.classList.contains('dark-theme');
       applyTheme(!isDark);
-    });
+    }
   });
 });
 

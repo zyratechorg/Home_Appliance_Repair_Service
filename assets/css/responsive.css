@@ -168,29 +168,50 @@ body.dark-theme .mobile-drawer-link {
 
 /* Breakpoint Overrides */
 
-/* Mobile & Tablet Screens (<= 1024.98px) - Enforce Hamburger Menu & Hide Extra Header Icons */
+/* Mobile & Tablet Screens (<= 1024.98px) - Enforce Hamburger Menu & Clean Header Action Icons */
 @media (max-width: 1024.98px) {
-  /* Hide Desktop Nav & Hide Header Action Icons on Header Bar (since they are inside hamburger drawer) */
+  /* Hide Desktop Nav */
   .desktop-nav-links,
-  .desktop-header-cta,
-  .navbar-fixmaster .header-icon-btn,
-  .dash-mobile-header .header-icon-btn {
+  .desktop-header-cta {
     display: none !important;
+  }
+
+  /* On mobile header, hide extra action icons except theme and RTL toggles to prevent logo collision */
+  .navbar-fixmaster .header-icon-btn:not(#themeToggleBtn):not(#rtlToggleBtn),
+  .dash-mobile-header .header-icon-btn:not(#themeToggleBtn):not(#rtlToggleBtn) {
+    display: none !important;
+  }
+
+  .navbar-fixmaster #themeToggleBtn,
+  .navbar-fixmaster #rtlToggleBtn,
+  .dash-mobile-header #themeToggleBtn,
+  .dash-mobile-header #rtlToggleBtn {
+    display: inline-flex !important;
+    flex-shrink: 0 !important;
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 0.9rem !important;
   }
   
   .hamburger-toggle {
     display: inline-flex !important;
+    flex-shrink: 0 !important;
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 0.9rem !important;
   }
   
   .navbar-fixmaster .container {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
-    text-align: left !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
   }
   
   .navbar-brand-custom {
-    text-align: left !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
   }
 
   body {
@@ -264,14 +285,169 @@ body.dark-theme .mobile-drawer-link {
     }
   }
 
-  /* Centered Text & Card Alignments on Mobile/Tablet */
-  .hero-text-container,
-  .section-title-wrapper,
-  .feature-strip-item,
-  .workshop-equip-content {
-    text-align: center !important;
-    align-items: center !important;
-    justify-content: center !important;
+  /* Centered Text & Card Alignments on Mobile Only (<= 991.98px) */
+  @media (max-width: 991.98px) {
+    .hero-text-container,
+    .section-title-wrapper,
+    .feature-strip-item,
+    .workshop-equip-content {
+      text-align: center !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    .eyebrow-badge {
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+
+    .hero-cta-group {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 12px !important;
+    }
+
+    .hero-cta-group .btn-primary-custom,
+    .hero-cta-group .btn-secondary-custom,
+    .hero-cta-group .btn-dark-custom {
+      width: 100% !important;
+      max-width: 340px !important;
+      margin: 4px auto !important;
+    }
+  }
+
+  /* Perfect Left Alignment for Hero Section & Feature Strip at 1024px & Desktop (>= 992px) */
+  @media (min-width: 992px) {
+    .hero-text-container {
+      text-align: left !important;
+      align-items: flex-start !important;
+      justify-content: flex-start !important;
+    }
+
+    .hero-text-container .eyebrow-badge {
+      margin-left: 0 !important;
+      margin-right: auto !important;
+    }
+
+    .hero-text-container h1,
+    .hero-text-container p {
+      text-align: left !important;
+    }
+
+    .hero-cta-group {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 16px !important;
+      width: 100% !important;
+    }
+
+    .hero-cta-group .btn-primary-custom,
+    .hero-cta-group .btn-secondary-custom {
+      width: auto !important;
+      max-width: none !important;
+      margin: 0 !important;
+      display: inline-flex !important;
+    }
+
+    .feature-strip-container {
+      padding: 18px 24px !important;
+    }
+
+    .feature-strip-item {
+      font-size: 0.82rem !important;
+      gap: 8px !important;
+      white-space: nowrap !important;
+      justify-content: center !important;
+    }
+
+    .feature-icon-badge {
+      width: 32px !important;
+      height: 32px !important;
+      min-width: 32px !important;
+      font-size: 0.82rem !important;
+    }
+  }
+
+  /* 1024px Tablet / Small Laptop Specific Precision Alignment (992px to 1199px) */
+  @media (min-width: 992px) and (max-width: 1199.98px) {
+    .pricing-card,
+    .trust-card,
+    .service-card,
+    .card-white,
+    .card-dark {
+      padding: 24px 14px !important;
+    }
+
+    .pricing-card h4,
+    .card-white h4,
+    .card-dark h4 {
+      font-size: 1.12rem !important;
+      line-height: 1.25 !important;
+    }
+
+    .pricing-card .display-5,
+    .card-white .display-5,
+    .card-dark .display-5 {
+      font-size: 2rem !important;
+    }
+
+    .pricing-card ul,
+    .card-white ul,
+    .card-dark ul {
+      padding-left: 0 !important;
+      margin-bottom: 1rem !important;
+    }
+
+    .pricing-card ul li,
+    .card-white ul li,
+    .card-dark ul li {
+      font-size: 0.78rem !important;
+      line-height: 1.35 !important;
+      align-items: flex-start !important;
+      justify-content: flex-start !important;
+      text-align: left !important;
+    }
+
+    .pricing-card ul li i,
+    .card-white ul li i,
+    .card-dark ul li i {
+      font-size: 0.82rem !important;
+      margin-top: 0.18rem !important;
+      margin-right: 5px !important;
+      flex-shrink: 0 !important;
+    }
+
+    .pricing-card .btn-primary-custom,
+    .pricing-card .btn-secondary-custom,
+    .card-white .btn-primary-custom,
+    .card-white .btn-secondary-custom,
+    .card-dark .btn-primary-custom,
+    .card-dark .btn-secondary-custom {
+      padding: 10px 12px !important;
+      font-size: 0.85rem !important;
+      white-space: normal !important;
+      text-align: center !important;
+    }
+  }
+
+  /* Prevent button horizontal overflow across forms and widgets */
+  .btn-primary-custom,
+  .btn-secondary-custom,
+  .btn-dark-custom,
+  #instantCalcForm .btn-primary-custom {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+  }
+
+  /* Ensure card top badges (Most Popular / Best Value) never overlap card titles */
+  .card-dark.position-relative,
+  .card-white.position-relative,
+  .pricing-card.position-relative {
+    padding-top: 3.25rem !important;
   }
 
   /* AMC Protection Plan & Service Cards Equal Height & Button Baseline Alignment on Tablet View (Items 10 & 11) */
@@ -295,7 +471,10 @@ body.dark-theme .mobile-drawer-link {
   .card-dark .btn-primary-custom,
   .card-dark .btn-secondary-custom {
     margin-top: auto !important;
+    margin-bottom: 0 !important;
     width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
   
   .footer-column {
@@ -303,11 +482,6 @@ body.dark-theme .mobile-drawer-link {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
-  }
-
-  .eyebrow-badge {
-    margin-left: auto;
-    margin-right: auto;
   }
 
   /* Form controls, hero estimate button & contact submit button alignment on tab view (Item 10) */
@@ -318,21 +492,6 @@ body.dark-theme .mobile-drawer-link {
     width: 100% !important;
     max-width: 100% !important;
     display: block !important;
-  }
-  
-  .btn-primary-custom,
-  .btn-secondary-custom,
-  .btn-dark-custom {
-    width: 100%;
-    max-width: 340px;
-    margin: 6px auto;
-  }
-  
-  .hero-cta-group {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
   }
 
   /* Equal height card grid enforcing for Specialist, Trust, AMC, Pricing, Service cards */
