@@ -47,7 +47,7 @@
       
       <!-- Brand Logo Header -->
       <div class="text-center mb-4">
-        <a href="index.html" class="navbar-brand-custom justify-content-center d-inline-flex align-items-center gap-2 mb-3">
+        <a href="index.html" class="navbar-brand-custom justify-content-center d-inline-flex align-items-center gap-2 mb-3" style="direction: ltr !important;">
           <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
           <span class="fs-4 fw-bold text-white">FixMaster</span>
         </a>
@@ -66,7 +66,7 @@
           <label class="auth-form-label">PASSWORD</label>
           <div class="position-relative">
             <input type="password" id="loginPassword" class="form-control-custom auth-input pe-5" placeholder="••••••••" required>
-            <button type="button" class="btn btn-link text-white-50 p-0 pe-3 position-absolute end-0 top-50 translate-middle-y text-decoration-none z-3" onclick="togglePasswordVisibility('loginPassword', this)">
+            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('loginPassword', this)" title="Toggle password visibility">
               <i class="far fa-eye"></i>
             </button>
           </div>
@@ -77,7 +77,7 @@
             <input class="form-check-input auth-checkbox" type="checkbox" id="rememberMe" checked>
             <label class="form-check-label small text-white-50" for="rememberMe">Remember me</label>
           </div>
-          <a href="#" class="small text-success fw-bold text-decoration-none" onclick="alert('Demo: Password reset link dispatched to your registered email!');">Forgot password?</a>
+          <a href="#" class="small text-success fw-bold text-decoration-none" onclick="alert('Demo: Password reset link dispatched to your registered email!');"><span dir="ltr">Forgot password?</span></a>
         </div>
 
         <button type="submit" class="btn-primary-custom w-100 py-3 fw-bold rounded-3 fs-6 mb-4">

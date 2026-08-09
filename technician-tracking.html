@@ -1,26 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Live Technician GPS Tracking | FixMaster</title>
-  <meta name="description" content="Track your assigned FixMaster service technician live on the map with real-time ETA updates and OTP verification.">
+  <meta name="description"
+    content="Track your assigned FixMaster service technician live on the map with real-time ETA updates and OTP verification.">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  
+
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
-  
+
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/animations.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
 
   <script>
-    (function() {
+    (function () {
       var savedTheme = localStorage.getItem('fixmaster_theme');
       if (savedTheme === 'dark') {
         document.documentElement.classList.add('dark-theme');
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
           document.body.classList.add('dark-theme');
         });
       }
@@ -30,6 +32,7 @@
     })();
   </script>
 </head>
+
 <body class="bg-animated-mesh">
 
   <!-- Mobile Drawer -->
@@ -42,7 +45,8 @@
             <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
             <span>FixMaster</span>
           </a>
-          <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close menu"><i class="fas fa-times"></i></button>
+          <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close menu"><i
+              class="fas fa-times"></i></button>
         </div>
         <ul class="mobile-drawer-nav">
           <li><a href="index.html" class="mobile-drawer-link">Home</a></li>
@@ -57,10 +61,12 @@
       </div>
       <div class="mobile-drawer-footer">
         <div class="d-flex justify-content-center gap-2 mb-3">
-          <button class="header-icon-btn" id="rtlToggleBtnMobile" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
+          <button class="header-icon-btn" id="rtlToggleBtnMobile" title="Toggle RTL Direction"
+            aria-label="Toggle RTL Direction">
             <i class="fas fa-right-left"></i>
           </button>
-          <button class="header-icon-btn" id="themeToggleBtnMobile" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+          <button class="header-icon-btn" id="themeToggleBtnMobile" title="Toggle Dark/Light Mode"
+            aria-label="Toggle Theme">
             <i class="fas fa-moon"></i>
           </button>
           <a href="login.html" class="header-icon-btn" title="Customer Login" aria-label="Customer Login">
@@ -97,7 +103,8 @@
       <!-- Desktop CTA & Action Icons & Hamburger Trigger -->
       <div class="d-flex align-items-center gap-2">
         <!-- RTL Toggle Icon -->
-        <button class="header-icon-btn" id="rtlToggleBtn" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
+        <button class="header-icon-btn" id="rtlToggleBtn" title="Toggle RTL Direction"
+          aria-label="Toggle RTL Direction">
           <i class="fas fa-right-left"></i>
         </button>
 
@@ -134,10 +141,13 @@
       <div class="row gy-4 align-items-stretch">
         <!-- Map Canvas / Visualization Column -->
         <div class="col-lg-8" data-aos="fade-right">
-          <div class="card-dark p-3 position-relative overflow-hidden shadow-lg border border-secondary h-100 d-flex flex-column justify-content-between gps-status-card" style="min-height: 480px; background: #1a261f;">
-            
+          <div
+            class="card-dark p-3 position-relative overflow-hidden shadow-lg border border-secondary h-100 d-flex flex-column justify-content-between gps-status-card"
+            style="min-height: 480px; background: #1a261f;">
+
             <!-- Map Header Overlay -->
-            <div class="position-absolute top-0 start-0 w-100 p-3 z-3 d-flex justify-content-between align-items-center bg-dark-card backdrop-blur">
+            <div
+              class="position-absolute top-0 start-0 w-100 p-3 z-3 d-flex justify-content-between align-items-center bg-dark-card backdrop-blur">
               <div class="d-flex align-items-center gap-2">
                 <span class="anim-pulse-beacon p-2 bg-success rounded-circle"></span>
                 <span class="fw-bold text-white small">Order #FX-98421 • Washing Machine Repair</span>
@@ -146,8 +156,9 @@
             </div>
 
             <!-- Stylized Simulated Grid Map Surface -->
-            <div class="w-100 h-100 position-relative rounded-4 flex-grow-1" style="background: radial-gradient(#2d4436 1px, transparent 1px); background-size: 24px 24px; min-height: 420px; border: 1px solid rgba(255,255,255,0.05);">
-              
+            <div class="w-100 h-100 position-relative rounded-4 flex-grow-1"
+              style="background: radial-gradient(#2d4436 1px, transparent 1px); background-size: 24px 24px; min-height: 420px; border: 1px solid rgba(255,255,255,0.05);">
+
               <!-- Destination Pin -->
               <div class="position-absolute top-50 end-0 translate-middle text-center" style="right: 15%;">
                 <div class="bg-danger text-white rounded-circle p-2 shadow-lg anim-pulse-beacon d-inline-block">
@@ -157,16 +168,19 @@
               </div>
 
               <!-- Animated Moving Service Van Avatar -->
-              <div class="position-absolute text-center" id="simulatedVanMarker" style="top: 45%; left: 20%; transition: all 0.1s linear;">
+              <div class="position-absolute text-center" id="simulatedVanMarker"
+                style="top: 45%; left: 20%; transition: all 0.1s linear;">
                 <div class="bg-success text-white p-3 rounded-circle shadow-lg d-inline-block">
                   <i class="fas fa-van-shuttle fs-3"></i>
                 </div>
-                <span class="d-block small text-white fw-bold mt-1 bg-dark px-2 py-1 rounded border border-success">Van FX-894</span>
+                <span class="d-block small text-white fw-bold mt-1 bg-dark px-2 py-1 rounded border border-success">Van
+                  FX-894</span>
               </div>
 
               <!-- Route Path Vector Simulation -->
               <svg class="position-absolute top-0 start-0 w-100 h-100" style="pointer-events: none;">
-                <path d="M 120 220 Q 300 150 500 220 T 700 220" stroke="#5D8C63" stroke-width="4" stroke-dasharray="8,8" fill="none"/>
+                <path d="M 120 220 Q 300 150 500 220 T 700 220" stroke="#5D8C63" stroke-width="4" stroke-dasharray="8,8"
+                  fill="none" />
               </svg>
             </div>
           </div>
@@ -178,12 +192,14 @@
           <div class="card-white p-4 text-center border-success gps-status-card">
             <span class="small text-muted text-uppercase fw-bold">Estimated Arrival Time</span>
             <div class="display-4 fw-bold text-success my-2" id="trackingEtaTimer">14:32</div>
-            <p class="small text-muted mb-0"><i class="fas fa-location-arrow text-success me-1"></i> 1.8 miles away • Traffic Smooth</p>
+            <p class="small text-muted mb-0"><i class="fas fa-location-arrow text-success me-1"></i> 1.8 miles away •
+              Traffic Smooth</p>
           </div>
 
           <!-- Live Dashcam Video Feed Card -->
           <div class="video-card-container overflow-hidden rounded-4">
-            <video autoplay loop muted playsinline poster="imge/Appliance Repair Technicians.jpg" style="height: 180px; width: 100%; object-fit: cover;">
+            <video autoplay loop muted playsinline poster="imge/Appliance Repair Technicians.jpg"
+              style="height: 180px; width: 100%; object-fit: cover;">
               <source src="video/New folder/16641476-uhd_3840_2160_30fps.mp4" type="video/mp4">
             </video>
             <div class="p-3 bg-dark text-white">
@@ -193,14 +209,14 @@
           </div>
 
           <!-- Master Engineer Bio Card -->
-          <div class="card-white p-4 gps-status-card">
-            <div class="d-flex align-items-center gap-3 mb-3">
-              <img src="imge/avatar-david.png" class="avatar-img-nice flex-shrink-0 me-2" style="width: 72px !important; height: 72px !important; min-width: 72px !important; min-height: 72px !important;" alt="Engineer">
-              <div>
-                <h5 class="mb-0 fw-bold">David Miller</h5>
-                <span class="small text-muted">Senior OEM Specialist</span>
-                <div class="text-warning small mt-1"><i class="fas fa-star"></i> 4.95 (340+ Repairs)</div>
-              </div>
+          <div class="card-white p-4 gps-status-card text-center d-flex flex-column align-items-center justify-content-center">
+            <div class="text-center mb-3">
+              <img src="imge/avatar-david.png" class="avatar-img-nice mb-2 mx-auto d-block flex-shrink-0"
+                style="width: 76px !important; height: 76px !important; min-width: 76px !important; min-height: 76px !important; object-fit: cover;"
+                alt="Engineer David Miller">
+              <h5 class="mb-0 fw-bold text-center">David Miller</h5>
+              <span class="small text-muted text-center d-block">Senior OEM Specialist</span>
+              <div class="text-warning small mt-1 text-center"><i class="fas fa-star"></i> 4.95 (340+ Repairs)</div>
             </div>
 
             <div class="p-3 rounded-3 mb-3 small tech-info-box border">
@@ -220,9 +236,10 @@
 
             <div class="d-flex gap-2">
               <a href="tel:18005553496" class="btn-primary-custom flex-grow-1 py-2 fs-6 text-center">
-                <i class="fas fa-phone me-1"></i> Call Tech
+                <i class="fas fa-phone me-1"></i> Call
               </a>
-              <button class="btn-secondary-custom px-3" onclick="alert('Support Chat: Engineer David is driving safely and will respond upon arrival.');">
+              <button class="btn-secondary-custom px-3"
+                onclick="alert('Support Chat: Engineer David is driving safely and will respond upon arrival.');">
                 <i class="fas fa-comment"></i>
               </button>
             </div>
@@ -240,7 +257,9 @@
         <div class="row g-3 text-center align-items-stretch">
           <!-- Step 1 -->
           <div class="col-6 col-md-3 tracking-step-item completed">
-            <div class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card" style="min-height: 110px;">
+            <div
+              class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card"
+              style="min-height: 110px;">
               <i class="fas fa-circle-check text-success fs-4 mb-2"></i>
               <h6 class="mb-1 small fw-bold tracking-step-title">1. Order Placed</h6>
               <span class="small text-muted tracking-step-time">10:15 AM</span>
@@ -248,7 +267,9 @@
           </div>
           <!-- Step 2 -->
           <div class="col-6 col-md-3 tracking-step-item completed">
-            <div class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card" style="min-height: 110px;">
+            <div
+              class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card"
+              style="min-height: 110px;">
               <i class="fas fa-circle-check text-success fs-4 mb-2"></i>
               <h6 class="mb-1 small fw-bold tracking-step-title">2. Engineer Dispatched</h6>
               <span class="small text-muted tracking-step-time">10:20 AM</span>
@@ -256,7 +277,9 @@
           </div>
           <!-- Step 3: Active -->
           <div class="col-6 col-md-3 tracking-step-item active">
-            <div class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card active" style="min-height: 110px;">
+            <div
+              class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card active"
+              style="min-height: 110px;">
               <i class="fas fa-van-shuttle text-success fs-4 mb-2"></i>
               <h6 class="mb-1 small fw-bold tracking-step-title">3. In Transit</h6>
               <span class="small fw-bold text-success tracking-step-time">10:28 AM (Active)</span>
@@ -264,7 +287,9 @@
           </div>
           <!-- Step 4: Pending -->
           <div class="col-6 col-md-3 tracking-step-item">
-            <div class="p-3 rounded-4 border-start border-4 border-secondary h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card pending" style="min-height: 110px;">
+            <div
+              class="p-3 rounded-4 border-start border-4 border-secondary h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card pending"
+              style="min-height: 110px;">
               <i class="fas fa-clock text-muted fs-4 mb-2"></i>
               <h6 class="mb-1 small fw-bold tracking-step-title">4. Diagnosis & Fix</h6>
               <span class="small text-muted tracking-step-time">Pending</span>
@@ -285,7 +310,8 @@
             <span>FixMaster</span>
           </a>
           <p class="small text-white-50 mb-4">
-            Next-generation home appliance repair services designed for modern luxury residences and smart home ecosystems.
+            Next-generation home appliance repair services designed for modern luxury residences and smart home
+            ecosystems.
           </p>
           <div class="footer-social-box">
             <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -342,4 +368,5 @@
   <script src="assets/js/main.js"></script>
   <script src="assets/js/tracking.js"></script>
 </body>
+
 </html>

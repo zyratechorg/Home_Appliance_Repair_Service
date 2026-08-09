@@ -47,7 +47,7 @@
       
       <!-- Brand Logo Header -->
       <div class="text-center mb-4">
-        <a href="index.html" class="navbar-brand-custom justify-content-center d-inline-flex align-items-center gap-2 mb-3">
+        <a href="index.html" class="navbar-brand-custom justify-content-center d-inline-flex align-items-center gap-2 mb-3" style="direction: ltr !important;">
           <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
           <span class="fs-4 fw-bold text-white">FixMaster</span>
         </a>
@@ -71,7 +71,7 @@
           <label class="auth-form-label">PASSWORD</label>
           <div class="position-relative">
             <input type="password" id="regPassword" class="form-control-custom auth-input pe-5" placeholder="••••••••" required>
-            <button type="button" class="btn btn-link text-white-50 p-0 pe-3 position-absolute end-0 top-50 translate-middle-y text-decoration-none z-3" onclick="togglePasswordVisibility('regPassword', this)">
+            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('regPassword', this)" title="Toggle password visibility">
               <i class="far fa-eye"></i>
             </button>
           </div>
@@ -81,7 +81,7 @@
           <label class="auth-form-label">CONFIRM PASSWORD</label>
           <div class="position-relative">
             <input type="password" id="regConfirmPassword" class="form-control-custom auth-input pe-5" placeholder="••••••••" required>
-            <button type="button" class="btn btn-link text-white-50 p-0 pe-3 position-absolute end-0 top-50 translate-middle-y text-decoration-none z-3" onclick="togglePasswordVisibility('regConfirmPassword', this)">
+            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('regConfirmPassword', this)" title="Toggle password visibility">
               <i class="far fa-eye"></i>
             </button>
           </div>

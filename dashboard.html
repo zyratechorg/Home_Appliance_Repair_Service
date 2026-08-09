@@ -44,10 +44,10 @@
         </div>
 
         <!-- User Profile Card in Mobile Hamburger Drawer -->
-        <div class="text-center p-3 bg-light rounded-4 mb-4 border">
-          <img src="imge/avatar-eleanor.png" class="rounded-circle mb-2 border border-2 border-success" width="60" height="60" style="object-fit: cover; aspect-ratio: 1/1;" alt="User">
-          <h5 class="mb-0 fw-bold fs-6">Eleanor Vance</h5>
-          <span class="badge bg-success-subtle text-success px-2 py-1 rounded-pill mt-1 small">Gold AMC Member</span>
+        <div class="text-center p-3 bg-light rounded-4 mb-4 border d-flex flex-column align-items-center justify-content-center mx-auto" style="max-width: 260px;">
+          <img src="imge/avatar-eleanor.png" class="avatar-img-nice mb-2 mx-auto d-block flex-shrink-0" style="width: 64px !important; height: 64px !important; min-width: 64px !important; min-height: 64px !important; object-fit: cover;" alt="User">
+          <h5 class="mb-0 fw-bold fs-6 text-center text-dark">Eleanor Vance</h5>
+          <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill mt-1 small text-center">Gold AMC Member</span>
         </div>
 
         <!-- Dashboard Slider Menu Inside Hamburger -->
@@ -96,12 +96,6 @@
     </a>
 
     <div class="d-flex align-items-center gap-2">
-      <button class="header-icon-btn" id="rtlToggleBtn" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
-        <i class="fas fa-right-left"></i>
-      </button>
-      <button class="header-icon-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
-        <i class="fas fa-moon"></i>
-      </button>
       <!-- Hamburger Toggle Button -->
       <button class="hamburger-toggle" id="hamburgerToggle" aria-label="Toggle Navigation Slider">
         <i class="fas fa-bars"></i>
@@ -117,14 +111,6 @@
           <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
           <span>FixMaster</span>
         </a>
-        <div class="d-none d-lg-flex align-items-center gap-1.5">
-          <button class="header-icon-btn" id="rtlToggleBtnSidebar" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
-            <i class="fas fa-right-left"></i>
-          </button>
-          <button class="header-icon-btn" id="themeToggleBtnSidebar" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
-            <i class="fas fa-moon"></i>
-          </button>
-        </div>
       </div>
 
       <!-- Profile Header -->
@@ -163,23 +149,27 @@
   </aside>
 
   <!-- Main Dashboard Content Area (Full screen width offset by fixed sidebar) -->
-  <main class="dash-main-content">
+  <main class="dash-main-content position-relative">
     <div class="container-fluid">
 
+      <!-- Dedicated Top Right Corner Action Icons for Desktop Web View -->
+      <div class="position-absolute top-0 end-0 p-3 me-3 d-none d-lg-flex align-items-center gap-2 z-3">
+        <button class="header-icon-btn" id="rtlToggleBtnDesktop" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
+          <i class="fas fa-right-left"></i>
+        </button>
+        <button class="header-icon-btn" id="themeToggleBtnDesktop" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+
       <!-- Header Top Row -->
-      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4 pe-lg-5">
         <div>
           <h2 class="fs-3 fw-bold mb-1">Welcome back, Eleanor</h2>
           <p class="small text-muted mb-0">Here is the real-time status of your household smart appliances & active service subscriptions.</p>
         </div>
 
         <div class="dash-action-btn-group d-flex align-items-center gap-2 flex-wrap">
-          <button class="header-icon-btn d-none d-lg-inline-flex" id="rtlToggleBtnDesktop" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
-            <i class="fas fa-right-left"></i>
-          </button>
-          <button class="header-icon-btn d-none d-lg-inline-flex" id="themeToggleBtnDesktop" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
-            <i class="fas fa-moon"></i>
-          </button>
           <a href="technician-tracking.html" class="btn-secondary-custom dash-action-btn py-2 px-3 small">
             <i class="fas fa-satellite text-success me-1"></i> Track Live GPS Van
           </a>

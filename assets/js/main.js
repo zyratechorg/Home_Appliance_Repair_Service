@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const closeDrawer = () => {
     drawerOverlay?.classList.remove('active');
-    document.body.style.overflow = 'auto';
+    document.body.style.overflow = '';
   };
 
   hamburgerBtn?.addEventListener('click', openDrawer);
@@ -72,8 +72,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Testimonials Carousel
     new Swiper('.testimonial-swiper', {
       slidesPerView: 1,
-      spaceBetween: 30,
+      spaceBetween: 24,
       loop: true,
+      centeredSlides: true,
       centerInsufficientSlides: true,
       autoplay: {
         delay: 4500,
@@ -84,8 +85,8 @@ document.addEventListener('DOMContentLoaded', () => {
         clickable: true,
       },
       breakpoints: {
-        768: { slidesPerView: 2 },
-        1200: { slidesPerView: 3 }
+        768: { slidesPerView: 2, centeredSlides: false },
+        1200: { slidesPerView: 3, centeredSlides: false }
       }
     });
   }
@@ -233,6 +234,29 @@ document.addEventListener('DOMContentLoaded', () => {
       const isDark = document.body.classList.contains('dark-theme') || document.documentElement.classList.contains('dark-theme');
       applyTheme(!isDark);
     }
+  });
+
+  // 9. Back to Top Floating Button Initialization & Scroll Handler
+  let backToTopBtn = document.getElementById('backToTopBtn');
+  if (!backToTopBtn) {
+    backToTopBtn = document.createElement('button');
+    backToTopBtn.id = 'backToTopBtn';
+    backToTopBtn.className = 'back-to-top-btn';
+    backToTopBtn.setAttribute('aria-label', 'Scroll Back to Top');
+    backToTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+    document.body.appendChild(backToTopBtn);
+  }
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      backToTopBtn.classList.add('visible');
+    } else {
+      backToTopBtn.classList.remove('visible');
+    }
+  });
+
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 });
 
