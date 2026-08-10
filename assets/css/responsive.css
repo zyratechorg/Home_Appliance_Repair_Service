@@ -868,21 +868,25 @@ body.dark-theme .mobile-drawer-link {
     white-space: normal !important;
   }
 
-  /* Ensure card top badges (Most Popular / Best Value) never overlap card titles or touch buttons above */
-  .card-dark.position-relative,
-  .card-white.position-relative,
-  .pricing-card.position-relative {
-    padding-top: 3.25rem !important;
+  /* Ensure uniform top clearance and badge positioning across all pricing cards */
+  .pricing-card,
+  .card-dark,
+  .card-white {
+    padding-top: 2rem !important;
   }
 
-  /* Additional vertical top clearance for stacked cards with protruding top badges */
+  .pricing-card .badge.position-absolute,
+  .card-dark .badge.position-absolute,
+  .card-white .badge.position-absolute {
+    top: 0 !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  /* Additional vertical top clearance for stacked cards on mobile/tablet */
   @media (max-width: 991.98px) {
-    .amc-featured,
-    .pricing-card.position-relative,
-    .card-dark.position-relative,
-    .card-white.position-relative,
-    .amc-card-item.position-relative {
-      margin-top: 1.5rem !important;
+    .pricing-card-row,
+    .amc-card-row {
+      row-gap: 2rem !important;
     }
   }
 

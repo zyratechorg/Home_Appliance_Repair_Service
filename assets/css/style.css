@@ -1958,6 +1958,15 @@ body.dark-theme .trust-card {
   margin-bottom: 1.25rem !important;
 }
 
+/* Equalized header heights for pixel-perfect card content alignment */
+.pricing-card-header,
+.amc-card-header-box {
+  min-height: 140px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+}
+
 /* Keep buttons cleanly contained INSIDE card padding with zero overflow */
 .card-white .btn-primary-custom,
 .card-white .btn-secondary-custom,
@@ -2293,13 +2302,7 @@ body.dark-theme .social-icon-box:hover {
   }
 }
 
-/* Override equal height rules to prevent tracking sidebar cards stretching */
-.row > [class*="col-"] > .gps-status-card.card-white {
-  height: auto !important;
-  min-height: auto !important;
-}
-
-/* Symmetrical custom card white for tracking page to bypass standard equal-height column rule */
+/* Symmetrical custom card white for tracking page */
 .gps-card-white {
   background: var(--bg-card);
   border-radius: 20px !important;
@@ -2310,13 +2313,34 @@ body.dark-theme .social-icon-box:hover {
   position: relative;
   display: flex;
   flex-direction: column;
-  height: auto !important;
-  min-height: auto !important;
+}
+
+.gps-map-card {
+  height: 100% !important;
+  min-height: 580px !important;
+  flex-grow: 1;
 }
 
 body.dark-theme .gps-card-white {
   background: var(--bg-card-dark) !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Fallback visibility guardrail for AOS elements */
+[data-aos] {
+  opacity: 1 !important;
+  transform: translate(0, 0) scale(1) !important;
+  visibility: visible !important;
+}
+
+/* Flex-fill layout utility for tracking dashboard */
+.gps-tracking-row {
+  align-items: stretch;
+}
+
+.gps-tracking-row > [class*="col-"] {
+  display: flex;
+  flex-direction: column;
 }
 
 

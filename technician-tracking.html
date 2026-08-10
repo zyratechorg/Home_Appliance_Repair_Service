@@ -144,79 +144,114 @@
     <div class="container">
       <div class="row gy-3 gps-tracking-row">
         <!-- Map Canvas / Visualization Column -->
-        <div class="col-lg-8" data-aos="fade-right">
+        <div class="col-lg-8 d-flex flex-column" data-aos="fade-right">
           <div
-            class="gps-card-white p-3 position-relative overflow-hidden shadow-lg border gps-status-card gps-map-card"
-            style="min-height: 420px; border-radius: 20px;">
+            class="gps-card-white p-3 position-relative overflow-hidden shadow-lg border gps-status-card gps-map-card h-100 d-flex flex-column"
+            style="min-height: 580px; border-radius: 20px;">
 
             <!-- Map Header Overlay -->
             <div
-              class="position-absolute top-0 start-0 w-100 p-3 z-3 d-flex justify-content-between align-items-center bg-dark-card backdrop-blur"
-              style="background: rgba(18, 24, 20, 0.85); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+              class="position-absolute top-0 start-0 w-100 p-3 z-3 d-flex flex-wrap justify-content-between align-items-center bg-dark-card backdrop-blur gap-2"
+              style="background: rgba(18, 24, 20, 0.88); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
               <div class="d-flex align-items-center gap-2">
                 <span class="anim-pulse-beacon p-2 bg-success rounded-circle"></span>
-                <span class="fw-bold text-white small">Order #FX-98421.</span>
+                <div>
+                  <span class="fw-bold text-white small d-block">Order #FX-98421 • Emergency Refrigerator Repair</span>
+                  <span class="small text-white-50" style="font-size: 0.78rem;"><i class="fas fa-satellite text-success me-1"></i> Live Satellite Telemetry Sync</span>
+                </div>
               </div>
-              <span class="badge bg-success px-3 py-2 rounded-pill">En Route</span>
+              <div class="d-flex align-items-center gap-2">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Map Layer Toggle">
+                  <button type="button" class="btn btn-outline-light active px-2.5 py-1 text-white small" style="font-size: 0.75rem;">Vector Grid</button>
+                  <button type="button" class="btn btn-outline-light px-2.5 py-1 text-white-50 small" style="font-size: 0.75rem;">Satellite</button>
+                  <button type="button" class="btn btn-outline-light px-2.5 py-1 text-white-50 small" style="font-size: 0.75rem;">Traffic</button>
+                </div>
+                <span class="badge bg-success px-3 py-2 rounded-pill"><i class="fas fa-route me-1"></i> En Route</span>
+              </div>
             </div>
 
             <!-- Stylized Simulated Grid Map Surface -->
-            <div class="w-100 h-100 position-relative rounded-4 flex-grow-1 overflow-hidden"
-              style="background: linear-gradient(135deg, #0d1611 0%, #152219 100%); min-height: 300px; border: 1px solid rgba(16, 185, 129, 0.15);">
+            <div class="w-100 position-relative rounded-4 flex-grow-1 overflow-hidden d-flex flex-column justify-content-between"
+              style="background: linear-gradient(135deg, #0d1611 0%, #152219 100%); min-height: 420px; border: 1px solid rgba(16, 185, 129, 0.15); margin-top: 55px;">
 
               <!-- Subtle Grid Gridlines -->
               <div class="position-absolute w-100 h-100"
-                style="background-image: radial-gradient(rgba(16, 185, 129, 0.15) 1px, transparent 1px); background-size: 20px 20px; opacity: 0.8;">
+                style="background-image: radial-gradient(rgba(16, 185, 129, 0.15) 1px, transparent 1px); background-size: 24px 24px; opacity: 0.85;">
               </div>
 
               <!-- Simulated Streets/Roads lines for high fidelity visual -->
-              <div class="position-absolute w-100" style="height: 1px; background: rgba(255,255,255,0.05); top: 30%;">
-              </div>
-              <div class="position-absolute w-100" style="height: 1px; background: rgba(255,255,255,0.05); top: 60%;">
-              </div>
-              <div class="position-absolute h-100" style="width: 1px; background: rgba(255,255,255,0.05); left: 35%;">
-              </div>
-              <div class="position-absolute h-100" style="width: 1px; background: rgba(255,255,255,0.05); left: 70%;">
+              <div class="position-absolute w-100" style="height: 2px; background: rgba(255,255,255,0.07); top: 30%;"></div>
+              <div class="position-absolute w-100" style="height: 2px; background: rgba(255,255,255,0.07); top: 60%;"></div>
+              <div class="position-absolute h-100" style="width: 2px; background: rgba(255,255,255,0.07); left: 35%;"></div>
+              <div class="position-absolute h-100" style="width: 2px; background: rgba(255,255,255,0.07); left: 70%;"></div>
+
+              <!-- Origin Point Pin (Dispatch Hub) -->
+              <div class="position-absolute top-50 start-0 translate-middle-y text-center ms-4" style="z-index: 4;">
+                <div class="bg-primary text-white rounded-circle p-2.5 shadow-lg d-inline-block border border-2 border-white">
+                  <i class="fas fa-warehouse fs-5"></i>
+                </div>
+                <span class="d-block small text-white fw-bold mt-1 bg-dark px-2 py-1 rounded border border-secondary" style="font-size: 0.75rem;">FixMaster Hub</span>
               </div>
 
-              <!-- Destination Pin -->
-              <div class="position-absolute top-50 end-0 translate-middle text-center" style="right: 15%; z-index: 4;">
-                <div class="bg-danger text-white rounded-circle p-2 shadow-lg anim-pulse-beacon d-inline-block">
-                  <i class="fas fa-house fs-4"></i>
+              <!-- Destination Pin (Customer Residence) -->
+              <div class="position-absolute top-50 end-0 translate-middle-y text-center me-4" style="z-index: 4;">
+                <div class="bg-danger text-white rounded-circle p-2.5 shadow-lg anim-pulse-beacon d-inline-block border border-2 border-white">
+                  <i class="fas fa-house fs-5"></i>
                 </div>
-                <span
-                  class="d-block small text-white fw-bold mt-1 bg-dark px-2 py-1 rounded border border-danger-subtle">Your
-                  Residence</span>
+                <span class="d-block small text-white fw-bold mt-1 bg-dark px-2 py-1 rounded border border-danger-subtle" style="font-size: 0.75rem;">Your Residence</span>
               </div>
 
               <!-- Animated Moving Service Van Avatar -->
               <div class="position-absolute text-center" id="simulatedVanMarker"
-                style="top: 45%; left: 20%; transition: all 0.1s linear; z-index: 4;">
-                <div class="bg-success text-white p-3 rounded-circle shadow-lg d-inline-block position-relative">
+                style="top: 45%; left: 20%; transition: all 0.1s linear; z-index: 5;">
+                <div class="bg-success text-white p-3 rounded-circle shadow-lg d-inline-block position-relative border border-2 border-white">
                   <i class="fas fa-van-shuttle fs-3"></i>
                   <!-- Glowing radar ring -->
                   <span
                     class="position-absolute top-0 start-0 w-100 h-100 rounded-circle border border-success anim-radar-ping"></span>
                 </div>
-                <span class="d-block small text-white fw-bold mt-1 bg-dark px-2 py-1 rounded border border-success">Van
-                  FX-894</span>
+                <span class="d-block small text-white fw-bold mt-1 bg-dark px-2 py-1 rounded border border-success" style="font-size: 0.78rem;">
+                  <i class="fas fa-wifi text-success me-1"></i> Van FX-894
+                </span>
               </div>
 
               <!-- Route Path Vector Simulation -->
               <svg class="position-absolute top-0 start-0 w-100 h-100" style="pointer-events: none; z-index: 2;">
                 <!-- Background glow line -->
-                <path d="M 120 220 Q 300 150 500 220 T 700 220" stroke="#10b981" stroke-width="6" stroke-linecap="round"
-                  stroke-dasharray="10,15" fill="none" style="opacity: 0.15;" />
+                <path d="M 120 220 Q 300 150 500 220 T 750 220" stroke="#10b981" stroke-width="6" stroke-linecap="round"
+                  stroke-dasharray="10,15" fill="none" style="opacity: 0.2;" />
                 <!-- Animating flow line -->
-                <path d="M 120 220 Q 300 150 500 220 T 700 220" stroke="#10b981" stroke-width="3" stroke-linecap="round"
+                <path d="M 120 220 Q 300 150 500 220 T 750 220" stroke="#10b981" stroke-width="3.5" stroke-linecap="round"
                   stroke-dasharray="10,15" fill="none" class="map-route-line" />
               </svg>
 
-              <!-- Map Details Overlay -->
+              <!-- Live Telemetry HUD Bar (Bottom Overlay inside Map) -->
+              <div class="position-absolute bottom-0 start-0 w-100 p-3 z-3 bg-dark-card backdrop-blur d-flex flex-wrap align-items-center justify-content-between gap-3 border-top border-secondary"
+                style="background: rgba(12, 18, 14, 0.92);">
+                <div class="d-flex align-items-center gap-3 text-white small">
+                  <div>
+                    <span class="text-white-50 d-block" style="font-size: 0.72rem;">CURRENT SPEED</span>
+                    <span class="fw-bold text-success fs-6"><i class="fas fa-gauge-high me-1"></i> 32 MPH</span>
+                  </div>
+                  <div class="border-start border-secondary ps-3">
+                    <span class="text-white-50 d-block" style="font-size: 0.72rem;">DISTANCE REMAINING</span>
+                    <span class="fw-bold text-white fs-6"><i class="fas fa-location-arrow me-1"></i> 1.8 Miles</span>
+                  </div>
+                  <div class="border-start border-secondary ps-3 d-none d-md-block">
+                    <span class="text-white-50 d-block" style="font-size: 0.72rem;">NEXT WAYPOINT</span>
+                    <span class="fw-bold text-white fs-6"><i class="fas fa-turn-up text-warning me-1"></i> Right on Oak Ave</span>
+                  </div>
+                </div>
 
-              <div class="map-zoom-controls position-absolute bottom-0 end-0 m-3 d-flex flex-column gap-2 z-3">
-                <button class="map-control-btn" aria-label="Zoom In"><i class="fas fa-plus"></i></button>
-                <button class="map-control-btn" aria-label="Zoom Out"><i class="fas fa-minus"></i></button>
+                <div class="d-flex align-items-center gap-2">
+                  <button class="btn btn-sm btn-outline-success rounded-pill px-3 py-1.5 text-white" id="btnShowOtp">
+                    <i class="fas fa-shield-cat me-1"></i> Get Arrival OTP
+                  </button>
+                  <div class="map-zoom-controls d-flex gap-1">
+                    <button class="map-control-btn btn-sm" aria-label="Zoom In"><i class="fas fa-plus"></i></button>
+                    <button class="map-control-btn btn-sm" aria-label="Zoom Out"><i class="fas fa-minus"></i></button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
