@@ -21,11 +21,11 @@
   <link rel="stylesheet" href="assets/css/responsive.css">
 
   <script>
-    (function() {
+    (function () {
       var savedTheme = localStorage.getItem('fixmaster_theme');
       if (savedTheme === 'dark') {
         document.documentElement.classList.add('dark-theme');
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
           document.body.classList.add('dark-theme');
         });
       }
@@ -47,7 +47,8 @@
             <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
             <span>FixMaster</span>
           </a>
-          <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close menu"><i class="fas fa-times"></i></button>
+          <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close menu"><i
+              class="fas fa-times"></i></button>
         </div>
         <ul class="mobile-drawer-nav">
           <li><a href="index.html" class="mobile-drawer-link active">Home</a></li>
@@ -62,10 +63,12 @@
       </div>
       <div class="mobile-drawer-footer">
         <div class="d-flex justify-content-center gap-2">
-          <button class="header-icon-btn" id="rtlToggleBtnMobile" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
+          <button class="header-icon-btn" id="rtlToggleBtnMobile" title="Toggle RTL Direction"
+            aria-label="Toggle RTL Direction">
             <i class="fas fa-right-left"></i>
           </button>
-          <button class="header-icon-btn" id="themeToggleBtnMobile" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+          <button class="header-icon-btn" id="themeToggleBtnMobile" title="Toggle Dark/Light Mode"
+            aria-label="Toggle Theme">
             <i class="fas fa-moon"></i>
           </button>
           <a href="login.html" class="header-icon-btn" title="Customer Login" aria-label="Customer Login">
@@ -74,7 +77,8 @@
           <a href="technician-tracking.html" class="header-icon-btn" title="Track Tech" aria-label="Track Tech">
             <i class="fas fa-location-crosshairs text-success"></i>
           </a>
-          <a href="services.html" class="header-icon-btn header-icon-accent" title="Book Repair" aria-label="Book Repair">
+          <a href="services.html" class="header-icon-btn header-icon-accent" title="Book Repair"
+            aria-label="Book Repair">
             <i class="fas fa-calendar-check"></i>
           </a>
         </div>
@@ -105,7 +109,8 @@
       <!-- Desktop CTA & Action Icons & Hamburger Trigger -->
       <div class="d-flex align-items-center gap-2">
         <!-- RTL Toggle Icon -->
-        <button class="header-icon-btn" id="rtlToggleBtn" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
+        <button class="header-icon-btn" id="rtlToggleBtn" title="Toggle RTL Direction"
+          aria-label="Toggle RTL Direction">
           <i class="fas fa-right-left"></i>
         </button>
 
@@ -154,22 +159,21 @@
           </p>
 
           <div class="hero-cta-group gsap-hero-cta d-flex flex-wrap gap-3 mb-4">
-            <a href="services.html" class="btn-primary-custom">
-              Book Certified Repair <i class="fas fa-arrow-right"></i>
+            <a href="services.html" class="btn-primary-custom hero-cta-btn">
+              <span>Book Certified Repair</span> <i class="fas fa-arrow-right ms-1"></i>
             </a>
-            <a href="technician-tracking.html" class="btn-secondary-custom">
-              <i class="fas fa-satellite text-success"></i> Track Active Technician
+            <a href="technician-tracking.html" class="btn-secondary-custom hero-cta-btn">
+              <i class="fas fa-satellite text-success me-1"></i> <span>Track Active Technician</span>
             </a>
           </div>
 
           <div class="d-flex align-items-center gap-4 pt-3 hero-trust-proof">
             <div class="d-flex align-items-center gap-2 hero-rating-box">
               <div class="avatar-group d-flex">
-                <img src="imge/avatar-eleanor.png" class="rounded-circle border border-2 border-white"
-                  width="36" height="36" style="object-fit: cover; aspect-ratio: 1/1;" alt="User">
-                <img src="imge/avatar-marcus.png"
-                  class="rounded-circle border border-2 border-white ms-n2" width="36" height="36"
-                  style="object-fit: cover; aspect-ratio: 1/1;" alt="User">
+                <img src="imge/avatar-eleanor.png" class="rounded-circle border border-2 border-white" width="36"
+                  height="36" style="object-fit: cover; aspect-ratio: 1/1;" alt="User">
+                <img src="imge/avatar-marcus.png" class="rounded-circle border border-2 border-white ms-n2" width="36"
+                  height="36" style="object-fit: cover; aspect-ratio: 1/1;" alt="User">
               </div>
               <span class="fw-bold fs-6 text-nowrap hero-rating-number">4.9 / 5.0</span>
             </div>
@@ -227,38 +231,38 @@
   <section class="py-4">
     <div class="container">
       <div class="feature-strip-container" data-aos="zoom-in">
-        <div class="row align-items-center feature-strip-row text-center text-md-start">
-          <div class="col-6 col-md-4 col-lg-2">
+        <div class="row align-items-center justify-content-center g-3 gy-3 feature-strip-row text-center">
+          <div class="col-6 col-md-4 col-xl-2">
             <div class="feature-strip-item">
               <div class="feature-icon-badge"><i class="fas fa-certificate"></i></div>
               <span>Certified Engineers</span>
             </div>
           </div>
-          <div class="col-6 col-md-4 col-lg-2">
+          <div class="col-6 col-md-4 col-xl-2">
             <div class="feature-strip-item">
               <div class="feature-icon-badge"><i class="fas fa-bolt"></i></div>
               <span>Same-Day Repair</span>
             </div>
           </div>
-          <div class="col-6 col-md-4 col-lg-2">
+          <div class="col-6 col-md-4 col-xl-2">
             <div class="feature-strip-item">
               <div class="feature-icon-badge"><i class="fas fa-location-dot"></i></div>
               <span>Live GPS Tracking</span>
             </div>
           </div>
-          <div class="col-6 col-md-4 col-lg-2">
+          <div class="col-6 col-md-4 col-xl-2">
             <div class="feature-strip-item">
               <div class="feature-icon-badge"><i class="fas fa-shield-halved"></i></div>
               <span>Genuine OEM Parts</span>
             </div>
           </div>
-          <div class="col-6 col-md-4 col-lg-2">
+          <div class="col-6 col-md-4 col-xl-2">
             <div class="feature-strip-item">
               <div class="feature-icon-badge"><i class="fas fa-award"></i></div>
               <span>90-Day Warranty</span>
             </div>
           </div>
-          <div class="col-6 col-md-4 col-lg-2">
+          <div class="col-6 col-md-4 col-xl-2">
             <div class="feature-strip-item">
               <div class="feature-icon-badge"><i class="fas fa-headset"></i></div>
               <span>24×7 Concierge</span>
@@ -396,7 +400,8 @@
             </video>
             <div class="p-3 bg-dark text-white">
               <div class="mb-2">
-                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1.5 rounded-pill small fw-bold">
+                <span
+                  class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1.5 rounded-pill small fw-bold">
                   <i class="fas fa-circle-play text-danger me-1"></i> Live Inspection
                 </span>
               </div>
@@ -414,7 +419,8 @@
             </video>
             <div class="p-3 bg-dark text-white">
               <div class="mb-2">
-                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1.5 rounded-pill small fw-bold">
+                <span
+                  class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1.5 rounded-pill small fw-bold">
                   <i class="fas fa-circle-play text-danger me-1"></i> Drum Balancing
                 </span>
               </div>
@@ -432,12 +438,13 @@
             </video>
             <div class="p-3 bg-dark text-white">
               <div class="mb-2">
-                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1.5 rounded-pill small fw-bold">
+                <span
+                  class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1.5 rounded-pill small fw-bold">
                   <i class="fas fa-circle-play text-danger me-1"></i> HVAC Gas Jet
                 </span>
               </div>
               <h5 class="fs-6 fw-bold mb-1 text-white">Dual-Compressor Gas Refilling</h5>
-              <p class="small text-white-50 mb-0">High-pressure leak sealing & chemical coil wash.</p>
+              <p class="small text-white-50 mb-0">High-pressure leak sealing & chemical coil .</p>
             </div>
           </div>
         </div>
@@ -530,7 +537,8 @@
       <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
         <div class="eyebrow-badge eyebrow-badge-dark"><i class="fas fa-route"></i> Seamless Service Journey</div>
         <h2 class="text-display-2 mb-3">Instant Dispatch to Perfect Restoration</h2>
-        <p class="text-white-50">Experience a fully transparent, 4-step smart repair ecosystem powered by real-time GPS tracking and certified OEM engineers.</p>
+        <p class="text-white-50">Experience a fully transparent, 4-step smart repair ecosystem powered by real-time GPS
+          tracking and certified OEM engineers.</p>
       </div>
 
       <div class="row g-4 timeline-curved-wrapper">
@@ -542,7 +550,8 @@
               <i class="fas fa-calendar-check text-success fs-4"></i>
             </div>
             <h4 class="fs-5 mb-2 text-white">Instant Booking</h4>
-            <p class="small text-white-50 mb-0">Select your appliance issue & receive a confirmed 60-minute service slot instantly.</p>
+            <p class="small text-white-50 mb-0">Select your appliance issue & receive a confirmed 60-minute service slot
+              instantly.</p>
           </div>
         </div>
 
@@ -554,7 +563,8 @@
               <i class="fas fa-microchip text-success fs-4"></i>
             </div>
             <h4 class="fs-5 mb-2 text-white">Master Assigned</h4>
-            <p class="small text-white-50 mb-0">An OEM-certified senior engineer is dispatched with genuine replacement parts.</p>
+            <p class="small text-white-50 mb-0">An OEM-certified senior engineer is dispatched with genuine replacement
+              parts.</p>
           </div>
         </div>
 
@@ -566,7 +576,8 @@
               <i class="fas fa-location-crosshairs text-success fs-4"></i>
             </div>
             <h4 class="fs-5 mb-2 text-white">Live GPS Van Tracking</h4>
-            <p class="small text-white-50 mb-0">Monitor service van ETA in real-time with OTP security verification upon arrival.</p>
+            <p class="small text-white-50 mb-0">Monitor service van ETA in real-time with OTP security verification upon
+              arrival.</p>
           </div>
         </div>
 
@@ -578,7 +589,8 @@
               <i class="fas fa-shield-halved text-success fs-4"></i>
             </div>
             <h4 class="fs-5 mb-2 text-white">Guaranteed Fix</h4>
-            <p class="small text-white-50 mb-0">Upfront digital quote, precision restoration, and a 90-day parts warranty.</p>
+            <p class="small text-white-50 mb-0">Upfront digital quote, precision restoration, and a 90-day parts
+              warranty.</p>
           </div>
         </div>
       </div>
@@ -597,7 +609,8 @@
       <div class="row g-4 justify-content-center">
         <!-- Trust Card 1 -->
         <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-          <div class="card-white trust-card h-100 p-4 text-center d-flex flex-column justify-content-between shadow-sm border border-light-subtle rounded-4">
+          <div
+            class="card-white trust-card h-100 p-4 text-center d-flex flex-column justify-content-between shadow-sm border border-light-subtle rounded-4">
             <div>
               <div class="avatar-wrapper mb-3 mx-auto">
                 <img src="imge/avatar-eleanor.png" class="avatar-img-nice" alt="Eleanor Vance">
@@ -606,21 +619,26 @@
               <h5 class="mb-1 fs-6 fw-bold text-center">Eleanor Vance</h5>
               <span class="small text-muted text-center d-block mb-2">Smart Home Owner</span>
               <div class="d-flex align-items-center justify-content-center gap-1 text-warning mb-3">
-                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                  class="fas fa-star"></i><i class="fas fa-star"></i>
               </div>
               <div class="trust-quote-box p-3 rounded-3 mb-3">
-                <p class="fst-italic text-muted mb-0 small text-center">"FixMaster saved our custom French-door refrigerator. The engineer arrived in 25 minutes, used genuine parts, and gave us a full diagnostic report!"</p>
+                <p class="fst-italic text-muted mb-0 small text-center">"FixMaster saved our custom French-door
+                  refrigerator. The engineer arrived in 25 minutes, used genuine parts, and gave us a full diagnostic
+                  report!"</p>
               </div>
             </div>
             <div class="pt-2 border-top d-flex align-items-center justify-content-center gap-2 mt-auto">
-              <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill small"><i class="fas fa-shield-halved me-1"></i> Verified Repair</span>
+              <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill small"><i
+                  class="fas fa-shield-halved me-1"></i> Verified Repair</span>
             </div>
           </div>
         </div>
 
         <!-- Trust Card 2 -->
         <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
-          <div class="card-white trust-card h-100 p-4 text-center d-flex flex-column justify-content-between shadow-sm border border-light-subtle rounded-4">
+          <div
+            class="card-white trust-card h-100 p-4 text-center d-flex flex-column justify-content-between shadow-sm border border-light-subtle rounded-4">
             <div>
               <div class="avatar-wrapper mb-3 mx-auto">
                 <img src="imge/avatar-marcus.png" class="avatar-img-nice" alt="Marcus Sterling">
@@ -629,21 +647,25 @@
               <h5 class="mb-1 fs-6 fw-bold text-center">Marcus Sterling</h5>
               <span class="small text-muted text-center d-block mb-2">Architect & Resident</span>
               <div class="d-flex align-items-center justify-content-center gap-1 text-warning mb-3">
-                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                  class="fas fa-star"></i><i class="fas fa-star"></i>
               </div>
               <div class="trust-quote-box p-3 rounded-3 mb-3">
-                <p class="fst-italic text-muted mb-0 small text-center">"The live technician tracking on the website is incredible. Knowing exactly when the service van would arrive made scheduling effortless."</p>
+                <p class="fst-italic text-muted mb-0 small text-center">"The live technician tracking on the website is
+                  incredible. Knowing exactly when the service van would arrive made scheduling effortless."</p>
               </div>
             </div>
             <div class="pt-2 border-top d-flex align-items-center justify-content-center gap-2 mt-auto">
-              <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill small"><i class="fas fa-shield-halved me-1"></i> Verified Repair</span>
+              <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill small"><i
+                  class="fas fa-shield-halved me-1"></i> Verified Repair</span>
             </div>
           </div>
         </div>
 
         <!-- Trust Card 3 -->
         <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
-          <div class="card-white trust-card h-100 p-4 text-center d-flex flex-column justify-content-between shadow-sm border border-light-subtle rounded-4">
+          <div
+            class="card-white trust-card h-100 p-4 text-center d-flex flex-column justify-content-between shadow-sm border border-light-subtle rounded-4">
             <div>
               <div class="avatar-wrapper mb-3 mx-auto">
                 <img src="imge/avatar-sophia.png" class="avatar-img-nice" alt="Sophia Chen">
@@ -652,14 +674,17 @@
               <h5 class="mb-1 fs-6 fw-bold text-center">Sophia Chen</h5>
               <span class="small text-muted text-center d-block mb-2">Penthouse Resident</span>
               <div class="d-flex align-items-center justify-content-center gap-1 text-warning mb-3">
-                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                  class="fas fa-star"></i><i class="fas fa-star"></i>
               </div>
               <div class="trust-quote-box p-3 rounded-3 mb-3">
-                <p class="fst-italic text-muted mb-0 small text-center">"Flawless white-glove repair service! Their technician calibrated our smart washing machine in under an hour. Highly recommended."</p>
+                <p class="fst-italic text-muted mb-0 small text-center">"Flawless white-glove repair service! Their
+                  technician calibrated our smart washing machine in under an hour. Highly recommended."</p>
               </div>
             </div>
             <div class="pt-2 border-top d-flex align-items-center justify-content-center gap-2 mt-auto">
-              <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill small"><i class="fas fa-shield-halved me-1"></i> Verified Repair</span>
+              <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill small"><i
+                  class="fas fa-shield-halved me-1"></i> Verified Repair</span>
             </div>
           </div>
         </div>
@@ -677,7 +702,8 @@
             <span>FixMaster</span>
           </a>
           <p class="small text-white-50 mb-4">
-            Next-generation home appliance repair services designed for modern luxury residences and smart home ecosystems.
+            Next-generation home appliance repair services designed for modern luxury residences and smart home
+            ecosystems.
           </p>
           <div class="footer-social-box">
             <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>

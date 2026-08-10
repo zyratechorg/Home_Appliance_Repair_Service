@@ -33,6 +33,24 @@ h1, h2, h3, h4, h5, h6, p, span, a, div, th, td, label, button, .eyebrow-badge {
   word-wrap: break-word;
 }
 
+/* GPS Tracking Page - Navbar clearance (fixed navbar height compensation) */
+.gps-main-section {
+  margin-top: 90px; /* desktop: navbar ~72px + 18px breathing room */
+}
+
+@media (max-width: 1199.98px) {
+  .gps-main-section {
+    margin-top: 80px; /* tablet: navbar ~68px + 12px breathing room */
+  }
+}
+
+@media (max-width: 767.98px) {
+  .gps-main-section {
+    margin-top: 72px; /* mobile: navbar ~60px + 12px breathing room */
+  }
+}
+
+
 /* Hamburger Button - Perfectly aligned circular shape matching header-icon-btn */
 .hamburger-toggle {
   display: none;
@@ -199,8 +217,8 @@ body.dark-theme .mobile-drawer-link {
 
 /* Breakpoint Overrides */
 
-/* Mobile & Tablet Screens (<= 1024.98px) - Enforce Hamburger Menu & Clean Header Action Icons */
-@media (max-width: 1024.98px) {
+/* Mobile & Tablet Screens (<= 1199.98px) - Enforce Hamburger Menu & Clean Header Action Icons */
+@media (max-width: 1199.98px) {
   /* Hide Desktop Nav */
   .desktop-nav-links,
   .desktop-header-cta {
@@ -570,6 +588,16 @@ body.dark-theme .mobile-drawer-link {
       margin-bottom: 20px !important;
     }
 
+    /* GPS map card: keep compact on phones */
+    .gps-map-card {
+      min-height: 260px !important;
+    }
+
+    .gps-map-card > .w-100.h-100.position-relative {
+      min-height: 220px !important;
+      height: 220px !important;
+    }
+
     .dash-action-btn-group {
       width: 100% !important;
       display: flex !important;
@@ -642,23 +670,23 @@ body.dark-theme .mobile-drawer-link {
 
     .feature-strip-item {
       display: flex !important;
-      flex-direction: column !important;
+      flex-direction: row !important;
       align-items: center !important;
       justify-content: center !important;
       text-align: center !important;
       gap: 8px !important;
       width: 100% !important;
       margin: 0 auto !important;
+      padding: 4px 6px !important;
     }
 
     .feature-strip-item span {
-      font-size: 0.88rem !important;
-      line-height: 1.3 !important;
+      font-size: 0.82rem !important;
+      line-height: 1.2 !important;
       font-weight: 600 !important;
-      text-align: center !important;
-      display: block !important;
-      white-space: normal !important;
-      overflow-wrap: break-word !important;
+      text-align: left !important;
+      display: inline-block !important;
+      white-space: nowrap !important;
     }
 
     .feature-icon-badge {
@@ -688,8 +716,14 @@ body.dark-theme .mobile-drawer-link {
     .hero-cta-group .btn-secondary-custom,
     .hero-cta-group .btn-dark-custom {
       width: 100% !important;
-      max-width: 340px !important;
+      max-width: 320px !important;
+      height: 52px !important;
+      min-height: 52px !important;
+      max-height: 52px !important;
+      flex: 0 0 52px !important;
       margin: 4px auto !important;
+      border-radius: 50px !important;
+      box-sizing: border-box !important;
     }
   }
 
@@ -722,19 +756,32 @@ body.dark-theme .mobile-drawer-link {
 
     .hero-cta-group .btn-primary-custom,
     .hero-cta-group .btn-secondary-custom {
-      width: auto !important;
-      max-width: none !important;
-      margin: 0 !important;
+      width: 240px !important;
+      min-width: 240px !important;
+      max-width: 240px !important;
+      height: 52px !important;
+      min-height: 52px !important;
+      max-height: 52px !important;
+      flex: 0 0 240px !important;
+      padding: 12px 20px !important;
       display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-align: center !important;
+      font-size: 0.92rem !important;
+      white-space: nowrap !important;
+      box-sizing: border-box !important;
     }
 
     .feature-strip-container {
       padding: 18px 24px !important;
+      border-radius: var(--radius-lg) !important;
     }
 
     .feature-strip-item {
-      font-size: 0.82rem !important;
-      gap: 8px !important;
+      font-size: 0.85rem !important;
+      gap: 10px !important;
+      padding: 4px 8px !important;
       white-space: nowrap !important;
       justify-content: center !important;
     }
@@ -743,7 +790,9 @@ body.dark-theme .mobile-drawer-link {
       width: 32px !important;
       height: 32px !important;
       min-width: 32px !important;
+      min-height: 32px !important;
       font-size: 0.82rem !important;
+      flex-shrink: 0 !important;
     }
   }
 
@@ -819,11 +868,22 @@ body.dark-theme .mobile-drawer-link {
     white-space: normal !important;
   }
 
-  /* Ensure card top badges (Most Popular / Best Value) never overlap card titles */
+  /* Ensure card top badges (Most Popular / Best Value) never overlap card titles or touch buttons above */
   .card-dark.position-relative,
   .card-white.position-relative,
   .pricing-card.position-relative {
     padding-top: 3.25rem !important;
+  }
+
+  /* Additional vertical top clearance for stacked cards with protruding top badges */
+  @media (max-width: 991.98px) {
+    .amc-featured,
+    .pricing-card.position-relative,
+    .card-dark.position-relative,
+    .card-white.position-relative,
+    .amc-card-item.position-relative {
+      margin-top: 1.5rem !important;
+    }
   }
 
   /* AMC Protection Plan & Service Cards Equal Height & Button Baseline Alignment on Tablet View (Items 10 & 11) */
@@ -886,8 +946,8 @@ body.dark-theme .mobile-drawer-link {
     box-sizing: border-box !important;
   }
 
-  /* GPS Status Card & Video Container Natural Bounds for Mobile & Tablet */
-  .gps-status-card {
+  .gps-status-card,
+  .row > [class*="col-"] > .gps-status-card.card-white {
     height: auto !important;
     min-height: auto !important;
     max-height: none !important;
@@ -895,6 +955,30 @@ body.dark-theme .mobile-drawer-link {
     flex-direction: column !important;
     justify-content: space-between !important;
     box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  .gps-status-card .d-flex.gap-2,
+  .tech-info-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .gps-status-card .btn-primary-custom,
+  .gps-status-card .btn-secondary-custom {
+    height: 46px !important;
+    padding: 10px 16px !important;
+    font-size: 0.9rem !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50px !important;
   }
 
   .video-card-container {
@@ -903,21 +987,52 @@ body.dark-theme .mobile-drawer-link {
     display: flex !important;
     flex-direction: column !important;
     box-sizing: border-box !important;
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden !important;
+    background: #121814 !important;
   }
 
   .video-card-container video {
-    height: 160px !important;
+    height: 200px !important;
+    min-height: 180px !important;
     flex-shrink: 0 !important;
     width: 100% !important;
     object-fit: cover !important;
+    object-position: center center !important;
   }
 
   .dashcam-text-bar {
     flex-shrink: 0 !important;
     width: 100% !important;
     display: flex !important;
+    flex-direction: column !important;
     align-items: center !important;
-    justify-content: space-between !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 14px 16px !important;
+    gap: 6px !important;
+    background: #121814 !important;
+  }
+  /* GPS Tracking Page - Map Card height & overlap fix */
+  .gps-tracking-row {
+    align-items: flex-start !important;
+  }
+
+  .gps-map-card {
+    min-height: 320px !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  /* Simulated map grid inside map card - limit height to avoid large empty box */
+  .gps-map-card > .w-100.h-100.position-relative {
+    min-height: 280px !important;
+    height: 280px !important;
+    flex: 1 1 auto !important;
+  }
+
   }
 
   .specialist-card .tag,
@@ -1042,13 +1157,13 @@ body.dark-theme .mobile-drawer-link {
 
   .feature-strip-item {
     display: flex !important;
-    flex-direction: column !important;
+    flex-direction: row !important;
     align-items: center !important;
     justify-content: center !important;
     text-align: center !important;
     gap: 8px !important;
-    white-space: normal !important;
-    font-size: 0.85rem !important;
+    white-space: nowrap !important;
+    font-size: 0.82rem !important;
   }
 
   /* Dashboard mobile button vertical stacking */
@@ -1164,8 +1279,8 @@ body.dark-theme .mobile-drawer-link {
   }
 }
 
-/* Desktop Screens (1025px+) */
-@media (min-width: 1025px) {
+/* Desktop Screens (1200px+) */
+@media (min-width: 1200px) {
   .desktop-nav-links {
     display: flex !important;
   }
@@ -1184,8 +1299,8 @@ body.dark-theme .mobile-drawer-link {
   }
 }
 
-/* Medium Desktop / Laptops (1025px - 1399.98px) */
-@media (min-width: 1025px) and (max-width: 1399.98px) {
+/* Medium Desktop / Laptops (1200px - 1399.98px) */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
   .nav-links-wrapper {
     gap: 16px;
   }

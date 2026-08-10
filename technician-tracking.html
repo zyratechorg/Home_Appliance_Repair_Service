@@ -140,53 +140,84 @@
     </div>
   </nav>
 
-  <!-- Live Tracking Interface -->
-  <section class="section-padding pt-5 mt-5">
+  <section class="pt-4 pb-2 gps-main-section">
     <div class="container">
-      <div class="row gy-4 align-items-stretch">
+      <div class="row gy-3 gps-tracking-row">
         <!-- Map Canvas / Visualization Column -->
         <div class="col-lg-8" data-aos="fade-right">
           <div
-            class="card-dark p-3 position-relative overflow-hidden shadow-lg border border-secondary h-100 d-flex flex-column justify-content-between gps-status-card"
-            style="min-height: 480px; background: #1a261f;">
+            class="gps-card-white p-3 position-relative overflow-hidden shadow-lg border gps-status-card gps-map-card"
+            style="min-height: 420px; border-radius: 20px;">
 
             <!-- Map Header Overlay -->
             <div
-              class="position-absolute top-0 start-0 w-100 p-3 z-3 d-flex justify-content-between align-items-center bg-dark-card backdrop-blur">
+              class="position-absolute top-0 start-0 w-100 p-3 z-3 d-flex justify-content-between align-items-center bg-dark-card backdrop-blur"
+              style="background: rgba(18, 24, 20, 0.85); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
               <div class="d-flex align-items-center gap-2">
                 <span class="anim-pulse-beacon p-2 bg-success rounded-circle"></span>
-                <span class="fw-bold text-white small">Order #FX-98421 • Washing Machine Repair</span>
+                <span class="fw-bold text-white small">Order #FX-98421.</span>
               </div>
-              <span class="badge bg-success px-3 py-2">En Route</span>
+              <span class="badge bg-success px-3 py-2 rounded-pill">En Route</span>
             </div>
 
             <!-- Stylized Simulated Grid Map Surface -->
-            <div class="w-100 h-100 position-relative rounded-4 flex-grow-1"
-              style="background: radial-gradient(#2d4436 1px, transparent 1px); background-size: 24px 24px; min-height: 420px; border: 1px solid rgba(255,255,255,0.05);">
+            <div class="w-100 h-100 position-relative rounded-4 flex-grow-1 overflow-hidden"
+              style="background: linear-gradient(135deg, #0d1611 0%, #152219 100%); min-height: 300px; border: 1px solid rgba(16, 185, 129, 0.15);">
+
+              <!-- Subtle Grid Gridlines -->
+              <div class="position-absolute w-100 h-100"
+                style="background-image: radial-gradient(rgba(16, 185, 129, 0.15) 1px, transparent 1px); background-size: 20px 20px; opacity: 0.8;">
+              </div>
+
+              <!-- Simulated Streets/Roads lines for high fidelity visual -->
+              <div class="position-absolute w-100" style="height: 1px; background: rgba(255,255,255,0.05); top: 30%;">
+              </div>
+              <div class="position-absolute w-100" style="height: 1px; background: rgba(255,255,255,0.05); top: 60%;">
+              </div>
+              <div class="position-absolute h-100" style="width: 1px; background: rgba(255,255,255,0.05); left: 35%;">
+              </div>
+              <div class="position-absolute h-100" style="width: 1px; background: rgba(255,255,255,0.05); left: 70%;">
+              </div>
 
               <!-- Destination Pin -->
-              <div class="position-absolute top-50 end-0 translate-middle text-center" style="right: 15%;">
+              <div class="position-absolute top-50 end-0 translate-middle text-center" style="right: 15%; z-index: 4;">
                 <div class="bg-danger text-white rounded-circle p-2 shadow-lg anim-pulse-beacon d-inline-block">
                   <i class="fas fa-house fs-4"></i>
                 </div>
-                <span class="d-block small text-white fw-bold mt-1 bg-dark px-2 py-1 rounded">Your Residence</span>
+                <span
+                  class="d-block small text-white fw-bold mt-1 bg-dark px-2 py-1 rounded border border-danger-subtle">Your
+                  Residence</span>
               </div>
 
               <!-- Animated Moving Service Van Avatar -->
               <div class="position-absolute text-center" id="simulatedVanMarker"
-                style="top: 45%; left: 20%; transition: all 0.1s linear;">
-                <div class="bg-success text-white p-3 rounded-circle shadow-lg d-inline-block">
+                style="top: 45%; left: 20%; transition: all 0.1s linear; z-index: 4;">
+                <div class="bg-success text-white p-3 rounded-circle shadow-lg d-inline-block position-relative">
                   <i class="fas fa-van-shuttle fs-3"></i>
+                  <!-- Glowing radar ring -->
+                  <span
+                    class="position-absolute top-0 start-0 w-100 h-100 rounded-circle border border-success anim-radar-ping"></span>
                 </div>
                 <span class="d-block small text-white fw-bold mt-1 bg-dark px-2 py-1 rounded border border-success">Van
                   FX-894</span>
               </div>
 
               <!-- Route Path Vector Simulation -->
-              <svg class="position-absolute top-0 start-0 w-100 h-100" style="pointer-events: none;">
-                <path d="M 120 220 Q 300 150 500 220 T 700 220" stroke="#5D8C63" stroke-width="4" stroke-dasharray="8,8"
-                  fill="none" />
+              <svg class="position-absolute top-0 start-0 w-100 h-100" style="pointer-events: none; z-index: 2;">
+                <!-- Background glow line -->
+                <path d="M 120 220 Q 300 150 500 220 T 700 220" stroke="#10b981" stroke-width="6" stroke-linecap="round"
+                  stroke-dasharray="10,15" fill="none" style="opacity: 0.15;" />
+                <!-- Animating flow line -->
+                <path d="M 120 220 Q 300 150 500 220 T 700 220" stroke="#10b981" stroke-width="3" stroke-linecap="round"
+                  stroke-dasharray="10,15" fill="none" class="map-route-line" />
               </svg>
+
+              <!-- Map Details Overlay -->
+
+              <div class="map-zoom-controls position-absolute bottom-0 end-0 m-3 d-flex flex-column gap-2 z-3">
+                <button class="map-control-btn" aria-label="Zoom In"><i class="fas fa-plus"></i></button>
+                <button class="map-control-btn" aria-label="Zoom Out"><i class="fas fa-minus"></i></button>
+              </div>
             </div>
           </div>
         </div>
@@ -194,63 +225,81 @@
         <!-- Technician Bio & ETA Sidebar Column -->
         <div class="col-lg-4 d-flex flex-column gap-3" data-aos="fade-left">
           <!-- ETA Timer Card -->
-          <div class="card-white p-4 text-center border-success gps-status-card">
-            <span class="small text-muted text-uppercase fw-bold">Estimated Arrival Time</span>
-            <div class="display-4 fw-bold text-success my-2" id="trackingEtaTimer">14:32</div>
+          <div class="gps-card-white p-4 text-center border-success gps-status-card" style="border-radius: 20px;">
+            <span class="small text-muted text-uppercase fw-bold letter-spacing-wide">Estimated Arrival Time</span>
+            <div class="display-4 fw-bold text-success my-2" id="trackingEtaTimer" style="letter-spacing: -1px;">14:32
+            </div>
             <p class="small text-muted mb-0"><i class="fas fa-location-arrow text-success me-1"></i> 1.8 miles away •
               Traffic Smooth</p>
           </div>
 
           <!-- Live Dashcam Video Feed Card -->
-          <div class="video-card-container position-relative overflow-hidden rounded-4 border border-secondary shadow-sm">
-            <span class="position-absolute top-0 start-0 m-3 badge bg-danger z-2 shadow-sm d-inline-flex align-items-center gap-1.5 fw-bold px-3 py-2 rounded-pill">
+          <div
+            class="video-card-container gps-status-card position-relative overflow-hidden rounded-4 border shadow-sm w-100"
+            style="border-radius: 20px;">
+            <span
+              class="position-absolute top-0 start-0 m-3 badge bg-danger z-2 shadow-sm d-inline-flex align-items-center gap-1.5 fw-bold px-3 py-2 rounded-pill">
               <i class="fas fa-video me-1"></i> LIVE STREAM
             </span>
             <video autoplay loop muted playsinline poster="imge/Appliance Repair Technicians.jpg"
-              style="height: 165px; width: 100%; object-fit: cover; display: block;">
+              style="height: 200px; width: 100%; object-fit: cover; object-position: center center; display: block;">
               <source src="video/New folder/16641476-uhd_3840_2160_30fps.mp4" type="video/mp4">
             </video>
-            <div class="p-3 bg-dark text-white d-flex align-items-center justify-content-between border-top border-secondary dashcam-text-bar">
+            <div
+              class="p-3 bg-dark text-white d-flex flex-column align-items-center justify-content-center text-center gap-1.5 border-top border-secondary dashcam-text-bar"
+              style="background: #121814 !important;">
               <span class="fw-bold text-white fs-6 d-inline-flex align-items-center gap-2">
                 <i class="fas fa-camera text-success fs-6"></i> Van #894 Dashcam Feed
               </span>
-              <span class="badge bg-success text-white fw-bold px-2.5 py-1.5 rounded-pill">1080p HD</span>
+              <span class="badge bg-success text-white fw-bold px-3 py-1.5 rounded-pill">1080p HD</span>
             </div>
           </div>
 
           <!-- Master Engineer Bio Card -->
-          <div class="card-white p-4 gps-status-card text-center d-flex flex-column align-items-center justify-content-center">
+          <div
+            class="gps-card-white p-4 gps-status-card text-center d-flex flex-column align-items-center justify-content-center"
+            style="border-radius: 20px;">
             <div class="text-center mb-3">
-              <img src="imge/avatar-david.png" class="avatar-img-nice mb-2 mx-auto d-block flex-shrink-0"
-                style="width: 76px !important; height: 76px !important; min-width: 76px !important; min-height: 76px !important; object-fit: cover;"
-                alt="Engineer David Miller">
+              <div class="position-relative d-inline-block mb-2">
+                <img src="imge/avatar-david.png" class="avatar-img-nice mx-auto d-block flex-shrink-0"
+                  style="width: 76px !important; height: 76px !important; min-width: 76px !important; min-height: 76px !important; object-fit: cover; border-radius: 50%; border: 3px solid #10b981;"
+                  alt="Engineer David Miller">
+                <span
+                  class="position-absolute bottom-0 end-0 bg-success border border-2 border-white rounded-circle p-1.5"
+                  style="width: 14px; height: 14px;"></span>
+              </div>
               <h5 class="mb-0 fw-bold text-center tech-name">David Miller</h5>
               <span class="small text-center d-block tech-role">Senior OEM Specialist</span>
               <div class="text-warning small mt-1 text-center"><i class="fas fa-star"></i> 4.95 (340+ Repairs)</div>
             </div>
 
-            <div class="p-3 rounded-3 mb-3 small tech-info-box border w-100">
-              <div class="d-flex justify-content-between mb-2">
-                <span class="tech-info-label">Vehicle:</span>
-                <span class="fw-bold tech-info-val">FixMaster Eco Van</span>
+            <div class="p-3 rounded-3 mb-3 small tech-info-box border w-100"
+              style="background: rgba(0, 0, 0, 0.02); border-color: rgba(0,0,0,0.06) !important;">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="tech-info-label text-start">Vehicle:</span>
+                <span class="fw-bold tech-info-val text-end">FixMaster Eco Van</span>
               </div>
-              <div class="d-flex justify-content-between mb-2">
-                <span class="tech-info-label">License Plate:</span>
-                <span class="fw-bold tech-info-val">FX-894-VAN</span>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="tech-info-label text-start">License Plate:</span>
+                <span class="fw-bold tech-info-val text-end">FX-894-VAN</span>
               </div>
-              <div class="d-flex justify-content-between">
-                <span class="tech-info-label">Equipped Parts:</span>
-                <span class="fw-bold text-success tech-info-val"><i class="fas fa-circle-check"></i> Genuine Samsung Parts</span>
+              <div class="d-flex justify-content-between align-items-start">
+                <span class="tech-info-label text-start">Equipped Parts:</span>
+                <span class="fw-bold text-success tech-info-val text-end"><i class="fas fa-circle-check"></i> Genuine
+                  Samsung Parts</span>
               </div>
             </div>
 
-            <div class="d-flex gap-2 w-100">
-              <a href="tel:18005553496" class="btn-primary-custom flex-grow-1 py-2 fs-6 text-center">
-                <i class="fas fa-phone me-1"></i> Call
+            <!-- Balanced Symmetrical Action Buttons -->
+            <div class="d-flex gap-3 w-100 align-items-center justify-content-center">
+              <a href="tel:18005553496"
+                class="btn-primary-custom flex-fill py-2.5 fs-6 text-center d-inline-flex align-items-center justify-content-center gap-2">
+                <i class="fas fa-phone"></i> <span>Call</span>
               </a>
-              <button class="btn-secondary-custom px-3"
+              <button
+                class="btn-secondary-custom flex-fill py-2.5 fs-6 text-center d-inline-flex align-items-center justify-content-center gap-2"
                 onclick="alert('Support Chat: Engineer David is driving safely and will respond upon arrival.');">
-                <i class="fas fa-comment"></i>
+                <i class="fas fa-comment-dots"></i> <span>Chat</span>
               </button>
             </div>
           </div>
@@ -260,16 +309,16 @@
   </section>
 
   <!-- Status Log Timeline -->
-  <section class="section-padding pt-0">
+  <section class="pt-2 pb-4">
     <div class="container">
-      <div class="card-white p-4">
+      <div class="gps-card-white p-4" style="border-radius: 20px;">
         <h4 class="fs-5 mb-4"><i class="fas fa-list-check text-success me-2"></i> Live Service Progress Log</h4>
-        <div class="row g-3 text-center align-items-stretch">
+        <div class="row g-3 text-center align-items-stretch position-relative timeline-progress-row">
           <!-- Step 1 -->
           <div class="col-6 col-md-3 tracking-step-item completed">
             <div
-              class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card"
-              style="min-height: 110px;">
+              class="p-3 rounded-4 h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card"
+              style="min-height: 110px; border: 1px solid rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.03);">
               <i class="fas fa-circle-check text-success fs-4 mb-2"></i>
               <h6 class="mb-1 small fw-bold tracking-step-title">1. Order Placed</h6>
               <span class="small text-muted tracking-step-time">10:15 AM</span>
@@ -278,8 +327,8 @@
           <!-- Step 2 -->
           <div class="col-6 col-md-3 tracking-step-item completed">
             <div
-              class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card"
-              style="min-height: 110px;">
+              class="p-3 rounded-4 h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card"
+              style="min-height: 110px; border: 1px solid rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.03);">
               <i class="fas fa-circle-check text-success fs-4 mb-2"></i>
               <h6 class="mb-1 small fw-bold tracking-step-title">2. Engineer Dispatched</h6>
               <span class="small text-muted tracking-step-time">10:20 AM</span>
@@ -288,9 +337,9 @@
           <!-- Step 3: Active -->
           <div class="col-6 col-md-3 tracking-step-item active">
             <div
-              class="p-3 rounded-4 border-start border-4 border-success h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card active"
-              style="min-height: 110px;">
-              <i class="fas fa-van-shuttle text-success fs-4 mb-2"></i>
+              class="p-3 rounded-4 h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card active"
+              style="min-height: 110px; border: 1px solid #10b981; background: rgba(16, 185, 129, 0.06); box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);">
+              <i class="fas fa-van-shuttle text-success fs-4 mb-2 anim-bounce-slow"></i>
               <h6 class="mb-1 small fw-bold tracking-step-title">3. In Transit</h6>
               <span class="small fw-bold text-success tracking-step-time">10:28 AM (Active)</span>
             </div>
@@ -298,8 +347,8 @@
           <!-- Step 4: Pending -->
           <div class="col-6 col-md-3 tracking-step-item">
             <div
-              class="p-3 rounded-4 border-start border-4 border-secondary h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card pending"
-              style="min-height: 110px;">
+              class="p-3 rounded-4 h-100 d-flex flex-column justify-content-center align-items-center tracking-step-card pending"
+              style="min-height: 110px; border: 1px solid rgba(0, 0, 0, 0.06); background: rgba(0, 0, 0, 0.01);">
               <i class="fas fa-clock text-muted fs-4 mb-2"></i>
               <h6 class="mb-1 small fw-bold tracking-step-title">4. Diagnosis & Fix</h6>
               <span class="small text-muted tracking-step-time">Pending</span>

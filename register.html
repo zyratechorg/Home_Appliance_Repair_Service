@@ -31,20 +31,22 @@
 </head>
 <body class="auth-page-body position-relative py-4 px-3">
 
+  <!-- Fixed Top-Right Corner Controls -->
+  <div style="position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; align-items: center; gap: 8px;">
+    <button class="header-icon-btn btn-sm" id="rtlToggleBtn" title="Toggle RTL Direction" aria-label="Toggle RTL Direction" style="width: 36px; height: 36px; font-size: 0.85rem;">
+      <i class="fas fa-right-left"></i>
+    </button>
+    <button class="header-icon-btn btn-sm" id="themeToggleBtn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme" style="width: 36px; height: 36px; font-size: 0.85rem;">
+      <i class="fas fa-moon"></i>
+    </button>
+  </div>
+
   <!-- Centered Glassmorphic Signup Card -->
   <main class="w-100 my-auto d-flex justify-content-center">
     <div class="auth-card-modern p-4 p-sm-5 rounded-4 shadow-lg position-relative">
       
-      <!-- Brand Logo Header & Quick Controls -->
-      <div class="text-center mb-4 position-relative">
-        <div class="position-absolute top-0 end-0 d-flex align-items-center gap-1">
-          <button class="header-icon-btn btn-sm" id="rtlToggleBtn" title="Toggle RTL Direction" aria-label="Toggle RTL Direction" style="width: 32px; height: 32px; font-size: 0.8rem;">
-            <i class="fas fa-right-left"></i>
-          </button>
-          <button class="header-icon-btn btn-sm" id="themeToggleBtn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme" style="width: 32px; height: 32px; font-size: 0.8rem;">
-            <i class="fas fa-moon"></i>
-          </button>
-        </div>
+      <!-- Brand Logo Header -->
+      <div class="text-center mb-4">
         <a href="index.html" class="navbar-brand-custom justify-content-center d-inline-flex align-items-center gap-2 mb-3" style="direction: ltr !important;">
           <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
           <span class="fs-4 fw-bold text-white">FixMaster</span>
@@ -57,19 +59,25 @@
       <form onsubmit="event.preventDefault(); alert('Account created successfully! Redirecting to dashboard...'); window.location.href='dashboard.html';">
         <div class="mb-3">
           <label class="auth-form-label">FULL NAME</label>
-          <input type="text" class="form-control-custom auth-input" placeholder="Enter your full name" required>
+          <div class="position-relative">
+            <input type="text" class="form-control-custom auth-input pe-5" placeholder="Enter your full name" required>
+            <i class="fas fa-user position-absolute top-50 end-0 translate-middle-y me-3 text-white-50"></i>
+          </div>
         </div>
 
         <div class="mb-3">
           <label class="auth-form-label">EMAIL ADDRESS</label>
-          <input type="email" class="form-control-custom auth-input" placeholder="Enter your email" required>
+          <div class="position-relative">
+            <input type="email" class="form-control-custom auth-input pe-5" placeholder="Enter your email" required>
+            <i class="fas fa-envelope position-absolute top-50 end-0 translate-middle-y me-3 text-white-50"></i>
+          </div>
         </div>
 
         <div class="mb-3">
           <label class="auth-form-label">PASSWORD</label>
           <div class="position-relative">
             <input type="password" id="regPassword" class="form-control-custom auth-input pe-5" placeholder="••••••••" required>
-            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('regPassword', this)" title="Toggle password visibility">
+            <button type="button" class="password-toggle-btn position-absolute top-50 end-0 translate-middle-y me-3 text-white-50 border-0 bg-transparent" onclick="togglePasswordVisibility('regPassword', this)" title="Toggle password visibility">
               <i class="far fa-eye"></i>
             </button>
           </div>
@@ -79,7 +87,7 @@
           <label class="auth-form-label">CONFIRM PASSWORD</label>
           <div class="position-relative">
             <input type="password" id="regConfirmPassword" class="form-control-custom auth-input pe-5" placeholder="••••••••" required>
-            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('regConfirmPassword', this)" title="Toggle password visibility">
+            <button type="button" class="password-toggle-btn position-absolute top-50 end-0 translate-middle-y me-3 text-white-50 border-0 bg-transparent" onclick="togglePasswordVisibility('regConfirmPassword', this)" title="Toggle password visibility">
               <i class="far fa-eye"></i>
             </button>
           </div>
@@ -92,8 +100,9 @@
           </label>
         </div>
 
-        <button type="submit" class="btn-primary-custom w-100 py-3 fw-bold rounded-3 fs-6 mb-4">
-          Create Account
+        <button type="submit" class="btn-primary-custom auth-submit-btn w-100 fw-bold rounded-3 fs-6 mb-4 d-flex align-items-center justify-content-between px-4">
+          <span>Create Account</span>
+          <i class="fas fa-user-plus"></i>
         </button>
       </form>
 

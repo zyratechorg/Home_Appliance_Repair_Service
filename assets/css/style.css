@@ -436,10 +436,33 @@ body.dark-theme .amc-btn-outline {
 }
 
 .btn-dark-custom:hover {
-  background: #19271E;
-  color: #FFFFFF;
+  background: var(--bg-dark-card);
+  color: var(--accent-light);
   transform: translateY(-3px);
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.hero-cta-btn {
+  height: 52px !important;
+  min-height: 52px !important;
+  max-height: 52px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 12px 24px !important;
+  font-size: 0.95rem !important;
+  box-sizing: border-box !important;
+  border-radius: 50px !important;
+  align-self: center !important;
+}
+
+@media (min-width: 768px) {
+  .hero-cta-group .hero-cta-btn {
+    width: 240px !important;
+    min-width: 240px !important;
+    max-width: 240px !important;
+    flex: 0 0 240px !important;
+  }
 }
 
 /* Glass & Organic Cards */
@@ -629,15 +652,17 @@ body.dark-theme .dash-nav-btn {
 
 
 .feature-strip-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 4px 8px !important;
   font-family: var(--font-button);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
   color: var(--text-dark);
-  white-space: nowrap;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
 }
 
 
@@ -1594,9 +1619,26 @@ html.dark-theme.auth-page-html {
   border: 1px solid rgba(255, 255, 255, 0.15) !important;
   color: #FFFFFF !important;
   border-radius: 10px !important;
-  padding: 12px 16px !important;
+  height: 50px !important;
+  min-height: 50px !important;
+  padding: 0 45px 0 16px !important;
   font-size: 0.9rem !important;
+  box-sizing: border-box !important;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-submit-btn {
+  height: 50px !important;
+  min-height: 50px !important;
+  border-radius: 10px !important;
+  padding: 0 20px !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
 }
 
 .auth-input:focus {
@@ -1653,8 +1695,6 @@ html.dark-theme.auth-page-html {
   position: relative !important;
   border-radius: var(--radius-lg) !important;
   isolation: isolate !important;
-  -webkit-mask-image: -webkit-radial-gradient(white, black) !important;
-  mask-image: radial-gradient(white, black) !important;
   transform: translateZ(0) !important;
   transition: transform 0.4s ease, box-shadow 0.4s ease !important;
 }
@@ -2185,6 +2225,100 @@ body.dark-theme .social-icon-box:hover {
 .auth-card-modern .navbar-brand-custom {
   direction: ltr !important;
 }
+
+/* ==========================================================================
+   GPS Live Tracking Console Styling
+   ========================================================================== */
+@keyframes routeFlow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+.map-route-line {
+  animation: routeFlow 1.5s linear infinite !important;
+}
+
+@keyframes radarPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.anim-radar-ping {
+  animation: radarPing 2s cubic-bezier(0.16, 1, 0.3, 1) infinite !important;
+}
+
+.map-control-btn {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 6px !important;
+  background: rgba(18, 24, 20, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #10b981 !important;
+  font-size: 0.85rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+.map-control-btn:hover {
+  background: #10b981 !important;
+  color: #fff !important;
+  border-color: #10b981 !important;
+}
+
+/* Timeline progress connecting lines */
+@media (min-width: 768px) {
+  .timeline-progress-row .tracking-step-item:not(:last-child)::after {
+    content: '' !important;
+    position: absolute !important;
+    top: 50% !important;
+    right: -15px !important;
+    width: 30px !important;
+    height: 3px !important;
+    background: rgba(16, 185, 129, 0.15) !important;
+    z-index: 2 !important;
+    transform: translateY(-50%) !important;
+    border-radius: 20px !important;
+  }
+  .timeline-progress-row .tracking-step-item.completed:not(:last-child)::after {
+    background: #10b981 !important;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4) !important;
+  }
+}
+
+/* Override equal height rules to prevent tracking sidebar cards stretching */
+.row > [class*="col-"] > .gps-status-card.card-white {
+  height: auto !important;
+  min-height: auto !important;
+}
+
+/* Symmetrical custom card white for tracking page to bypass standard equal-height column rule */
+.gps-card-white {
+  background: var(--bg-card);
+  border-radius: 20px !important;
+  padding: 24px !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.15) !important;
+  transition: var(--transition-normal);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto !important;
+  min-height: auto !important;
+}
+
+body.dark-theme .gps-card-white {
+  background: var(--bg-card-dark) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+
 
 
 

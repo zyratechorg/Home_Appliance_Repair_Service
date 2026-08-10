@@ -176,3 +176,17 @@
 .shiny-card-effect:hover::after {
   animation: glassShine 1.2s cubic-bezier(0.19, 1, 0.22, 1);
 }
+
+/* 11. Slow Bouncing Icon animation for Active Progress Timeline Step */
+@keyframes bounceSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.anim-bounce-slow {
+  animation: bounceSlow 2.0s ease-in-out infinite !important;
+}
