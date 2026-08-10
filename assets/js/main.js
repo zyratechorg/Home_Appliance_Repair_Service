@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
       slidesPerView: 1,
       spaceBetween: 24,
       loop: true,
-      centeredSlides: true,
+      centeredSlides: false,
       centerInsufficientSlides: true,
       autoplay: {
         delay: 4500,
@@ -85,7 +85,9 @@ document.addEventListener('DOMContentLoaded', () => {
         clickable: true,
       },
       breakpoints: {
-        768: { slidesPerView: 2, centeredSlides: false },
+        576: { slidesPerView: 1, centeredSlides: false },
+        768: { slidesPerView: 1, centeredSlides: false },
+        992: { slidesPerView: 2, centeredSlides: false },
         1200: { slidesPerView: 3, centeredSlides: false }
       }
     });

@@ -62,7 +62,7 @@
         </ul>
       </div>
       <div class="mobile-drawer-footer">
-        <div class="d-flex justify-content-center gap-2 mb-3">
+        <div class="d-flex justify-content-center gap-2">
           <button class="header-icon-btn" id="rtlToggleBtnMobile" title="Toggle RTL Direction"
             aria-label="Toggle RTL Direction">
             <i class="fas fa-right-left"></i>
@@ -74,9 +74,13 @@
           <a href="login.html" class="header-icon-btn" title="Customer Login" aria-label="Customer Login">
             <i class="fas fa-user"></i>
           </a>
+          <a href="technician-tracking.html" class="header-icon-btn" title="Track Tech" aria-label="Track Tech">
+            <i class="fas fa-location-crosshairs text-success"></i>
+          </a>
+          <a href="services.html" class="header-icon-btn header-icon-accent" title="Book Repair" aria-label="Book Repair">
+            <i class="fas fa-calendar-check"></i>
+          </a>
         </div>
-        <a href="services.html" class="btn-primary-custom w-100">Book Repair <i class="fas fa-arrow-right"></i></a>
-        <a href="login.html" class="btn-secondary-custom w-100">Customer Login</a>
       </div>
     </div>
   </div>
@@ -228,43 +232,51 @@
           preventative maintenance.</p>
       </div>
 
-      <div class="row g-4">
+      <div class="row g-2 g-sm-3 g-lg-4 justify-content-center">
         <!-- AMC Plan 1 -->
         <div class="col-12 col-md-4" data-aos="fade-up" data-aos-delay="100">
           <div class="card-white h-100 p-4 text-center d-flex flex-column justify-content-between amc-card-item">
             <div>
-              <h4 class="fs-4 mb-2">Essential AMC</h4>
-              <p class="small text-muted mb-4">Ideal for 2 core appliances</p>
+              <div class="amc-card-header-box">
+                <h4 class="fs-4 mb-2">Essential AMC</h4>
+                <p class="small text-muted mb-3">Ideal for 2 core appliances</p>
+              </div>
               <div class="display-5 fw-bold text-dark mb-3">$19<span class="fs-6 text-muted font-body">/mo</span></div>
-              <ul class="list-unstyled text-start mb-4 d-flex flex-column gap-2 small">
-                <li><i class="fas fa-check-circle text-success me-2"></i> 2 Appliances Covered</li>
-                <li><i class="fas fa-check-circle text-success me-2"></i> 2 Free Annual Preventative Checks</li>
-                <li><i class="fas fa-check-circle text-success me-2"></i> Zero Labor Charge on Repairs</li>
-                <li><i class="fas fa-check-circle text-success me-2"></i> 10% Discount on Replacement Parts</li>
-              </ul>
+              <div class="amc-card-list-box">
+                <ul class="list-unstyled text-start mb-4 d-flex flex-column gap-2 small">
+                  <li><i class="fas fa-check-circle text-success me-2"></i> 2 Appliances Covered</li>
+                  <li><i class="fas fa-check-circle text-success me-2"></i> 2 Free Annual Preventative Checks</li>
+                  <li><i class="fas fa-check-circle text-success me-2"></i> Zero Labor Charge on Repairs</li>
+                  <li><i class="fas fa-check-circle text-success me-2"></i> 10% Discount on Replacement Parts</li>
+                </ul>
+              </div>
             </div>
-            <a href="pricing.html" class="btn-secondary-custom w-100 mt-auto">Essential</a>
+            <a href="pricing.html" class="amc-btn amc-btn-solid w-100 mt-auto"><span>Select Essential</span> <i class="fas fa-arrow-right ms-1"></i></a>
           </div>
         </div>
 
         <!-- AMC Plan 2: Featured -->
         <div class="col-12 col-md-4" data-aos="fade-up" data-aos-delay="200">
           <div
-            class="card-dark h-100 p-4 text-center position-relative border-success shadow-lg d-flex flex-column justify-content-between amc-card-item">
+            class="card-dark h-100 p-4 text-center position-relative border-success shadow-lg d-flex flex-column justify-content-between amc-card-item amc-featured">
             <span class="position-absolute top-0 start-50 translate-middle badge bg-success px-3 py-2 rounded-pill">Most Popular</span>
             <div>
-              <h4 class="fs-4 mb-2 text-white">Full-Home Gold</h4>
-              <p class="small text-white-50 mb-4">Complete protection for up to 5 appliances</p>
+              <div class="amc-card-header-box">
+                <h4 class="fs-4 mb-2 text-white">Full-Home Gold</h4>
+                <p class="small text-white-50 mb-3">Complete protection for up to 5 appliances</p>
+              </div>
               <div class="display-5 fw-bold text-white mb-3">$39<span class="fs-6 text-white-50 font-body">/mo</span>
               </div>
-              <ul class="list-unstyled text-start text-white-50 mb-4 d-flex flex-column gap-2 small">
-                <li><i class="fas fa-check-circle text-success me-2"></i> Up to 5 Appliances Covered</li>
-                <li><i class="fas fa-check-circle text-success me-2"></i> 4 Free Annual Deep Servicing</li>
-                <li><i class="fas fa-check-circle text-success me-2"></i> 24/7 Priority Emergency Dispatch</li>
-                <li><i class="fas fa-check-circle text-success me-2"></i> Free Spare Parts Replacement</li>
-              </ul>
+              <div class="amc-card-list-box">
+                <ul class="list-unstyled text-start text-white-50 mb-4 d-flex flex-column gap-2 small">
+                  <li><i class="fas fa-check-circle text-success me-2"></i> Up to 5 Appliances Covered</li>
+                  <li><i class="fas fa-check-circle text-success me-2"></i> 4 Free Annual Deep Servicing</li>
+                  <li><i class="fas fa-check-circle text-success me-2"></i> 24/7 Priority Emergency Dispatch</li>
+                  <li><i class="fas fa-check-circle text-success me-2"></i> Free Spare Parts Replacement</li>
+                </ul>
+              </div>
             </div>
-            <a href="pricing.html" class="btn-primary-custom w-100 mt-auto">Gold</a>
+            <a href="pricing.html" class="amc-btn amc-btn-solid w-100 mt-auto"><span>Get Gold Care</span> <i class="fas fa-arrow-right ms-1"></i></a>
           </div>
         </div>
 
@@ -272,17 +284,21 @@
         <div class="col-12 col-md-4" data-aos="fade-up" data-aos-delay="300">
           <div class="card-white h-100 p-4 text-center d-flex flex-column justify-content-between amc-card-item">
             <div>
-              <h4 class="fs-4 mb-2">Luxury Villa</h4>
-              <p class="small text-muted mb-4">Unlimited smart-home coverage</p>
+              <div class="amc-card-header-box">
+                <h4 class="fs-4 mb-2">Luxury Villa</h4>
+                <p class="small text-muted mb-3">Unlimited smart-home coverage</p>
+              </div>
               <div class="display-5 fw-bold text-dark mb-3">$79<span class="fs-6 text-muted font-body">/mo</span></div>
-              <ul class="list-unstyled text-start mb-4 d-flex flex-column gap-2 small">
-                <li><i class="fas fa-check-circle text-success me-2"></i> Unlimited Appliances Covered</li>
-                <li><i class="fas fa-check-circle text-success me-2"></i> Dedicated Personal Concierge</li>
-                <li><i class="fas fa-check-circle text-success me-2"></i> Guaranteed 30-Min Arrival</li>
-                <li><i class="fas fa-check-circle text-success me-2"></i> Full Replacement Guarantee</li>
-              </ul>
+              <div class="amc-card-list-box">
+                <ul class="list-unstyled text-start mb-4 d-flex flex-column gap-2 small">
+                  <li><i class="fas fa-check-circle text-success me-2"></i> Unlimited Appliances Covered</li>
+                  <li><i class="fas fa-check-circle text-success me-2"></i> Dedicated Personal Concierge</li>
+                  <li><i class="fas fa-check-circle text-success me-2"></i> Guaranteed 30-Min Arrival</li>
+                  <li><i class="fas fa-check-circle text-success me-2"></i> Full Replacement Guarantee</li>
+                </ul>
+              </div>
             </div>
-            <a href="pricing.html" class="btn-secondary-custom w-100 mt-auto">Villa</a>
+            <a href="pricing.html" class="amc-btn amc-btn-solid w-100 mt-auto"><span>Select Villa Plan</span> <i class="fas fa-arrow-right ms-1"></i></a>
           </div>
         </div>
       </div>
@@ -420,18 +436,22 @@
             reminders, and automated engineer dispatches before breakdowns happen.
           </p>
           <div class="row g-3">
-            <div class="col-sm-6">
-              <div class="p-3 bg-light rounded-4 border">
-                <i class="fas fa-bell text-success fs-4 mb-2"></i>
-                <h6 class="fw-bold mb-1">Early Warning Alerts</h6>
-                <p class="small text-muted mb-0">Detects voltage surges & coil frost build-up.</p>
+            <div class="col-sm-6 d-flex">
+              <div class="p-3 bg-light rounded-4 border h-100 w-100 d-flex flex-column justify-content-between">
+                <div>
+                  <i class="fas fa-bell text-success fs-4 mb-2"></i>
+                  <h6 class="fw-bold mb-1">Early Warning Alerts</h6>
+                  <p class="small text-muted mb-0">Detects voltage surges & coil frost build-up.</p>
+                </div>
               </div>
             </div>
-            <div class="col-sm-6">
-              <div class="p-3 bg-light rounded-4 border">
-                <i class="fas fa-sliders text-success fs-4 mb-2"></i>
-                <h6 class="fw-bold mb-1">Automated Booking</h6>
-                <p class="small text-muted mb-0">Dispatches tech automatically on fault code.</p>
+            <div class="col-sm-6 d-flex">
+              <div class="p-3 bg-light rounded-4 border h-100 w-100 d-flex flex-column justify-content-between">
+                <div>
+                  <i class="fas fa-sliders text-success fs-4 mb-2"></i>
+                  <h6 class="fw-bold mb-1">Automated Booking</h6>
+                  <p class="small text-muted mb-0">Dispatches tech automatically on fault code.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -493,8 +513,8 @@
     </div>
   </section>
 
-  <!-- Testimonials Carousel / Homeowner Trust Section -->
-  <section class="section-padding bg-light">
+  <!-- Testimonials / Homeowner Trust Section -->
+  <section class="section-padding bg-light position-relative overflow-hidden">
     <div class="container">
       <div class="text-center max-w-700 mx-auto mb-5" data-aos="fade-up">
         <div class="eyebrow-badge"><i class="fas fa-quote-left"></i> Homeowner Trust</div>
@@ -502,58 +522,75 @@
         <p>Read real verified reviews from smart homeowners who rely on FixMaster for white-glove appliance service.</p>
       </div>
 
-      <div class="swiper testimonial-swiper pb-5">
-        <div class="swiper-wrapper justify-content-center">
-          <!-- Slide 1 -->
-          <div class="swiper-slide d-flex justify-content-center">
-            <div class="card-white trust-card p-4 text-center">
-              <div>
-                <div class="avatar-wrapper">
-                  <img src="imge/avatar-eleanor.png" class="avatar-img-nice" alt="Eleanor Vance">
-                  <span class="avatar-badge" title="Verified Customer"><i class="fas fa-check"></i></span>
-                </div>
-                <h5 class="mb-1 fs-6 fw-bold text-center">Eleanor Vance</h5>
-                <span class="small text-muted text-center d-block mb-2">Smart Home Owner</span>
-                <div class="text-warning mb-3 text-center"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                <p class="fst-italic text-muted mb-0 text-center">"FixMaster saved our custom French-door refrigerator. The engineer arrived in 25 minutes, used genuine parts, and gave us a full diagnostic report!"</p>
+      <div class="row g-4 justify-content-center">
+        <!-- Trust Card 1 -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card-white trust-card h-100 p-4 text-center d-flex flex-column justify-content-between shadow-sm border border-light-subtle rounded-4">
+            <div>
+              <div class="avatar-wrapper mb-3 mx-auto">
+                <img src="imge/avatar-eleanor.png" class="avatar-img-nice" alt="Eleanor Vance">
+                <span class="avatar-badge" title="Verified Customer"><i class="fas fa-check"></i></span>
+              </div>
+              <h5 class="mb-1 fs-6 fw-bold text-center">Eleanor Vance</h5>
+              <span class="small text-muted text-center d-block mb-2">Smart Home Owner</span>
+              <div class="d-flex align-items-center justify-content-center gap-1 text-warning mb-3">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <div class="trust-quote-box p-3 rounded-3 mb-3">
+                <p class="fst-italic text-muted mb-0 small text-center">"FixMaster saved our custom French-door refrigerator. The engineer arrived in 25 minutes, used genuine parts, and gave us a full diagnostic report!"</p>
               </div>
             </div>
-          </div>
-          <!-- Slide 2 -->
-          <div class="swiper-slide d-flex justify-content-center">
-            <div class="card-white trust-card p-4 text-center">
-              <div>
-                <div class="avatar-wrapper">
-                  <img src="imge/avatar-marcus.png" class="avatar-img-nice" alt="Marcus Sterling">
-                  <span class="avatar-badge" title="Verified Customer"><i class="fas fa-check"></i></span>
-                </div>
-                <h5 class="mb-1 fs-6 fw-bold text-center">Marcus Sterling</h5>
-                <span class="small text-muted text-center d-block mb-2">Architect & Resident</span>
-                <div class="text-warning mb-3 text-center"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                <p class="fst-italic text-muted mb-0 text-center">"The live technician tracking on the website is incredible. Knowing exactly when the service van would arrive made scheduling effortless."</p>
-              </div>
-            </div>
-          </div>
-          <!-- Slide 3 -->
-          <div class="swiper-slide d-flex justify-content-center">
-            <div class="card-white trust-card p-4 text-center">
-              <div>
-                <div class="avatar-wrapper">
-                  <img src="imge/avatar-sophia.png" class="avatar-img-nice" alt="Sophia Chen">
-                  <span class="avatar-badge" title="Verified Customer"><i class="fas fa-check"></i></span>
-                </div>
-                <h5 class="mb-1 fs-6 fw-bold text-center">Sophia Chen</h5>
-                <span class="small text-muted text-center d-block mb-2">Penthouse Resident</span>
-                <div class="text-warning mb-3 text-center"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                <p class="fst-italic text-muted mb-0 text-center">"Flawless white-glove repair service! Their technician calibrated our smart washing machine in under an hour. Highly recommended."</p>
-              </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-center gap-2 mt-auto">
+              <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill small"><i class="fas fa-shield-halved me-1"></i> Verified Repair</span>
             </div>
           </div>
         </div>
-        <div class="swiper-pagination swiper-pagination-testimonials"></div>
+
+        <!-- Trust Card 2 -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card-white trust-card h-100 p-4 text-center d-flex flex-column justify-content-between shadow-sm border border-light-subtle rounded-4">
+            <div>
+              <div class="avatar-wrapper mb-3 mx-auto">
+                <img src="imge/avatar-marcus.png" class="avatar-img-nice" alt="Marcus Sterling">
+                <span class="avatar-badge" title="Verified Customer"><i class="fas fa-check"></i></span>
+              </div>
+              <h5 class="mb-1 fs-6 fw-bold text-center">Marcus Sterling</h5>
+              <span class="small text-muted text-center d-block mb-2">Architect & Resident</span>
+              <div class="d-flex align-items-center justify-content-center gap-1 text-warning mb-3">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <div class="trust-quote-box p-3 rounded-3 mb-3">
+                <p class="fst-italic text-muted mb-0 small text-center">"The live technician tracking on the website is incredible. Knowing exactly when the service van would arrive made scheduling effortless."</p>
+              </div>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-center gap-2 mt-auto">
+              <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill small"><i class="fas fa-shield-halved me-1"></i> Verified Repair</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust Card 3 -->
+        <div class="col-12 col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="card-white trust-card h-100 p-4 text-center d-flex flex-column justify-content-between shadow-sm border border-light-subtle rounded-4">
+            <div>
+              <div class="avatar-wrapper mb-3 mx-auto">
+                <img src="imge/avatar-sophia.png" class="avatar-img-nice" alt="Sophia Chen">
+                <span class="avatar-badge" title="Verified Customer"><i class="fas fa-check"></i></span>
+              </div>
+              <h5 class="mb-1 fs-6 fw-bold text-center">Sophia Chen</h5>
+              <span class="small text-muted text-center d-block mb-2">Penthouse Resident</span>
+              <div class="d-flex align-items-center justify-content-center gap-1 text-warning mb-3">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <div class="trust-quote-box p-3 rounded-3 mb-3">
+                <p class="fst-italic text-muted mb-0 small text-center">"Flawless white-glove repair service! Their technician calibrated our smart washing machine in under an hour. Highly recommended."</p>
+              </div>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center justify-content-center gap-2 mt-auto">
+              <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill small"><i class="fas fa-shield-halved me-1"></i> Verified Repair</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>

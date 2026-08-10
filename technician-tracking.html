@@ -60,7 +60,7 @@
         </ul>
       </div>
       <div class="mobile-drawer-footer">
-        <div class="d-flex justify-content-center gap-2 mb-3">
+        <div class="d-flex justify-content-center gap-2">
           <button class="header-icon-btn" id="rtlToggleBtnMobile" title="Toggle RTL Direction"
             aria-label="Toggle RTL Direction">
             <i class="fas fa-right-left"></i>
@@ -72,9 +72,14 @@
           <a href="login.html" class="header-icon-btn" title="Customer Login" aria-label="Customer Login">
             <i class="fas fa-user"></i>
           </a>
+          <a href="technician-tracking.html" class="header-icon-btn active" title="Track Tech" aria-label="Track Tech">
+            <i class="fas fa-location-crosshairs text-success"></i>
+          </a>
+          <a href="services.html" class="header-icon-btn header-icon-accent" title="Book Repair"
+            aria-label="Book Repair">
+            <i class="fas fa-calendar-check"></i>
+          </a>
         </div>
-        <a href="services.html" class="btn-primary-custom w-100">Book Repair <i class="fas fa-arrow-right"></i></a>
-        <a href="login.html" class="btn-secondary-custom w-100">Customer Login</a>
       </div>
     </div>
   </div>
@@ -197,14 +202,19 @@
           </div>
 
           <!-- Live Dashcam Video Feed Card -->
-          <div class="video-card-container overflow-hidden rounded-4">
+          <div class="video-card-container position-relative overflow-hidden rounded-4 border border-secondary shadow-sm">
+            <span class="position-absolute top-0 start-0 m-3 badge bg-danger z-2 shadow-sm d-inline-flex align-items-center gap-1.5 fw-bold px-3 py-2 rounded-pill">
+              <i class="fas fa-video me-1"></i> LIVE STREAM
+            </span>
             <video autoplay loop muted playsinline poster="imge/Appliance Repair Technicians.jpg"
-              style="height: 180px; width: 100%; object-fit: cover;">
+              style="height: 165px; width: 100%; object-fit: cover; display: block;">
               <source src="video/New folder/16641476-uhd_3840_2160_30fps.mp4" type="video/mp4">
             </video>
-            <div class="p-3 bg-dark text-white">
-              <span class="badge bg-danger me-2"><i class="fas fa-video me-1"></i> LIVE STREAM</span>
-              <span class="small text-white-50">Van #894 On-Road Dashcam Feed</span>
+            <div class="p-3 bg-dark text-white d-flex align-items-center justify-content-between border-top border-secondary dashcam-text-bar">
+              <span class="fw-bold text-white fs-6 d-inline-flex align-items-center gap-2">
+                <i class="fas fa-camera text-success fs-6"></i> Van #894 Dashcam Feed
+              </span>
+              <span class="badge bg-success text-white fw-bold px-2.5 py-1.5 rounded-pill">1080p HD</span>
             </div>
           </div>
 
@@ -214,27 +224,27 @@
               <img src="imge/avatar-david.png" class="avatar-img-nice mb-2 mx-auto d-block flex-shrink-0"
                 style="width: 76px !important; height: 76px !important; min-width: 76px !important; min-height: 76px !important; object-fit: cover;"
                 alt="Engineer David Miller">
-              <h5 class="mb-0 fw-bold text-center">David Miller</h5>
-              <span class="small text-muted text-center d-block">Senior OEM Specialist</span>
+              <h5 class="mb-0 fw-bold text-center tech-name">David Miller</h5>
+              <span class="small text-center d-block tech-role">Senior OEM Specialist</span>
               <div class="text-warning small mt-1 text-center"><i class="fas fa-star"></i> 4.95 (340+ Repairs)</div>
             </div>
 
-            <div class="p-3 rounded-3 mb-3 small tech-info-box border">
+            <div class="p-3 rounded-3 mb-3 small tech-info-box border w-100">
               <div class="d-flex justify-content-between mb-2">
-                <span class="text-muted">Vehicle:</span>
-                <span class="fw-bold">FixMaster Eco Van</span>
+                <span class="tech-info-label">Vehicle:</span>
+                <span class="fw-bold tech-info-val">FixMaster Eco Van</span>
               </div>
               <div class="d-flex justify-content-between mb-2">
-                <span class="text-muted">License Plate:</span>
-                <span class="fw-bold">FX-894-VAN</span>
+                <span class="tech-info-label">License Plate:</span>
+                <span class="fw-bold tech-info-val">FX-894-VAN</span>
               </div>
               <div class="d-flex justify-content-between">
-                <span class="text-muted">Equipped Parts:</span>
-                <span class="fw-bold text-success"><i class="fas fa-circle-check"></i> Genuine Samsung Parts</span>
+                <span class="tech-info-label">Equipped Parts:</span>
+                <span class="fw-bold text-success tech-info-val"><i class="fas fa-circle-check"></i> Genuine Samsung Parts</span>
               </div>
             </div>
 
-            <div class="d-flex gap-2">
+            <div class="d-flex gap-2 w-100">
               <a href="tel:18005553496" class="btn-primary-custom flex-grow-1 py-2 fs-6 text-center">
                 <i class="fas fa-phone me-1"></i> Call
               </a>

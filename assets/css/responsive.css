@@ -207,7 +207,7 @@ body.dark-theme .mobile-drawer-link {
     display: none !important;
   }
 
-  /* On mobile and tablet navbar header, hide all individual action icons since all actions exist inside the hamburger drawer */
+  /* On mobile and tablet navbar header, hide action icons from top bar as they exist in hamburger drawer */
   .navbar-fixmaster .header-icon-btn,
   .dash-mobile-header .header-icon-btn {
     display: none !important;
@@ -227,15 +227,36 @@ body.dark-theme .mobile-drawer-link {
     justify-content: space-between !important;
     flex-wrap: nowrap !important;
     gap: 8px !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  /* Universal Symmetric Equal Left & Right Padding for Containers and Cards */
+  .container,
+  .container-fluid,
+  .dash-mobile-header {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+  }
+
+  .card-glass, 
+  .card-white, 
+  .card-dark,
+  .pricing-card,
+  .service-card,
+  .trust-card,
+  .amc-card-item,
+  .specialist-card,
+  .feature-strip-container {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
   }
   
   .navbar-brand-custom {
     flex-shrink: 0 !important;
     white-space: nowrap !important;
-  }
-
-  body {
-    text-align: center;
   }
 
   /* Fixed Top Mobile Header for Dashboard */
@@ -260,7 +281,7 @@ body.dark-theme .mobile-drawer-link {
     margin-top: 64px !important;
   }
 
-  /* AMC Protection Plans & Pricing Cards Equal Height & Baseline Alignment in Tablet View (Item 8) */
+  /* AMC Protection Plans & Pricing Cards Equal Height & Baseline Alignment in Tablet View */
   @media (min-width: 768px) and (max-width: 1024.98px) {
     .amc-card-item,
     .pricing-card {
@@ -268,7 +289,6 @@ body.dark-theme .mobile-drawer-link {
       display: flex !important;
       flex-direction: column !important;
       justify-content: space-between !important;
-      padding-top: 2.75rem !important;
       box-sizing: border-box !important;
     }
 
@@ -277,12 +297,13 @@ body.dark-theme .mobile-drawer-link {
       flex: 1 1 auto !important;
       display: flex !important;
       flex-direction: column !important;
+      margin-bottom: 12px !important;
     }
 
     .amc-card-item ul,
     .pricing-card ul {
       flex-grow: 1 !important;
-      margin-bottom: 1.5rem !important;
+      margin-bottom: 0 !important;
     }
 
     .amc-card-item .btn-primary-custom,
@@ -291,6 +312,7 @@ body.dark-theme .mobile-drawer-link {
     .pricing-card .btn-secondary-custom {
       margin-top: auto !important;
       width: 100% !important;
+      flex-shrink: 0 !important;
     }
 
     .dash-action-btn-group {
@@ -312,12 +334,11 @@ body.dark-theme .mobile-drawer-link {
     }
   }
 
-  /* Live Video Reel, Journey Step Cards & Testimonials Mobile/Tablet Alignments (Items 4, 5, 6) */
+  /* Live Video Reel, Journey Step Cards & Testimonials Mobile/Tablet Alignments */
   .video-card-container {
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
-    overflow: hidden !important;
     margin: 0 auto !important;
   }
 
@@ -363,8 +384,192 @@ body.dark-theme .mobile-drawer-link {
     justify-content: space-between !important;
   }
 
-  /* Dashboard Header Action Buttons Vertical Stack in Mobile View */
+  /* AMC Protection Plans Tablet & Mobile Card Alignment */
+  .amc-card-item {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+    padding: 24px 20px 20px 20px !important;
+  }
+
+  .amc-card-item > div:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    margin-bottom: 12px !important;
+  }
+
+  .amc-card-header-box {
+    margin-bottom: 8px !important;
+  }
+
+  .amc-card-list-box {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+  }
+
+  .amc-card-list-box ul,
+  .amc-card-item ul {
+    margin-bottom: 0 !important;
+  }
+
+  .amc-card-item .btn-primary-custom,
+  .amc-card-item .btn-secondary-custom {
+    margin-top: auto !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Specific Tablet Sizing for AMC Cards (768px - 1024.98px) */
+  @media (min-width: 768px) and (max-width: 1024.98px) {
+    .amc-card-item {
+      padding: 24px 14px 18px 14px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    .amc-card-item > div:first-child {
+      margin-bottom: 12px !important;
+    }
+
+    .amc-card-header-box {
+      min-height: auto !important;
+    }
+
+    .amc-card-header-box h4 {
+      font-size: 1.15rem !important;
+      margin-bottom: 4px !important;
+      white-space: normal !important;
+      word-break: break-word !important;
+    }
+
+    .amc-card-header-box p {
+      font-size: 0.82rem !important;
+      line-height: 1.3 !important;
+      margin-bottom: 8px !important;
+    }
+
+    .amc-card-item .display-5 {
+      font-size: 1.65rem !important;
+      margin-bottom: 8px !important;
+    }
+
+    .amc-card-list-box ul {
+      font-size: 0.82rem !important;
+      padding-left: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    .amc-card-list-box ul li {
+      line-height: 1.35 !important;
+      margin-bottom: 6px !important;
+      white-space: normal !important;
+      word-break: break-word !important;
+    }
+
+    .amc-card-list-box ul li i {
+      font-size: 0.82rem !important;
+      margin-right: 6px !important;
+    }
+
+    .amc-card-item .btn-primary-custom,
+    .amc-card-item .btn-secondary-custom,
+    .amc-card-item .amc-btn,
+    .amc-btn {
+      padding: 10px 10px !important;
+      font-size: 0.85rem !important;
+      width: 100% !important;
+      margin-top: auto !important;
+      flex-shrink: 0 !important;
+      letter-spacing: 0 !important;
+      white-space: normal !important;
+    }
+  }
+
+  /* Guaranteed Text Contrast & Visibility Rules for Mobile & Tablet Views */
+  body:not(.dark-theme) .amc-card-item:not(.card-dark) h4,
+  body:not(.dark-theme) .trust-card h5,
+  body:not(.dark-theme) .pricing-card:not(.card-dark) h4,
+  body:not(.dark-theme) .tech-name,
+  body:not(.dark-theme) .tech-info-val {
+    color: #1A2E22 !important;
+  }
+
+  body:not(.dark-theme) .trust-card .text-muted,
+  body:not(.dark-theme) .tech-role,
+  body:not(.dark-theme) .tech-info-label {
+    color: #4A5D50 !important;
+  }
+
+  .card-dark h4,
+  .card-dark h5,
+  .card-dark .amc-card-header-box h4,
+  body.dark-theme .trust-card h5,
+  body.dark-theme .trust-card h4,
+  body.dark-theme .amc-card-item h4,
+  body.dark-theme .pricing-card h4,
+  body.dark-theme .tech-name,
+  body.dark-theme .tech-info-val {
+    color: #FFFFFF !important;
+  }
+
+  .card-dark p,
+  .card-dark span,
+  .card-dark ul li,
+  body.dark-theme .trust-card p,
+  body.dark-theme .trust-card span,
+  body.dark-theme .trust-card .text-muted,
+  body.dark-theme .amc-card-header-box p,
+  body.dark-theme .amc-card-list-box ul li,
+  body.dark-theme .tech-role,
+  body.dark-theme .tech-info-label {
+    color: #E2E8F0 !important;
+  }
+
+  body.dark-theme .trust-quote-box,
+  body.dark-theme .tech-info-box {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  body.dark-theme .trust-quote-box p {
+    color: #F1F5F9 !important;
+  }
+
+  .card-dark ul li i,
+  body.dark-theme .amc-card-list-box ul li i {
+    color: #4ADE80 !important;
+  }
+
+  .dashcam-text-bar {
+    padding: 10px 14px !important;
+  }
+
+  .dashcam-text-bar span {
+    font-size: 0.88rem !important;
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+  }
+
+  /* Dashboard Header Action Buttons & Back to Top Safeguards in Mobile View */
   @media (max-width: 767.98px) {
+    .back-to-top-btn {
+      bottom: 16px !important;
+      right: 14px !important;
+      transform: scale(0.82) !important;
+      z-index: 99 !important;
+      opacity: 0.9 !important;
+    }
+
+    .gps-status-card {
+      margin-bottom: 20px !important;
+    }
+
     .dash-action-btn-group {
       width: 100% !important;
       display: flex !important;
@@ -665,16 +870,53 @@ body.dark-theme .mobile-drawer-link {
     display: block !important;
   }
 
-  /* Equal height card grid enforcing for Specialist, Trust, AMC, Pricing, Service cards */
+  /* Equal height card grid enforcing for 1024px & Tablet View */
   .specialist-card,
   .trust-card,
   .pricing-card,
   .service-card,
   .media-gallery-card,
-  .gps-status-card {
+  .amc-card-item,
+  .row > [class*="col-"] > .p-3.bg-light,
+  .row > [class*="col-"] > .card-white {
     height: 100% !important;
     display: flex !important;
     flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+  }
+
+  /* GPS Status Card & Video Container Natural Bounds for Mobile & Tablet */
+  .gps-status-card {
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+  }
+
+  .video-card-container {
+    height: auto !important;
+    max-height: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+  }
+
+  .video-card-container video {
+    height: 160px !important;
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    object-fit: cover !important;
+  }
+
+  .dashcam-text-bar {
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
     justify-content: space-between !important;
   }
 
@@ -821,10 +1063,12 @@ body.dark-theme .mobile-drawer-link {
 
 /* Small Mobiles (320px - 575.98px) */
 @media (max-width: 575.98px) {
-  .hamburger-toggle {
-    width: 34px !important;
-    height: 34px !important;
-    font-size: 0.9rem !important;
+  .hamburger-toggle,
+  .navbar-fixmaster .header-icon-btn,
+  .dash-mobile-header .header-icon-btn {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.85rem !important;
   }
   
   .navbar-fixmaster .container > .d-flex {
@@ -842,6 +1086,27 @@ body.dark-theme .mobile-drawer-link {
     font-size: 0.9rem !important;
   }
   
+  .container,
+  .container-fluid,
+  .navbar-fixmaster .container,
+  .dash-mobile-header {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  .card-glass, 
+  .card-white, 
+  .card-dark,
+  .pricing-card,
+  .service-card,
+  .trust-card,
+  .amc-card-item,
+  .specialist-card,
+  .feature-strip-container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
   .btn-primary-custom,
   .btn-secondary-custom,
   .btn-dark-custom {
@@ -854,9 +1119,12 @@ body.dark-theme .mobile-drawer-link {
 
 /* Extra Small Mobiles (320px - 380px) */
 @media (max-width: 380px) {
-  .navbar-fixmaster .container {
-    padding-left: 10px !important;
-    padding-right: 10px !important;
+  .container,
+  .container-fluid,
+  .navbar-fixmaster .container,
+  .dash-mobile-header {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
     gap: 3px !important;
   }
 
@@ -879,8 +1147,15 @@ body.dark-theme .mobile-drawer-link {
 
   .card-glass, 
   .card-white, 
-  .card-dark {
-    padding: 16px 12px !important;
+  .card-dark,
+  .pricing-card,
+  .service-card,
+  .trust-card,
+  .amc-card-item,
+  .specialist-card,
+  .feature-strip-container {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
   }
 
   .eyebrow-badge {

@@ -298,6 +298,48 @@ body.dark-theme .navbar-fixmaster.scrolled {
   color: #FFFFFF !important;
 }
 
+/* Custom Premium AMC Plan Buttons - 100% Uniform Design System */
+.amc-btn,
+.amc-btn-solid,
+.amc-btn-outline {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 48px !important;
+  padding: 12px 20px !important;
+  border-radius: var(--radius-full, 9999px) !important;
+  font-family: var(--font-button) !important;
+  font-weight: 700 !important;
+  font-size: 0.92rem !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  background: linear-gradient(135deg, #4A7A50, #5D8C63) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 6px 18px rgba(93, 140, 99, 0.35) !important;
+}
+
+.amc-btn:hover,
+.amc-btn-solid:hover,
+.amc-btn-outline:hover {
+  background: linear-gradient(135deg, #3D6742, #4F7954) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(93, 140, 99, 0.5) !important;
+}
+
+body.dark-theme .amc-btn,
+body.dark-theme .amc-btn-solid,
+body.dark-theme .amc-btn-outline {
+  background: linear-gradient(135deg, #4A7A50, #5D8C63) !important;
+  color: #FFFFFF !important;
+}
+
 .header-icon-accent {
   background: var(--accent-primary) !important;
   color: #FFFFFF !important;
@@ -687,7 +729,7 @@ body.dark-theme .card-white .text-muted, body.dark-theme .card-glass .text-muted
   border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
-  height: 100%;
+  height: auto;
 }
 
 .video-card-container video {
@@ -705,6 +747,35 @@ body.dark-theme .card-white .text-muted, body.dark-theme .card-glass .text-muted
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+/* Dashcam Text Bar High Contrast Visibility */
+.dashcam-text-bar {
+  background: #121A15 !important;
+  color: #FFFFFF !important;
+  padding: 12px 16px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.dashcam-text-bar span,
+.dashcam-text-bar i {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+}
+
+.dashcam-text-bar i.text-success {
+  color: #4ADE80 !important;
+}
+
+body.dark-theme .dashcam-text-bar {
+  background: #0E1611 !important;
+}
+
+body.dark-theme .dashcam-text-bar span {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
 }
 
 .video-overlay-badge {
@@ -855,12 +926,17 @@ body.dark-theme .card-white .service-badge-pill {
 .service-arrow-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   font-family: var(--font-button);
   font-weight: 700;
   font-size: 0.9rem;
   color: var(--accent-primary);
   margin-top: 20px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  text-align: center;
 }
 
 .service-arrow-link i {
@@ -1395,18 +1471,34 @@ body.dark-theme .service-badge-pill {
   border: 1px solid rgba(163, 230, 53, 0.45) !important;
 }
 
-/* Vehicle & Tech Info Box Dark Mode Safeguards */
+/* Vehicle & Tech Info Box Light & Dark Mode Safeguards */
+.tech-name {
+  color: var(--text-dark, #1A2E22) !important;
+  font-size: 1.15rem !important;
+}
+
+.tech-role,
+.tech-info-label {
+  color: #4A5D50 !important;
+}
+
+.tech-info-val {
+  color: #1A2E22 !important;
+}
+
 body.dark-theme .tech-info-box {
   background: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
 
-body.dark-theme .tech-info-label {
-  color: #CBD5E1 !important;
-}
-
+body.dark-theme .tech-name,
 body.dark-theme .tech-info-val {
   color: #FFFFFF !important;
+}
+
+body.dark-theme .tech-role,
+body.dark-theme .tech-info-label {
+  color: #CBD5E1 !important;
 }
 
 /* Live Service Progress Log Dark Theme Safeguards */
@@ -1453,23 +1545,36 @@ body.dark-theme .p-3.bg-white .text-muted {
   color: #FFFFFF !important;
 }
 
-/* Modern Auth Pages Styling (Matching Reference Images) */
-.auth-page-body {
-  background: linear-gradient(135deg, #070D18 0%, #0C1728 50%, #060B14 100%) !important;
+/* FixMaster Signature Forest Green Auth Pages Styling */
+html.auth-page-html,
+body.auth-page-body {
+  width: 100% !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  background: linear-gradient(135deg, #0A120D 0%, #121E16 50%, #080E0A 100%) !important;
   color: #FFFFFF !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
 }
 
-body.dark-theme.auth-page-body {
-  background: linear-gradient(135deg, #050A12 0%, #091220 50%, #04080F 100%) !important;
+body.dark-theme.auth-page-body,
+html.dark-theme.auth-page-html {
+  background: linear-gradient(135deg, #060B08 0%, #0E1611 50%, #040805 100%) !important;
 }
 
 .auth-card-modern {
   max-width: 450px;
   width: 100%;
-  background: rgba(14, 25, 42, 0.95) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  margin: auto !important;
+  background: rgba(24, 34, 27, 0.95) !important;
+  border: 1px solid rgba(93, 140, 99, 0.25) !important;
   border-radius: 20px !important;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6) !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(93, 140, 99, 0.15) !important;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -1649,20 +1754,56 @@ body.dark-theme .auth-split-card {
 
 .trust-card {
   background: #ffffff;
-  border-radius: 24px;
+  border-radius: 24px !important;
   border: 1px solid rgba(16, 185, 129, 0.16);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.05);
-  padding: 2.5rem 2rem 2rem 2rem;
   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
   width: 100%;
-  max-width: 420px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   text-align: center;
+}
+
+.trust-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(93, 140, 99, 0.18) !important;
+}
+
+.trust-quote-box {
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  min-height: 95px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.dark-theme .trust-card {
+  background: #18221b !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #FFFFFF !important;
+}
+
+body.dark-theme .trust-card h5 {
+  color: #FFFFFF !important;
+}
+
+body.dark-theme .trust-card span,
+body.dark-theme .trust-card .text-muted {
+  color: #CBD5E1 !important;
+}
+
+body.dark-theme .trust-quote-box {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+body.dark-theme .trust-quote-box p {
+  color: #F1F5F9 !important;
 }
 
 .trust-card::before {

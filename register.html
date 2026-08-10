@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="auth-page-html">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,24 +29,22 @@
     })();
   </script>
 </head>
-<body class="auth-page-body min-vh-100 d-flex flex-column align-items-center justify-content-center position-relative py-5 px-3">
+<body class="auth-page-body position-relative py-4 px-3">
 
-  <!-- Floating Top Right Controls -->
-  <div class="position-absolute top-0 end-0 p-3 p-md-4 d-flex align-items-center gap-2 z-3">
-    <button class="header-icon-btn" id="rtlToggleBtn" title="Toggle RTL Direction" aria-label="Toggle RTL Direction">
-      <i class="fas fa-right-left"></i>
-    </button>
-    <button class="header-icon-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
-      <i class="fas fa-moon"></i>
-    </button>
-  </div>
-
-  <!-- Centered Glassmorphic Signup Card (Matching Reference Design) -->
+  <!-- Centered Glassmorphic Signup Card -->
   <main class="w-100 my-auto d-flex justify-content-center">
     <div class="auth-card-modern p-4 p-sm-5 rounded-4 shadow-lg position-relative">
       
-      <!-- Brand Logo Header -->
-      <div class="text-center mb-4">
+      <!-- Brand Logo Header & Quick Controls -->
+      <div class="text-center mb-4 position-relative">
+        <div class="position-absolute top-0 end-0 d-flex align-items-center gap-1">
+          <button class="header-icon-btn btn-sm" id="rtlToggleBtn" title="Toggle RTL Direction" aria-label="Toggle RTL Direction" style="width: 32px; height: 32px; font-size: 0.8rem;">
+            <i class="fas fa-right-left"></i>
+          </button>
+          <button class="header-icon-btn btn-sm" id="themeToggleBtn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme" style="width: 32px; height: 32px; font-size: 0.8rem;">
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
         <a href="index.html" class="navbar-brand-custom justify-content-center d-inline-flex align-items-center gap-2 mb-3" style="direction: ltr !important;">
           <div class="brand-icon-box"><i class="fas fa-screwdriver-wrench"></i></div>
           <span class="fs-4 fw-bold text-white">FixMaster</span>
