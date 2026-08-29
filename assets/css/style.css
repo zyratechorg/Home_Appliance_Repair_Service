@@ -2,7 +2,7 @@
    FIXMASTER HOME APPLIANCE REPAIR - DESIGN SYSTEM & CORE STYLES
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
   /* Color Palette */
@@ -32,7 +32,7 @@
   --shadow-dark: 0 20px 40px rgba(0, 0, 0, 0.3);
   
   /* Fonts */
-  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-heading: 'Plus Jakarta Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-button: 'Inter', sans-serif;
   
@@ -74,8 +74,8 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--text-dark);
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: 600;
+  line-height: 1.25;
   letter-spacing: -0.02em;
 }
 
@@ -118,15 +118,15 @@ img.rounded-circle,
 
 /* Editorial Typography Helpers */
 .text-display-1 {
-  font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem);
-  line-height: 1.1;
-  font-weight: 800;
+  font-size: clamp(2.25rem, 4vw + 0.5rem, 3.4rem);
+  line-height: 1.15;
+  font-weight: 600;
 }
 
 .text-display-2 {
-  font-size: clamp(2rem, 3.5vw + 1rem, 3.25rem);
-  line-height: 1.15;
-  font-weight: 700;
+  font-size: clamp(1.85rem, 3vw + 0.5rem, 2.75rem);
+  line-height: 1.2;
+  font-weight: 600;
 }
 
 .eyebrow-badge {
@@ -201,6 +201,7 @@ body.dark-theme .navbar-fixmaster.scrolled {
   text-decoration: none !important;
   flex-shrink: 0 !important;
   white-space: nowrap !important;
+  letter-spacing: -0.02em !important;
 }
 
 .navbar-fixmaster .container {
@@ -212,16 +213,33 @@ body.dark-theme .navbar-fixmaster.scrolled {
 }
 
 .brand-icon-box {
-  width: 44px;
-  height: 44px;
-  background: linear-gradient(135deg, var(--accent-primary), var(--bg-dark));
-  color: #FFFFFF;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
-  box-shadow: 0 8px 16px rgba(93, 140, 99, 0.3);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 2px;
+}
+
+body.dark-theme .brand-icon-box {
+  background: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.brand-icon-box img,
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .nav-links-wrapper {
@@ -396,26 +414,26 @@ body.dark-theme .amc-btn-outline {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 14px 30px;
-  background: rgba(255, 255, 255, 0.8);
-  color: var(--text-dark);
+  padding: 14px 28px;
+  background: #FFFFFF !important;
+  color: var(--text-dark) !important;
   font-family: var(--font-button);
   font-size: 0.95rem;
   font-weight: 600;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+  border: 1.5px solid rgba(36, 53, 42, 0.22) !important;
+  box-shadow: 0 4px 14px rgba(36, 53, 42, 0.08);
   backdrop-filter: blur(8px);
   cursor: pointer;
   transition: var(--transition-normal);
 }
 
 .btn-secondary-custom:hover {
-  background: #FFFFFF;
-  color: var(--accent-primary);
-  border-color: var(--accent-primary);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  background: #FFFFFF !important;
+  color: var(--accent-primary) !important;
+  border-color: var(--accent-primary) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(36, 53, 42, 0.14);
 }
 
 .btn-dark-custom {
@@ -442,6 +460,13 @@ body.dark-theme .amc-btn-outline {
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
 }
 
+.hero-cta-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
 .hero-cta-btn {
   height: 52px !important;
   min-height: 52px !important;
@@ -449,19 +474,21 @@ body.dark-theme .amc-btn-outline {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 12px 24px !important;
+  padding: 0 24px !important;
   font-size: 0.95rem !important;
+  font-weight: 600 !important;
   box-sizing: border-box !important;
   border-radius: 50px !important;
   align-self: center !important;
+  line-height: 1 !important;
 }
 
 @media (min-width: 768px) {
   .hero-cta-group .hero-cta-btn {
-    width: 240px !important;
-    min-width: 240px !important;
-    max-width: 240px !important;
-    flex: 0 0 240px !important;
+    width: 245px !important;
+    min-width: 245px !important;
+    max-width: 245px !important;
+    flex: 0 0 245px !important;
   }
 }
 
@@ -1077,23 +1104,28 @@ body.dark-theme .card-white .service-badge-pill {
 }
 
 .footer-logo {
-  color: #FFFFFF;
-  font-family: var(--font-heading);
-  font-size: 1.6rem;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
+  color: #FFFFFF !important;
+  font-family: var(--font-heading) !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 20px !important;
+  text-decoration: none !important;
 }
 
+.footer-logo span {
+  color: #FFFFFF !important;
+}
 
 .footer-links-title {
   color: #FFFFFF;
   font-family: var(--font-button);
   font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 24px;
+  font-weight: 600;
+  margin-top: 4px;
+  margin-bottom: 22px;
 }
 
 .footer-menu {
@@ -1123,21 +1155,41 @@ body.dark-theme .card-white .service-badge-pill {
 }
 
 .social-icon-btn {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
-  display: flex;
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #FFFFFF !important;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: var(--transition-fast);
+  font-size: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+}
+
+.social-icon-btn i {
+  color: #FFFFFF !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .social-icon-btn:hover {
-  background: var(--accent-primary);
-  color: #FFFFFF;
+  background: var(--accent-primary) !important;
+  border-color: var(--accent-secondary) !important;
+  color: #FFFFFF !important;
   transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(93, 140, 99, 0.45);
+}
+
+.social-icon-btn:hover i {
+  color: #FFFFFF !important;
+}
+
+.bg-white-10 {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(8px);
 }
 
 .footer-bottom {
@@ -1629,15 +1681,16 @@ html.dark-theme.auth-page-html {
 }
 
 .auth-submit-btn {
-  height: 50px !important;
-  min-height: 50px !important;
-  border-radius: 10px !important;
-  padding: 0 20px !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  border-radius: 12px !important;
+  padding: 0 24px !important;
   font-size: 0.95rem !important;
   font-weight: 700 !important;
-  display: flex !important;
+  display: inline-flex !important;
   align-items: center !important;
-  justify-content: space-between !important;
+  justify-content: center !important;
+  gap: 10px !important;
   box-sizing: border-box !important;
   width: 100% !important;
 }
@@ -2342,6 +2395,76 @@ body.dark-theme .gps-card-white {
   display: flex;
   flex-direction: column;
 }
+
+/* ==========================================================================
+   Pricing Page Feature Showcase & Visual Guarantee Banner (Item 6)
+   ========================================================================== */
+.pricing-hero-feature-banner {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  box-shadow: var(--glass-shadow);
+  margin-top: 36px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+body.dark-theme .pricing-hero-feature-banner {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.pricing-feature-pill {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+
+.pricing-feature-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(93, 140, 99, 0.12);
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  border: 1px solid rgba(93, 140, 99, 0.2);
+}
+
+body.dark-theme .pricing-feature-icon-box {
+  background: rgba(93, 140, 99, 0.25);
+  color: var(--accent-secondary);
+  border-color: rgba(165, 201, 141, 0.3);
+}
+
+.pricing-feature-pill h6 {
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+  color: var(--text-dark);
+}
+
+body.dark-theme .pricing-feature-pill h6 {
+  color: #FFFFFF !important;
+}
+
+.pricing-feature-pill p {
+  font-size: 0.8rem;
+  margin-bottom: 0;
+  color: var(--text-muted);
+}
+
+body.dark-theme .pricing-feature-pill p {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
 
 
 

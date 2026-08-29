@@ -918,10 +918,11 @@ body.dark-theme .mobile-drawer-link {
   }
   
   .footer-column {
-    text-align: center !important;
+    text-align: left !important;
     display: flex !important;
     flex-direction: column !important;
-    align-items: center !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
   }
 
   /* Form controls, hero estimate button & contact submit button alignment on tab view (Item 10) */
@@ -1064,11 +1065,11 @@ body.dark-theme .mobile-drawer-link {
   }
   
   .footer-fixmaster {
-    text-align: center;
+    text-align: left !important;
   }
   
   .footer-social-box {
-    justify-content: center;
+    justify-content: flex-start !important;
   }
 
   /* Floating tags/badges repositioning to prevent image overlap */
