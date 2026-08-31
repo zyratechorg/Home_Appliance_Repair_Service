@@ -1318,3 +1318,76 @@ body.dark-theme .mobile-drawer-link {
   }
 }
 
+/* ==========================================================================
+   GPS Tracking Page - Order FX & Map Header Responsive Alignment
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .gps-map-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 14px 16px !important;
+    gap: 12px !important;
+  }
+
+  .gps-order-title-wrap {
+    width: 100% !important;
+  }
+
+  .gps-map-controls {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .gps-map-header {
+    padding: 12px 14px !important;
+    gap: 10px !important;
+  }
+
+  .gps-order-title {
+    font-size: 0.85rem !important;
+    line-height: 1.3 !important;
+  }
+
+  .map-layer-btn-group .btn {
+    font-size: 0.75rem !important;
+    padding: 5px 10px !important;
+  }
+
+  .gps-en-route-badge {
+    font-size: 0.75rem !important;
+    padding: 5px 10px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .gps-map-controls {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .map-layer-btn-group {
+    display: flex !important;
+    flex: 1 1 auto !important;
+  }
+
+  .map-layer-btn-group .btn {
+    flex: 1 1 auto !important;
+    text-align: center !important;
+    padding: 4px 6px !important;
+    font-size: 0.7rem !important;
+  }
+
+  .gps-en-route-badge {
+    flex-shrink: 0 !important;
+  }
+}
+
+

@@ -2488,6 +2488,30 @@ body.dark-theme .social-icon-box:hover {
   z-index: 10 !important;
 }
 
+.gps-order-title-wrap {
+  min-width: 0;
+}
+
+.gps-order-title-text {
+  min-width: 0;
+}
+
+.gps-order-title {
+  word-break: break-word;
+  line-height: 1.35;
+}
+
+.gps-map-controls {
+  flex-shrink: 0;
+}
+
+.gps-en-route-badge {
+  white-space: nowrap;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+}
+
 .map-layer-btn-group .btn {
   font-family: var(--font-button);
   font-size: 0.8rem !important;
