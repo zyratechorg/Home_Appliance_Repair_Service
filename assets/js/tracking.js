@@ -40,16 +40,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 4. Status Step Simulator Button
   const statusSteps = document.querySelectorAll('.tracking-step-item');
-  let currentStep = 1;
+  let currentStep = 2;
 
-  setInterval(() => {
-    if (statusSteps.length > 0) {
+  if (statusSteps.length > 0) {
+    setInterval(() => {
       statusSteps.forEach((step, idx) => {
-        if (idx <= currentStep) {
+        const card = step.querySelector('.tracking-step-card');
+        if (idx < currentStep) {
           step.classList.add('completed');
+          step.classList.remove('active');
+          if (card) {
+            card.classList.remove('active', 'pending');
+          }
+        } else if (idx === currentStep) {
+          step.classList.remove('completed');
+          step.classList.add('active');
+          if (card) {
+            card.classList.add('active');
+            card.classList.remove('pending');
+          }
+        } else {
+          step.classList.remove('completed', 'active');
+          if (card) {
+            card.classList.remove('active');
+            card.classList.add('pending');
+          }
         }
       });
       currentStep = (currentStep + 1) % statusSteps.length;
-    }
-  }, 12000);
+    }, 12000);
+  }
 });

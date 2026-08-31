@@ -159,9 +159,9 @@ document.addEventListener('DOMContentLoaded', () => {
         resultBox.style.display = 'block';
         resultBox.innerHTML = `
           <div class="p-3 bg-light rounded-3 text-center border border-success">
-            <h6 class="text-success fw-bold mb-1"><i class="fas fa-check-circle me-1"></i> Estimated Repair Range</h6>
-            <div class="display-6 fw-bold text-dark">$${baseEstimate} - $${baseEstimate + 40}</div>
-            <p class="small text-muted mb-0">Includes free multi-point diagnostic & 90-day parts warranty.</p>
+            <h6 class="text-success fw-bold mb-1 font-heading"><i class="fas fa-check-circle me-1"></i> Estimated Repair Range</h6>
+            <div class="display-6 fw-bold text-dark font-heading">$${baseEstimate} - $${baseEstimate + 40}</div>
+            <p class="small text-muted mb-0 font-body">Includes free multi-point diagnostic & 90-day parts warranty.</p>
           </div>
         `;
       }
@@ -259,6 +259,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   backToTopBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // 10. Map Layer Toggle Handlers
+  const mapLayerBtns = document.querySelectorAll('.map-layer-btn-group .btn');
+  mapLayerBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      mapLayerBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
   });
 });
 

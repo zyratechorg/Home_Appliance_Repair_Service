@@ -116,17 +116,57 @@ img.rounded-circle,
   padding: 60px 0;
 }
 
-/* Editorial Typography Helpers */
+/* Editorial Typography Helpers & Display Scales */
 .text-display-1 {
+  font-family: var(--font-heading);
   font-size: clamp(2.25rem, 4vw + 0.5rem, 3.4rem);
   line-height: 1.15;
   font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .text-display-2 {
+  font-family: var(--font-heading);
   font-size: clamp(1.85rem, 3vw + 0.5rem, 2.75rem);
   line-height: 1.2;
   font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.display-1,
+.display-2,
+.display-3,
+.display-4,
+.display-5,
+.display-6,
+.counter-value {
+  font-family: var(--font-heading) !important;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.badge {
+  font-family: var(--font-button);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Font Family Utility Classes */
+.font-heading {
+  font-family: var(--font-heading) !important;
+}
+
+.font-body {
+  font-family: var(--font-body) !important;
+}
+
+.font-button {
+  font-family: var(--font-button) !important;
 }
 
 .eyebrow-badge {
@@ -697,21 +737,53 @@ body.dark-theme .dash-nav-btn {
    CARD TEXT VISIBILITY & CONTRAST SAFEGUARDS
    ========================================================================== */
 .card-glass, .card-white, .card-dark, .tilt-card, .service-card, .testimonial-card, .timeline-step-card, .feature-strip-item {
+  font-family: var(--font-body);
   color: var(--text-dark);
 }
 
-/* Force crystal-clear high contrast inside all cards in Light Mode */
+/* Force crystal-clear high contrast & strict typography inside all cards in Light Mode */
 .card-white h1, .card-white h2, .card-white h3, .card-white h4, .card-white h5, .card-white h6,
 .card-glass h1, .card-glass h2, .card-glass h3, .card-glass h4, .card-glass h5, .card-glass h6,
 .card-white .service-title, .card-glass .service-title {
+  font-family: var(--font-heading) !important;
   color: #1E1E1E !important;
   font-weight: 700 !important;
 }
 
 .card-white p, .card-glass p, .feature-strip-item span, .timeline-step-card p {
+  font-family: var(--font-body) !important;
   color: #2D3748 !important;
   font-weight: 500 !important;
   opacity: 1 !important;
+}
+
+.card-white .lead, .card-glass .lead {
+  font-family: var(--font-body) !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+}
+
+.card-white .display-1, .card-white .display-2, .card-white .display-3, .card-white .display-4, .card-white .display-5, .card-white .display-6,
+.card-glass .display-1, .card-glass .display-2, .card-glass .display-3, .card-glass .display-4, .card-glass .display-5, .card-glass .display-6,
+.card-white .counter-value, .card-glass .counter-value {
+  font-family: var(--font-heading) !important;
+  letter-spacing: -0.02em !important;
+}
+
+.card-white .form-label-custom, .card-glass .form-label-custom {
+  font-family: var(--font-button) !important;
+  font-weight: 600 !important;
+}
+
+.card-white .form-control-custom, .card-glass .form-control-custom,
+.card-white select.form-control-custom, .card-glass select.form-control-custom,
+.card-white select.form-control-custom option, .card-glass select.form-control-custom option {
+  font-family: var(--font-body) !important;
+}
+
+.card-white .badge, .card-glass .badge {
+  font-family: var(--font-button) !important;
+  font-weight: 600 !important;
 }
 
 .card-white .text-muted, .card-glass .text-muted {
@@ -2336,22 +2408,51 @@ body.dark-theme .social-icon-box:hover {
 }
 
 /* Timeline progress connecting lines */
+.timeline-progress-row {
+  position: relative;
+}
+
+.timeline-progress-row .tracking-step-item {
+  position: relative;
+}
+
+.tracking-step-card {
+  position: relative;
+  z-index: 2;
+  transition: var(--transition-fast);
+}
+
 @media (min-width: 768px) {
-  .timeline-progress-row .tracking-step-item:not(:last-child)::after {
+  .timeline-progress-row .tracking-step-item:not(:last-child):not(:nth-child(4n))::after {
     content: '' !important;
     position: absolute !important;
     top: 50% !important;
-    right: -15px !important;
-    width: 30px !important;
+    right: -8px !important;
+    width: 16px !important;
     height: 3px !important;
-    background: rgba(16, 185, 129, 0.15) !important;
-    z-index: 2 !important;
+    background: rgba(16, 185, 129, 0.2) !important;
+    z-index: 1 !important;
     transform: translateY(-50%) !important;
-    border-radius: 20px !important;
+    border-radius: 4px !important;
+    pointer-events: none !important;
   }
-  .timeline-progress-row .tracking-step-item.completed:not(:last-child)::after {
+
+  .timeline-progress-row .tracking-step-item.completed:not(:last-child):not(:nth-child(4n))::after {
     background: #10b981 !important;
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4) !important;
+    box-shadow: 0 0 6px rgba(16, 185, 129, 0.4) !important;
+  }
+
+  .timeline-progress-row .tracking-step-item:last-child::after,
+  .timeline-progress-row .tracking-step-item:nth-child(4n)::after {
+    display: none !important;
+    content: none !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .timeline-progress-row .tracking-step-item::after {
+    display: none !important;
+    content: none !important;
   }
 }
 
@@ -2369,9 +2470,50 @@ body.dark-theme .social-icon-box:hover {
 }
 
 .gps-map-card {
+  padding: 0 !important;
+  background: #0d1611 !important;
+  border: 1px solid rgba(16, 185, 129, 0.25) !important;
+  border-radius: 20px !important;
+  overflow: hidden !important;
   height: 100% !important;
   min-height: 580px !important;
   flex-grow: 1;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.gps-map-header {
+  background: #121814 !important;
+  border-bottom: 1px solid rgba(16, 185, 129, 0.25) !important;
+  padding: 14px 20px !important;
+  z-index: 10 !important;
+}
+
+.map-layer-btn-group .btn {
+  font-family: var(--font-button);
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  padding: 6px 14px !important;
+  border-radius: 8px !important;
+  transition: var(--transition-fast);
+}
+
+.map-layer-btn-group .btn.active {
+  background: #10b981 !important;
+  color: #FFFFFF !important;
+  border-color: #10b981 !important;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.4) !important;
+}
+
+.map-layer-btn-group .btn:not(.active) {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.map-layer-btn-group .btn:not(.active):hover {
+  background: rgba(255, 255, 255, 0.28) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
 }
 
 body.dark-theme .gps-card-white {
